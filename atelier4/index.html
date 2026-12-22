@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 4 · Puzzle des obligations</title>
+<meta name="claude:search" content="Atelier interactif de formation Incoterms 2020 : puzzle des obligations. Pour chaque règle (EXW, FCA, FAS, FOB, CFR, CIF, CPT, CIP, DAP, DPU, DDP), les équipes placent six cartes côté vendeur ou côté acheteur : dédouanement export, chargement, transport principal, assurance, déchargement, dédouanement import. Correction par règle avec les références A/B, score par équipe, tableau final des obligations et fiche à copier pour le contrôle croisé. Niveau 1 avec cinq règles, niveau 2 avec les onze.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(28px,5.5vw,42px)}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px;max-width:560px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+
+main .wrap{padding-top:20px;padding-bottom:36px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{font-weight:600;color:var(--mute);font-size:15px}
+.bar input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);width:200px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:8px 14px;min-height:40px;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:16px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.sp{flex:1 1 auto}
+
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.rules button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:17px;min-height:42px;display:flex;align-items:center;gap:6px}
+.rules button.cur{border-color:var(--navy);background:var(--tint);color:var(--navy)}
+.rules button .s{font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px;color:#fff;background:var(--mute)}
+.rules button .s.ok{background:var(--green)}.rules button .s.mid{background:#b26b00}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.rhead h2{font-size:clamp(30px,6vw,40px);color:var(--navy)}
+.rhead .nm{color:var(--mute);font-weight:600}
+.hint{margin:0 0 14px;color:var(--mute);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:20px;margin-bottom:16px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.col{border-radius:14px;padding:12px;min-height:150px;border:2px dashed var(--line)}
+.col h3{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.col.v h3{color:var(--navy)}.col.a h3{color:var(--green)}
+.col .list{display:grid;gap:8px}
+.col .empty{color:var(--mute);font-size:14px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.pool .tile{flex:1 1 260px}
+.tile .t{font-weight:700;display:flex;gap:8px;align-items:center}
+.tile .ic{font-size:20px}
+.tile .acts{display:flex;gap:8px}
+.tile .acts button{flex:1 1 0;min-height:42px;border-radius:9px;border:2px solid var(--navy);background:transparent;font-weight:700;font-size:15px;color:var(--navy)}
+.tile .acts button.a{border-color:var(--green);color:var(--green)}
+.tile .acts button.back{flex:0 0 auto;border-color:var(--line);color:var(--mute);padding:0 12px}
+.tile.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--bg))}
+.tile.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
+.tile .why{font-size:14px;margin:0}
+.tile .why b{color:var(--warn)}
+.tile.right .why b{color:var(--green)}
+.ref{font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:auto;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.res{font-weight:700;font-size:18px}
+.res.ok{color:var(--green)}.res.ko{color:var(--warn)}
+@media(max-width:620px){.board{grid-template-columns:minmax(0,1fr)}}
+
+.final h2{font-size:28px;color:var(--navy);margin-bottom:6px}
+.big{font-family:Archivo,Arial,sans-serif;font-size:clamp(48px,11vw,76px);line-height:1;color:var(--navy);font-weight:800}
+.tblw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{background:var(--deep);color:#fff;font-weight:700}
+td:first-child,th:first-child{text-align:left;font-weight:800;font-family:Archivo,Arial,sans-serif}
+td .x{display:inline-block;min-width:26px;border-radius:6px;padding:1px 6px;font-weight:800;color:#fff}
+td .x.V{background:#002060}td .x.A{background:#007a37}
+td .x.bad{outline:3px solid var(--warn);outline-offset:1px}
+.legend{font-size:14px;color:var(--mute)}
+.rule{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tint);font-weight:700;color:var(--navy)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Formation Incoterms® 2020 · Chapitre 2 · Atelier 4</div>
+      <h1>Puzzle des obligations</h1>
+      <p>Pour chaque règle, placez chaque carte du côté de celui qui s'en charge : le <b>vendeur</b> ou l'<b>acheteur</b>. Puis vérifiez.</p>
+    </div>
+    <div class="timer" role="group" aria-label="Chronomètre 20 minutes">
+      <output id="tShow">20:00</output>
+      <button type="button" id="tGo">Démarrer</button>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+  <div class="bar">
+    <label for="team">Équipe</label><input id="team" placeholder="Nom de l'équipe" maxlength="30">
+    <span class="seg" role="group" aria-label="Niveau">
+      <button type="button" data-lvl="1">Niveau 1 · 5 règles</button>
+      <button type="button" data-lvl="2">Niveau 2 · 11 règles</button>
+    </span>
+    <span class="sp"></span>
+    <button class="btn ghost" type="button" id="bEx">Exemple</button>
+    <button class="btn ghost" type="button" id="bFin">Tableau final</button>
+    <button class="btn ghost" type="button" id="bReset">Recommencer</button>
+  </div>
+  <div class="rules" id="rules"></div>
+  <div id="stage"></div>
+</div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CARDS=[
+ {k:'exp',ic:'📤',t:'Dédouanement export',ref:'A7 / B7'},
+ {k:'chg',ic:'🏗️',t:'Chargement au départ',ref:'A2 / B2'},
+ {k:'trp',ic:'🚚',t:'Transport principal',ref:'A4 / B4'},
+ {k:'ass',ic:'🛡️',t:'Assurance du transport principal',ref:'A5 / B5'},
+ {k:'dch',ic:'📦',t:'Déchargement à destination',ref:'A2 / B2'},
+ {k:'imp',ic:'📥',t:'Dédouanement import, droits et taxes',ref:'A7 / B7'}
+];
+// V = vendeur, A = acheteur ; order = CARDS
+const R={
+ EXW:{n:['Ex Works','À l\'usine'],a:'AAAAAA'},
+ FCA:{n:['Free Carrier','Franco transporteur'],a:'VVAAAA',p:'FCA locaux du vendeur'},
+ FAS:{n:['Free Alongside Ship','Franco le long du navire'],a:'VAAAAA'},
+ FOB:{n:['Free On Board','Franco à bord'],a:'VVAAAA'},
+ CFR:{n:['Cost and Freight','Coût et fret'],a:'VVVAAA'},
+ CIF:{n:['Cost, Insurance and Freight','Coût, assurance et fret'],a:'VVVVAA'},
+ CPT:{n:['Carriage Paid To','Port payé jusqu\'à'],a:'VVVAAA'},
+ CIP:{n:['Carriage and Insurance Paid To','Port payé, assurance comprise, jusqu\'à'],a:'VVVVAA'},
+ DAP:{n:['Delivered At Place','Rendu au lieu de destination'],a:'VVVVAA'},
+ DPU:{n:['Delivered at Place Unloaded','Rendu au lieu de destination déchargé'],a:'VVVVVA'},
+ DDP:{n:['Delivered Duty Paid','Rendu droits acquittés'],a:'VVVVAV'}
+};
+const L1=['EXW','FCA','CIF','DAP','DDP'];
+const L2=Object.keys(R);
+const who=x=>x==='V'?'le vendeur':'l\'acheteur';
+function why(code,k,ans){
+  const W={
+   exp:{EXW:"En EXW, l'acheteur fait tout, même le dédouanement export. C'est la seule règle dans ce cas.",_:"Le vendeur dédouane à l'export dans toutes les règles, sauf EXW."},
+   chg:{EXW:"En EXW, le vendeur n'a pas à charger : la marchandise est mise à disposition dans ses locaux.",FCA:"En FCA dans les locaux du vendeur, c'est le vendeur qui charge le camion de l'acheteur.",FAS:"En FAS, le vendeur livre le long du navire. Le chargement à bord est à l'acheteur.",_:"Le vendeur livre la marchandise chargée sur le moyen de transport."},
+   trp:{_V:"Le vendeur paie le transport principal jusqu'à la destination.",_A:"Le transport principal est à l'acheteur : la livraison se fait au départ."},
+   ass:{CIF:"CIF oblige le vendeur à assurer (minimum ICC C, 110 % de la valeur).",CIP:"CIP oblige le vendeur à assurer, tous risques (ICC A, 110 % de la valeur).",_V:"Pas d'obligation, mais le vendeur porte le risque jusqu'à destination : c'est lui qui a intérêt à assurer.",_A:"Pas d'obligation d'assurance. Le risque passe à l'acheteur au départ : c'est lui qui a intérêt à assurer."},
+   dch:{DPU:"DPU est la seule règle où le vendeur décharge à destination.",_:"Le déchargement à destination est à l'acheteur. Seule exception : DPU."},
+   imp:{DDP:"En DDP, le vendeur dédouane à l'import et paie droits et TVA.",_:"Le dédouanement import, les droits et la TVA sont à l'acheteur dans toutes les règles, sauf DDP."}
+  }[k];
+  return W[code]||W['_'+ans]||W._;
+}
+const KEY='atelier4-puzzle-v1';
+const $=i=>document.getElementById(i);
+const blank=()=>({team:'',lvl:1,cur:'EXW',pl:{},chk:{},view:'rule'});
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const list=()=>S.lvl===1?L1:L2;
+const ruleScore=c=>CARDS.reduce((s,cd,i)=>s+((S.pl[c]||{})[cd.k]===R[c].a[i]?1:0),0);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);};
+
+function rulesBar(){
+  $('rules').innerHTML=list().map(c=>{let s='';if(S.chk[c]){const p=ruleScore(c);s=`<span class="s ${p===6?'ok':p>=4?'mid':''}">${p}/6</span>`;}
+    return `<button type="button" data-r="${c}" class="${S.view==='rule'&&S.cur===c?'cur':''}" title="${R[c].n[0]} · ${R[c].n[1]}">${c}${s}</button>`;}).join('');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lvl===S.lvl)));
+}
+function tile(c,cd,i,side){
+  const done=S.chk[c];
+  let cls='tile',extra='';
+  if(done){const ok=side===R[c].a[i];cls+=ok?' right':' wrong';
+    extra=`<p class="why"><b>${ok?'Correct.':'Non : '+who(R[c].a[i])+'.'}</b> ${why(c,cd.k,R[c].a[i])}</p>`;}
+  let acts='';
+  if(!done){acts=side?`<div class="acts"><button type="button" class="back" data-mv="${cd.k}" data-to="">↩ Retirer</button></div>`
+    :`<div class="acts"><button type="button" data-mv="${cd.k}" data-to="V">← Vendeur</button><button type="button" class="a" data-mv="${cd.k}" data-to="A">Acheteur →</button></div>`;}
+  return `<div class="${cls}"><div class="t"><span class="ic" aria-hidden="true">${cd.ic}</span>${cd.t}${done?`<span class="ref">${cd.ref}</span>`:''}</div>${acts}${extra}</div>`;
+}
+function ruleView(){
+  const c=S.cur,r=R[c],pl=S.pl[c]||{},done=S.chk[c];
+  const pool=CARDS.map((cd,i)=>[cd,i]).filter(([cd])=>!pl[cd.k]);
+  const col=side=>{const items=CARDS.map((cd,i)=>[cd,i]).filter(([cd])=>pl[cd.k]===side);
+    return items.length?items.map(([cd,i])=>tile(c,cd,i,side)).join(''):'<p class="empty">Aucune carte pour l\'instant.</p>';};
+  const idx=list().indexOf(c),nxt=list()[idx+1];
+  let foot='';
+  if(!done){foot=`<button class="btn" type="button" data-act="check" ${pool.length?'disabled':''}>Vérifier ${c}</button><span class="legend">${pool.length?`Encore ${pool.length} carte${pool.length>1?'s':''} à placer`:'Toutes les cartes sont placées'}</span>`;}
+  else{const p=ruleScore(c);foot=`<span class="res ${p===6?'ok':'ko'}">${p} / 6 ${p===6?'· Parfait !':'· Lisez les explications en rouge'}</span><span class="sp"></span><button class="btn ghost" type="button" data-act="redo">Refaire ${c}</button>${nxt?`<button class="btn" type="button" data-r="${nxt}">Règle suivante : ${nxt}</button>`:`<button class="btn" type="button" data-act="final">Voir le tableau final</button>`}`;}
+  return `<div class="card">
+    <div class="rhead"><h2>${c}</h2><span class="nm">(${r.n[0]} · ${r.n[1]})</span></div>
+    <p class="hint">${r.p?`Cas étudié : <b>${r.p}</b>. `:''}${done?'Correction : chaque carte affiche sa référence dans les Incoterms® 2020 (A = vendeur, B = acheteur).':'Touchez « Vendeur » ou « Acheteur » sous chaque carte.'}</p>
+    ${pool.length&&!done?`<div class="pool">${pool.map(([cd,i])=>tile(c,cd,i,'')).join('')}</div>`:''}
+    <div class="board">
+      <div class="col v"><h3>🏭 Vendeur</h3><div class="list">${col('V')}</div></div>
+      <div class="col a"><h3>🏢 Acheteur</h3><div class="list">${col('A')}</div></div>
+    </div>
+    <div class="foot">${foot}</div></div>`;
+}
+function finalView(){
+  const ls=list(),checked=ls.filter(c=>S.chk[c]);
+  const tot=checked.reduce((s,c)=>s+ruleScore(c),0),max=checked.length*6;
+  const head=`<tr><th>Règle</th>${CARDS.map(cd=>`<th>${cd.t}<br><small style="font-weight:500;opacity:.8">${cd.ref}</small></th>`).join('')}</tr>`;
+  const rows=ls.map(c=>`<tr><td>${c}<br><small style="font-family:Inter,Arial,sans-serif;font-weight:500;color:var(--mute)">${R[c].n[0]} · ${R[c].n[1]}</small></td>${CARDS.map((cd,i)=>{const g=R[c].a[i],t=(S.pl[c]||{})[cd.k];const bad=S.chk[c]&&t!==g;return `<td><span class="x ${g}${bad?' bad':''}">${g}</span></td>`;}).join('')}</tr>`).join('');
+  return `<div class="card final">
+    <h2>Tableau des obligations${S.team?` · ${esc(S.team)}`:''}</h2>
+    <p style="margin:0 0 10px">${checked.length?(checked.length>1?`Score de l'équipe sur les ${checked.length} règles vérifiées :`:"Score de l'équipe sur la règle vérifiée :"):'Aucune règle vérifiée pour l\'instant. Voici la correction complète.'}</p>
+    ${checked.length?`<div class="big">${tot} / ${max}</div>`:''}
+    <div class="tblw"><table>${head}${rows}</table></div>
+    <p class="legend"><span class="x V" style="display:inline-block;background:#002060;color:#fff;border-radius:6px;padding:0 6px;font-weight:800">V</span> vendeur · <span style="display:inline-block;background:#007a37;color:#fff;border-radius:6px;padding:0 6px;font-weight:800">A</span> acheteur · encadré rouge : erreur de l'équipe. Assurance : obligatoire seulement en CIF et CIP ; ailleurs, elle revient à celui qui porte le risque.</p>
+    <div class="rule">À retenir : plus on avance de EXW vers DDP, plus le vendeur prend d'obligations. Deux exceptions à connaître : DPU (le vendeur décharge) et DDP (le vendeur dédouane à l'import).</div>
+    <div class="foot"><button class="btn" type="button" data-act="copy">Copier la fiche de l'équipe</button><span class="legend">Pour le contrôle croisé : échangez vos fiches entre équipes.</span></div></div>`;
+}
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function render(){if(!list().includes(S.cur))S.cur=list()[0];rulesBar();$('stage').innerHTML=S.view==='final'?finalView():ruleView();$('team').value=S.team;save();}
+function fiche(){
+  const ls=list();let t=`Atelier 4 · Puzzle des obligations · Équipe : ${S.team||'—'}\n`;
+  ls.forEach(c=>{const pl=S.pl[c]||{};t+=`\n${c} (${R[c].n[0]} · ${R[c].n[1]})${S.chk[c]?` : ${ruleScore(c)}/6`:' : non vérifiée'}\n`;
+    CARDS.forEach((cd,i)=>{const v=pl[cd.k];t+=`  - ${cd.t} : ${v?(v==='V'?'Vendeur':'Acheteur'):'—'}${S.chk[c]&&v!==R[c].a[i]?` (correct : ${R[c].a[i]==='V'?'Vendeur':'Acheteur'})`:''}\n`;});});
+  const ch=ls.filter(c=>S.chk[c]);if(ch.length)t+=`\nScore total : ${ch.reduce((s,c)=>s+ruleScore(c),0)} / ${ch.length*6}\n`;
+  return t;
+}
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){S.cur=b.dataset.r;S.view='rule';render();window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(b.dataset.lvl){S.lvl=+b.dataset.lvl;S.view='rule';render();return;}
+  if(b.dataset.mv!==undefined){const c=S.cur;S.pl[c]=S.pl[c]||{};if(b.dataset.to)S.pl[c][b.dataset.mv]=b.dataset.to;else delete S.pl[c][b.dataset.mv];render();return;}
+  const a=b.dataset.act;
+  if(a==='check'){S.chk[S.cur]=true;render();}
+  if(a==='redo'){delete S.chk[S.cur];delete S.pl[S.cur];render();}
+  if(a==='final'){S.view='final';render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(a==='copy'){const t=fiche();(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Fiche copiée'),()=>{prompt('Copiez la fiche :',t)});}
+});
+$('bFin').addEventListener('click',()=>{S.view='final';render();});
+$('bEx').addEventListener('click',()=>{S.lvl=S.lvl||1;S.cur='EXW';S.view='rule';S.pl.EXW={};CARDS.forEach((cd,i)=>S.pl.EXW[cd.k]=R.EXW.a[i]);S.chk.EXW=true;render();toast('Exemple : EXW, placé et corrigé');});
+$('bReset').addEventListener('click',()=>{if(!confirm('Effacer toutes les réponses de l\'équipe ?'))return;const l=S.lvl,t=S.team;S=blank();S.lvl=l;S.team=t;S.cur=list()[0];render();left=1200;show();});
+$('team').addEventListener('input',e=>{S.team=e.target.value;save();});
+
+let left=1200,tick=null;
+const show=()=>{$('tShow').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tShow').classList.toggle('end',left===0);};
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(left===0)left=1200;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);
+});
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}S=(d&&d.S)||saved||blank();if(!S.pl||!S.chk)S=blank();render();};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

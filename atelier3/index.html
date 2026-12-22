@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 3 · Clause correcte ou pas ?</title>
+<meta name="claude:search" content="Atelier interactif simple sur les Incoterms 2020 : une clause Incoterm à la fois, tirée de flux automobiles. Pour chaque clause, l'équipe répond à une question, reçoit tout de suite la correction et une explication, puis passe à la question suivante : est-elle bien écrite, quelle est l'erreur, quelle est la bonne version. Score final et clause modèle. Quiz guidé en bleu marine et vert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-top:24px;padding-bottom:20px;max-width:1100px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(30px,5vw,44px)}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:17px}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.timer{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:10px;padding:4px 6px}
+.timer select{width:auto;min-height:36px;border-radius:8px;border:0;padding:4px 6px;background:#fff;color:#002060;font-size:15px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:24px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:36px;border-radius:8px;border:0;padding:4px 12px;background:#3fd37f;color:#002060;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Formation Incoterms® 2020 · Atelier 3</div>
+      <h1>Clause correcte ou pas ?</h1>
+    </div>
+    <div class="hbtns">
+      <div class="timer" role="group" aria-label="Chronomètre">
+        <select id="tPreset" aria-label="Durée"><option value="120">2 min</option><option value="300">5 min</option><option value="600" selected>10 min</option><option value="900">15 min</option></select>
+        <output id="tShow">10:00</output>
+        <button type="button" id="tGo">Démarrer</button>
+      </div>
+      <button class="btn ghost" id="bReset" type="button">Recommencer</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main .wrap{padding-top:24px;padding-bottom:40px}
+.prog{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.prog i{flex:1 1 0;height:8px;border-radius:4px;background:var(--line);min-width:18px}
+.prog i.ok{background:var(--green)}.prog i.ko{background:var(--warn)}.prog i.cur{background:var(--navy)}
+.prog span{font-size:14px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.intro h2{font-size:clamp(26px,4vw,34px);color:var(--navy);margin-bottom:10px}
+.anat{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0}
+.anat div{flex:1 1 150px;border-radius:12px;padding:12px;color:#fff}
+.anat b{display:block;font-family:Archivo,Arial,sans-serif;font-size:22px}
+.anat span{font-size:14px}
+.a1{background:#002060}.a2{background:#007a37}.a3{background:#3d5a99}
+.ex{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:14px;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.6vw,22px);color:var(--navy)}
+.ex u{text-decoration:none;border-radius:6px;padding:0 4px;color:#fff}
+.ex .u1{background:#002060}.ex .u2{background:#007a37}.ex .u3{background:#3d5a99}
+label.t{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+input[type=text]{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.situ{font-size:18px;margin:0 0 14px}
+.situ b{color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font-size:14px;background:var(--tint);color:var(--navy);border-radius:999px;padding:4px 12px;font-weight:600}
+.said{font-size:15px;color:var(--mute);margin:0 0 6px}
+.quote{background:var(--deep);color:#fff;border-radius:14px;padding:18px 20px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(22px,3.6vw,32px);line-height:1.2;margin-bottom:20px}
+.q{font-family:Archivo,Arial,sans-serif;font-size:21px;color:var(--navy);margin:0 0 12px}
+.qn{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:12px 16px;font-weight:600;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.opt.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--bg))}
+.yn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border-left:6px solid}
+.fb.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+.fb.ko{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}
+.fb b{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok b{color:var(--green)}.fb.ko b{color:var(--warn)}
+.fb p{margin:0}
+.tip{margin-top:8px;font-size:15px;color:var(--mute)}
+.step{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.next{display:flex;justify-content:flex-end;margin-top:20px}
+.pts{font-family:Archivo,Arial,sans-serif;font-weight:800;color:var(--navy)}
+</style>
+<main>
+  <div class="wrap">
+    <div class="prog" id="prog"></div>
+    <div id="stage"></div>
+  </div>
+</main>
+
+<style>
+.end h2{font-size:30px;color:var(--navy)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 6px}
+.score strong{font-family:Archivo,Arial,sans-serif;font-size:clamp(56px,10vw,84px);line-height:1;color:var(--navy)}
+.score span{color:var(--mute);font-size:18px}
+.rows{display:grid;gap:6px;margin:18px 0}
+.r{display:grid;grid-template-columns:2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:15px}
+.r .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.r .bar i{display:block;height:100%;background:var(--green)}
+.r .p{text-align:right;font-weight:700}
+.livr{background:var(--deep);color:#fff;border-radius:16px;padding:20px;margin-top:18px}
+.livr h3{font-size:22px;margin-bottom:10px}
+.livr ul{margin:10px 0 0;padding-left:18px;color:#d6e0f6}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.acts .btn.ghost{color:var(--navy)}
+#copied{font-size:14px;color:var(--green)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+</style>
+<footer><div class="wrap">Livrable de l'atelier : modèle de clause Incoterm®. Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+
+<script>
+{
+// Each clause: situation in plain words, the clause read in the contract,
+// Q1 well written?, Q2 main error (3 choices), Q3 right version (3 choices).
+const CL=[
+ {who:"Votre usine à Kénitra <b>achète</b> des faisceaux à un fournisseur en <b>Allemagne</b>.",tags:['Import','Camion','Vous payez le camion'],q:'FOB Casablanca',ok:false,
+  e:["FOB est fait pour le bateau, pas pour le camion","Le nom de la ville est mal écrit","Il manque le prix de la marchandise"],eA:0,
+  eWhy:"FOB veut dire « livré à bord du navire ». Ici, la marchandise voyage en camion : il faut une règle pour tous les transports, comme FCA. Et Casablanca n'est pas le lieu de départ.",
+  v:["FOB port de Casablanca – Incoterms® 2020","FCA usine du fournisseur, Stuttgart, Allemagne – Incoterms® 2020","CIF Stuttgart"],vA:1,
+  vWhy:"FCA : le fournisseur remet la marchandise à votre camion, chez lui. Vous payez le transport, comme dans la réalité."},
+ {who:"Votre usine à Kénitra <b>vend</b> des pièces plastiques à un client à <b>Vigo</b> (Espagne).",tags:['Export','Camion','Vous livrez jusqu\'au client'],q:'Franco usine',ok:false,
+  e:["Il faut écrire le contrat en anglais","« Franco » n'est pas un Incoterm","Il manque la date de livraison"],eA:1,
+  eWhy:"« Franco » est un mot courant, pas une règle Incoterms®. Chacun le comprend à sa façon : qui paie le déchargement ? qui porte le risque ?",
+  v:["DAP usine du client, Zona Franca de Vigo, Espagne – Incoterms® 2020","Franco usine Vigo – Incoterms® 2020","EXW Vigo"],vA:0,
+  vWhy:"DAP : vous livrez jusqu'à l'usine du client et vous portez le risque jusque-là."},
+ {who:"Votre usine <b>achète</b> des bobines d'acier en <b>Turquie</b>. Elles arrivent en vrac par bateau.",tags:['Import','Bateau, vrac','Le fournisseur paie bateau et assurance'],q:'CIF port de Tanger Med, Maroc – Incoterms® 2020',ok:true,
+  okWhy:"La clause est bien écrite : CIF est fait pour le bateau, le port est précis, la version est citée. Seul conseil : vérifier que l'assurance minimale suffit."},
+ {who:"Votre usine à Kénitra <b>vend</b> des pièces à un client à <b>Lyon</b> (France). Le client envoie son camion.",tags:['Export','Camion','Le client paie le camion'],q:'EXW Kénitra',ok:false,
+  e:["EXW est réservé à l'avion","Kénitra est trop loin du port","Avec EXW, le client étranger doit dédouaner au Maroc : il ne peut pas"],eA:2,
+  eWhy:"EXW oblige l'acheteur à faire la douane export. Un client français ne peut pas dédouaner au Maroc, et vous n'avez pas de preuve d'export.",
+  v:["EXW usine Kénitra – Incoterms® 2020","DDP Lyon","FCA quai de chargement de l'usine du vendeur, Kenitra Atlantic Free Zone, Maroc – Incoterms® 2020"],vA:2,
+  vWhy:"FCA : vous chargez le camion du client et vous faites la douane export. C'est la bonne règle quand le client envoie son camion."},
+ {who:"Votre usine <b>achète</b> des pièces en <b>Espagne</b>. Le fournisseur les livre et les décharge au terminal de Tanger Med.",tags:['Import','Camion','Le fournisseur décharge'],q:'DAT terminal Tanger Med, Incoterms® 2010',ok:false,
+  e:["DAT n'existe plus : il est remplacé par DPU depuis 2020","Tanger Med n'est pas un terminal","Il faut écrire Incoterms® 2000"],eA:0,
+  eWhy:"Depuis les Incoterms® 2020, DAT est devenu DPU (livré déchargé). La clause cite une ancienne version.",
+  v:["DAT terminal TC1, Tanger Med – Incoterms® 2020","DPU terminal TC1, port de Tanger Med, Maroc – Incoterms® 2020","DPU Maroc – Incoterms® 2010"],vA:1,
+  vWhy:"DPU, un terminal précis, et la version 2020."},
+ {who:"Votre usine <b>achète</b> des connecteurs en <b>Chine</b>. Ils voyagent en conteneur. Votre transitaire les prend à Shanghai.",tags:['Import','Conteneur','Vous payez le transport'],q:'FCA entrepôt du transitaire, zone logistique de Waigaoqiao, Shanghai, Chine – Incoterms® 2020',ok:true,
+  okWhy:"La clause est bien écrite : FCA convient au conteneur, le lieu est précis (l'entrepôt du transitaire), la version est citée."},
+ {who:"Votre usine <b>achète</b> des capteurs en <b>Corée</b>. Le fournisseur n'a aucun bureau au Maroc.",tags:['Import','Avion puis camion','Le fournisseur livre jusqu\'à votre usine'],q:'DDP Kénitra',ok:false,
+  e:["DDP est interdit au Maroc","Avec DDP, le fournisseur coréen doit payer la douane et la TVA au Maroc : il ne peut pas","Il faut un port, pas une usine"],eA:1,
+  eWhy:"DDP oblige le vendeur à dédouaner à l'import et à payer droits et TVA au Maroc. Sans bureau au Maroc, c'est presque impossible.",
+  v:["DDP usine Kénitra – Incoterms® 2020","EXW Séoul","DAP usine de l'acheteur, Kénitra, Maroc – Incoterms® 2020"],vA:2,
+  vWhy:"DAP : le fournisseur livre jusqu'à votre usine, et c'est vous qui faites la douane import."},
+ {who:"Votre usine <b>achète</b> des faisceaux en <b>Chine</b>, en conteneur. Le fournisseur paie le bateau jusqu'à Tanger Med.",tags:['Import','Conteneur','Le fournisseur paie le bateau'],q:'CPT Maroc, Incoterms® 2020',ok:false,
+  e:["CPT est interdit pour le conteneur","Il manque la version","« Maroc » est trop vague : il faut un lieu précis"],eA:2,
+  eWhy:"La règle et la version sont bonnes. Mais « Maroc » n'est pas un lieu : jusqu'où le transport est-il payé ?",
+  v:["CPT terminal à conteneurs, port de Tanger Med, Maroc – Incoterms® 2020","CPT Maroc – Incoterms® 2020","FOB Maroc – Incoterms® 2020"],vA:0,
+  vWhy:"Le lieu précis dit jusqu'où le fournisseur paie : le terminal de Tanger Med."}
+];
+const MAX=CL.reduce((s,c)=>s+(c.ok?1:3),0);
+const KEY='atelier3-guide-v2';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({team:'',started:false,cur:0,ans:CL.map(()=>({q1:null,q2:null,q3:null}))});
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function pts(k){const c=CL[k],a=S.ans[k];if(c.ok)return a.q1==='oui'?1:0;return (a.q1==='non'?1:0)+(a.q2===c.eA?1:0)+(a.q3===c.vA?1:0);}
+function finished(k){const c=CL[k],a=S.ans[k];return c.ok?a.q1!==null:a.q3!==null;}
+const total=()=>CL.reduce((s,_,k)=>s+pts(k),0);
+
+function prog(){
+  if(!S.started){$('prog').innerHTML='';return;}
+  const end=S.cur>=CL.length;
+  $('prog').innerHTML=CL.map((c,k)=>{let cl='';if(finished(k))cl=pts(k)===(c.ok?1:3)?'ok':'ko';else if(k===S.cur)cl='cur';return `<i class="${cl}" title="Clause ${k+1}"></i>`;}).join('')+`<span>${end?'Terminé':`Clause ${S.cur+1} / ${CL.length}`} · ${total()} pts</span>`;
+}
+
+function intro(){
+  return `<div class="card intro"><h2>Une clause Incoterm, c'est quoi ?</h2>
+  <p>C'est <b>la ligne du contrat</b> qui dit où le vendeur livre, qui paie le transport et à quel moment le risque passe à l'acheteur. Elle s'écrit toujours en 3 morceaux :</p>
+  <div class="anat"><div class="a1"><b>1 · La règle</b><span>3 lettres : FCA, DAP, CIF…</span></div><div class="a2"><b>2 · Le lieu précis</b><span>une usine, un quai, un terminal</span></div><div class="a3"><b>3 · La version</b><span>« Incoterms® 2020 »</span></div></div>
+  <div class="ex"><u class="u1">FCA</u> <u class="u2">usine du vendeur, Kenitra Atlantic Free Zone, Maroc</u> – <u class="u3">Incoterms® 2020</u></div>
+  <p style="margin-top:16px">Vous allez lire <b>8 clauses</b>. Pour chacune, répondez à une question à la fois : la correction s'affiche tout de suite.</p>
+  <label class="t" for="team">Nom de votre équipe</label><input type="text" id="team" value="${esc(S.team)}" placeholder="Équipe 1">
+  <div class="next"><button class="btn" type="button" data-act="start">Commencer</button></div></div>`;
+}
+
+function opt(label,i,chosen,answer,kind){
+  let cls='opt';
+  if(chosen!==null){if(i===answer)cls+=' right';else if(i===chosen)cls+=' wrong';}
+  return `<button type="button" class="${cls}" data-${kind}="${i}" ${chosen!==null?'disabled':''}>${esc(label)}</button>`;
+}
+function fb(ok,title,text,tip){return `<div class="fb ${ok?'ok':'ko'}"><b>${title}</b><p>${text}</p>${tip?`<p class="tip">${tip}</p>`:''}</div>`;}
+
+function clause(k){
+  const c=CL[k],a=S.ans[k];
+  let h=`<div class="card"><p class="situ">${c.who}</p><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <p class="said">Dans le contrat, on lit :</p><div class="quote">« ${esc(c.q)} »</div>
+    <p class="q"><span class="qn">1</span>Cette clause est-elle bien écrite ?</p>
+    <div class="opts yn">${['oui','non'].map(v=>{let cls='opt';const right=c.ok?'oui':'non';if(a.q1){if(v===right)cls+=' right';else if(v===a.q1)cls+=' wrong';}return `<button type="button" class="${cls}" data-q1="${v}" ${a.q1?'disabled':''}>${v==='oui'?'Oui, elle est correcte':'Non, il y a une erreur'}</button>`;}).join('')}</div>`;
+  if(a.q1){
+    const good=(a.q1==='oui')===c.ok;
+    if(c.ok)h+=fb(good,good?'Bonne réponse : la clause est correcte.':'Non : cette clause est correcte.',esc(c.okWhy),'Règle + lieu précis + version : les 3 morceaux sont là.');
+    else{
+      h+=fb(good,good?'Bonne réponse : il y a une erreur.':'Attention : cette clause contient une erreur.', 'Trouvons laquelle avec la question 2.');
+      h+=`<div class="step"><p class="q"><span class="qn">2</span>Quelle est l'erreur principale ?</p><div class="opts">${c.e.map((t,i)=>opt(t,i,a.q2,c.eA,'q2')).join('')}</div>`;
+      if(a.q2!==null){const g=a.q2===c.eA;h+=fb(g,g?'Bien vu.':'Pas tout à fait.',esc(c.eWhy),g?'':'La bonne réponse est en vert.');h+='</div>';
+        h+=`<div class="step"><p class="q"><span class="qn">3</span>Quelle est la bonne clause ?</p><div class="opts">${c.v.map((t,i)=>opt(t,i,a.q3,c.vA,'q3')).join('')}</div>`;
+        if(a.q3!==null){const g3=a.q3===c.vA;h+=fb(g3,g3?'Exact.':'Non, la bonne clause est en vert.',esc(c.vWhy),'');}
+        h+='</div>';
+      }else h+='</div>';
+    }
+  }
+  if(finished(k)){
+    const p=pts(k),m=c.ok?1:3;
+    h+=`<div class="next" style="justify-content:space-between;align-items:center"><span class="pts">${p} / ${m} point${m>1?'s':''}</span><button class="btn" type="button" data-act="next">${k<CL.length-1?'Clause suivante':'Voir le score'}</button></div>`;
+  }
+  return h+'</div>';
+}
+
+function end(){
+  const p=total(),pct=Math.round(p/MAX*100);
+  const msg=pct>=80?'Très bien : vous savez repérer une clause mal écrite.':pct>=50?'Bon début : relisez les clauses en rouge.':'Reprenez la règle des 3 morceaux et refaites l\'atelier.';
+  return `<div class="card end"><h2>Score de ${esc(S.team||'votre équipe')}</h2>
+    <div class="score"><strong>${p} / ${MAX}</strong><span>${pct} % · ${msg}</span></div>
+    <div class="rows">${CL.map((c,k)=>{const m=c.ok?1:3,q=pts(k);return `<div class="r"><b>${k+1}</b><div>« ${esc(c.q)} »<div class="bar"><i style="width:${q/m*100}%"></i></div></div><span class="p">${q} / ${m}</span></div>`;}).join('')}</div>
+    <div class="livr"><h3>À retenir : le modèle de clause</h3>
+      <div class="ex" style="background:#fff;border:0"><u class="u1">Règle</u> + <u class="u2">lieu précis</u> + <u class="u3">« Incoterms® 2020 »</u></div>
+      <ul><li>Camion, conteneur, avion : FCA, CPT, CIP, DAP, DPU. Bateau en vrac : FOB, CFR, CIF.</li>
+      <li>Un lieu qu'on peut trouver : usine, quai, terminal. Jamais un pays seul.</li>
+      <li>Pas de mots hors règles comme « Franco ».</li></ul></div>
+    <div class="acts"><button class="btn" type="button" data-act="copy">Copier le score</button><button class="btn ghost" type="button" data-act="review">Revoir les clauses</button><span id="copied"></span></div></div>`;
+}
+
+function render(){
+  prog();
+  $('stage').innerHTML=!S.started?intro():S.cur>=CL.length?end():clause(S.cur);
+  save();
+}
+
+$('stage').addEventListener('input',e=>{if(e.target.id==='team'){S.team=e.target.value;save();}});
+$('stage').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=S.cur,a=S.ans[k];
+  if(b.dataset.q1&&!a.q1){a.q1=b.dataset.q1;render();return;}
+  if(b.dataset.q2!==undefined&&a.q2===null){a.q2=+b.dataset.q2;render();return;}
+  if(b.dataset.q3!==undefined&&a.q3===null){a.q3=+b.dataset.q3;render();return;}
+  const act=b.dataset.act;
+  if(act==='start'){S.started=true;S.cur=S.ans.findIndex((_,i)=>!finished(i));if(S.cur<0)S.cur=CL.length;render();window.scrollTo({top:0});}
+  if(act==='next'){S.cur++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(act==='review'){S.cur=0;render();window.scrollTo({top:0});}
+  if(act==='copy'){
+    const t=[`ATELIER 3 · CLAUSE CORRECTE OU PAS ?`,`${S.team||'Équipe'} · Score ${total()} / ${MAX}`].concat(CL.map((c,k)=>`${k+1}. « ${c.q} » : ${pts(k)} / ${c.ok?1:3}`)).join('\n');
+    try{await navigator.clipboard.writeText(t);$('copied').textContent='Score copié. Collez-le sur WhatsApp.';}catch(err){$('copied').textContent='Copie refusée par le navigateur.';}
+  }
+});
+let armed=false;
+$('bReset').addEventListener('click',()=>{
+  const b=$('bReset');
+  if(!armed){armed=true;b.textContent='Confirmer : tout effacer';setTimeout(()=>{armed=false;b.textContent='Recommencer';},3500);return;}
+  armed=false;b.textContent='Recommencer';S=blank();render();window.scrollTo({top:0});
+});
+let left=600,tick=null;
+const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const showT=()=>{$('tShow').textContent=fmt(left);$('tShow').classList.toggle('end',left===0);};
+$('tPreset').addEventListener('change',()=>{clearInterval(tick);tick=null;left=+$('tPreset').value;$('tGo').textContent='Démarrer';showT();});
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(left===0)left=+$('tPreset').value;
+  $('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);
+});
+const start=d=>{
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  S=(d&&d.S)||saved||blank();
+  if(!S.ans||S.ans.length!==CL.length)S=blank();
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

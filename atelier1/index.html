@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 1 · Vrai ou faux ?</title>
+<meta name="claude:search" content="Atelier 1 de la formation Incoterms 2020 : vrai ou faux ? Douze affirmations pour déconstruire les idées reçues sur les Incoterms : propriété, transfert du risque, prix et paiement, FOB, DPU, DDP, rédaction de la clause. Réponse vrai ou faux, correction immédiate avec explication, score final et synthèse. Chaque règle est suivie de son nom en anglais et en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(30px,6vw,44px)}
+header h1 em{font-style:normal;color:#8fe0b0}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Formation Incoterms® 2020 · Chapitre 1 · Atelier 1</div>
+      <h1><em>Vrai</em> ou <em>faux</em> ?</h1>
+      <p style="margin:6px 0 0;color:#c9d6f2;font-size:15px">12 affirmations sur les Incoterms® 2020. Votez en équipe, puis lisez l'explication.</p>
+    </div>
+    <div class="timer" role="group" aria-label="Chronomètre 6 minutes">
+      <output id="tShow">6:00</output>
+      <button type="button" id="tGo">Démarrer</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main .wrap{padding-top:20px;padding-bottom:36px}
+.prog{display:flex;gap:6px;align-items:center;margin-bottom:16px}
+.prog i{flex:1 1 0;height:8px;border-radius:4px;background:var(--line)}
+.prog i.ok{background:var(--green)}.prog i.ko{background:var(--warn)}.prog i.cur{background:var(--navy)}
+.prog span{font-size:14px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.type{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.situ{font-size:19px;margin:0 0 18px}
+.situ b{color:var(--navy)}
+.nm{font-weight:500;font-size:.85em;color:var(--mute);white-space:normal}
+.opt .sub{display:block;font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:500;color:var(--mute);margin-top:2px}
+.memo .nm2{display:block;font-size:14px;font-weight:500;opacity:.9;margin-top:2px}
+.clause{background:var(--deep);color:#fff;border-radius:12px;padding:14px 16px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(19px,3vw,24px);margin:-6px 0 18px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opt{text-align:left;min-height:58px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:12px 16px;font-weight:700;font-size:18px}
+.opts.two .opt{text-align:center;font-family:Archivo,Arial,sans-serif;font-size:24px}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 13%,var(--bg))}
+.opt.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,var(--bg))}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border-left:6px solid}
+.fb.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+.fb.ko{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}
+.fb b{display:block;font-size:18px;margin-bottom:4px}
+.fb.ok b{color:var(--green)}.fb.ko b{color:var(--warn)}
+.fb p{margin:0}
+.next{display:flex;justify-content:flex-end;margin-top:18px}
+.btn{min-height:50px;padding:10px 22px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:17px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 18px}
+.score strong{font-family:Archivo,Arial,sans-serif;font-size:clamp(56px,12vw,84px);line-height:1;color:var(--navy)}
+.score span{color:var(--mute)}
+.memo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.memo div{border-radius:14px;padding:16px;color:#fff}
+.memo .e{background:#002060}.memo .f{background:#007a37}
+.memo h3{font-size:24px;margin-bottom:8px}
+.memo ul{margin:0;padding-left:18px;font-size:15px}
+.memo li{margin:4px 0}
+.rule{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tint);font-weight:700;color:var(--navy)}
+@media(max-width:560px){.memo{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+</style>
+<main><div class="wrap"><div class="prog" id="prog"></div><div id="stage"></div></div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+
+<script>
+{
+const Q=[
+ {t:'Vrai ou faux ?',s:"L'Incoterm transfère la propriété de la marchandise à l'acheteur.",o:['Vrai','Faux'],a:1,
+  w:"Faux. L'Incoterm ne règle pas le transfert de propriété. C'est le contrat de vente, et la loi qui s'y applique, qui le fixe."},
+ {t:'Vrai ou faux ?',s:"L'Incoterm fixe le moment où le risque passe du vendeur à l'acheteur.",o:['Vrai','Faux'],a:0,
+  w:"Vrai. C'est le cœur de chaque règle : elle fixe le point de livraison, et c'est là que le risque passe à l'acheteur."},
+ {t:'Vrai ou faux ?',s:"Les Incoterms® s'appliquent automatiquement à tout contrat de vente international.",o:['Vrai','Faux'],a:1,
+  w:"Faux. Ce ne sont pas des lois. Ils s'appliquent seulement si le contrat y fait référence, par exemple « FCA … Incoterms® 2020 »."},
+ {t:'Vrai ou faux ?',s:'Un Incoterm ne fixe ni le prix ni les conditions de paiement.',o:['Vrai','Faux'],a:0,
+  w:"Vrai. Le prix et le paiement (virement, crédit documentaire…) se négocient dans le contrat de vente, pas dans l'Incoterm."},
+ {t:'Vrai ou faux ?',s:'La règle FOB peut être utilisée pour un transport par camion ou par avion.',o:['Vrai','Faux'],a:1,
+  w:'Faux. FOB est réservée au transport maritime ou fluvial, avec livraison à bord du navire. Pour un camion ou un avion, on utilise FCA.'},
+ {t:'Vrai ou faux ?',s:"En EXW, le vendeur doit charger la marchandise sur le camion de l'acheteur.",o:['Vrai','Faux'],a:1,
+  w:"Faux. En EXW, le vendeur met simplement la marchandise à disposition dans ses locaux, sans la charger. Le chargement est à l'acheteur. Si le vendeur doit charger, mieux vaut FCA."},
+ {t:'Vrai ou faux ?',s:"En CPT, le risque passe à l'acheteur seulement à l'arrivée au lieu de destination.",o:['Vrai','Faux'],a:1,
+  w:"Faux. En CPT, le risque passe à l'acheteur dès la remise au premier transporteur, au départ. Le vendeur paie le transport, mais ne porte pas le risque pendant le trajet."},
+ {t:'Vrai ou faux ?',s:'En CIF, le vendeur doit souscrire une assurance tous risques (clause ICC A).',o:['Vrai','Faux'],a:1,
+  w:"Faux. En CIF, l'assurance minimale est la clause ICC C, une couverture limitée. L'assurance tous risques (ICC A) est exigée en CIP, pas en CIF."},
+ {t:'Vrai ou faux ?',s:"En CIP, l'assurance minimale exigée du vendeur est la clause ICC A (tous risques).",o:['Vrai','Faux'],a:0,
+  w:'Vrai. Depuis les Incoterms® 2020, CIP impose une assurance tous risques (ICC A), pour au moins 110 % de la valeur.'},
+ {t:'Vrai ou faux ?',s:'DPU est la seule règle où le vendeur décharge la marchandise à destination.',o:['Vrai','Faux'],a:0,
+  w:"Vrai. En DPU, le vendeur livre la marchandise déchargée au lieu convenu. Dans toutes les autres règles, le déchargement à destination n'est pas à sa charge."},
+ {t:'Vrai ou faux ?',s:"En DDP, le vendeur paie les droits et taxes à l'importation.",o:['Vrai','Faux'],a:0,
+  w:"Vrai. En DDP, le vendeur fait le dédouanement import et paie les droits et taxes. C'est l'obligation maximale du vendeur."},
+ {t:'Vrai ou faux ?',s:'Écrire « FCA Tanger » suffit : inutile de préciser le lieu exact et la version.',o:['Vrai','Faux'],a:1,
+  w:'Faux. Il faut un lieu précis et la version, par exemple « FCA entrepôt du vendeur, zone franche de Tanger – Incoterms® 2020 ». « Tanger » seul crée des litiges.'}
+];
+const NAMES={EXW:["Ex Works","À l'usine"],FCA:["Free Carrier","Franco transporteur"],FOB:["Free On Board","Franco à bord"],DPU:["Delivered at Place Unloaded","Rendu au lieu de destination déchargé"],DDP:["Delivered Duty Paid","Rendu droits acquittés"],CPT:["Carriage Paid To","Port payé jusqu'à"],CIP:["Carriage and Insurance Paid To","Port payé, assurance comprise, jusqu'à"],CIF:["Cost, Insurance and Freight","Coût, assurance et fret"]};
+function expander(){const seen=new Set();return t=>t.replace(/\b(EXW|FCA|FOB|DPU|DDP|CPT|CIP|CIF)\b/g,m=>{if(seen.has(m))return m;seen.add(m);return `${m} <span class="nm">(${NAMES[m][0]} · ${NAMES[m][1]})</span>`;});}
+const KEY='atelier1-vrai-faux-v1';
+const $=i=>document.getElementById(i);
+let S;const blank=()=>({cur:0,ans:Q.map(()=>null)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const score=()=>S.ans.reduce((s,a,k)=>s+(a===Q[k].a?1:0),0);
+
+function prog(){
+  const end=S.cur>=Q.length;
+  $('prog').innerHTML=Q.map((q,k)=>`<i class="${S.ans[k]!==null?(S.ans[k]===q.a?'ok':'ko'):k===S.cur?'cur':''}"></i>`).join('')+`<span>${end?'Terminé':`${S.cur+1} / ${Q.length}`}</span>`;
+}
+function card(k){
+  const q=Q[k],a=S.ans[k];
+  const codes=q.o.every(x=>NAMES[x]);const two=codes||(q.o.length===2&&q.o.every(x=>x.length<12));
+  const X=expander();
+  const situ=X(q.s);
+  let h=`<div class="card"><span class="type">${q.t}</span><p class="situ">${situ}</p>${q.c?`<div class="clause">« ${q.c} »</div>`:''}
+    <div class="opts${two?' two':''}" style="${two?`grid-template-columns:repeat(${q.o.length},minmax(0,1fr))`:''}">${q.o.map((o,i)=>{let c='opt';if(a!==null){if(i===q.a)c+=' right';else if(i===a)c+=' wrong';}
+      const label=NAMES[o]?`${o}<span class="sub">${NAMES[o][0]} · ${NAMES[o][1]}</span>`:X(o);
+      return `<button type="button" class="${c}" data-i="${i}" ${a!==null?'disabled':''}>${label}</button>`;}).join('')}</div>`;
+  if(a!==null){const ok=a===q.a;h+=`<div class="fb ${ok?'ok':'ko'}"><b>${ok?'Bonne réponse':'Pas tout à fait'}</b><p>${expander()(q.w)}</p></div>
+    <div class="next"><button class="btn" type="button" data-act="next">${k<Q.length-1?'Question suivante':'Voir le résultat'}</button></div>`;}
+  return h+'</div>';
+}
+function end(){
+  const p=score();
+  const msg=p===Q.length?'Parfait : aucune idée reçue ne vous piège.':p>=9?'Très bien : relisez la fiche ci-dessous.':'Relisez la fiche, puis refaites le test.';
+  return `<div class="card"><h2 style="font-size:28px;color:var(--navy)">Votre résultat</h2>
+    <div class="score"><strong>${p} / ${Q.length}</strong><span>${msg}</span></div>
+    <div class="memo">
+      <div class="e"><h3>Un Incoterm règle</h3><ul><li>Le point de <b>livraison</b></li><li>Le transfert du <b>risque</b></li><li>La répartition des <b>coûts</b></li><li>Les <b>formalités</b> douanières</li></ul></div>
+      <div class="f"><h3>Il ne règle pas</h3><ul><li>Le <b>prix</b></li><li>Le <b>paiement</b></li><li>Le transfert de <b>propriété</b></li></ul></div>
+    </div>
+    <div class="rule">À retenir : une clause complète = la règle + un lieu précis + « Incoterms® 2020 ».</div>
+    <div class="next" style="justify-content:flex-start"><button class="btn ghost" type="button" data-act="again">Recommencer le test</button></div></div>`;
+}
+function render(){prog();$('stage').innerHTML=S.cur>=Q.length?end():card(S.cur);save();}
+$('stage').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!==undefined&&S.ans[S.cur]===null){S.ans[S.cur]=+b.dataset.i;render();return;}
+  if(b.dataset.act==='next'){S.cur++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.dataset.act==='again'){S=blank();render();window.scrollTo({top:0});}
+});
+let left=360,tick=null;
+const show=()=>{$('tShow').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tShow').classList.toggle('end',left===0);};
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(left===0)left=360;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);
+});
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}S=(d&&d.S)||saved||blank();if(!S.ans||S.ans.length!==Q.length)S=blank();render();};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
