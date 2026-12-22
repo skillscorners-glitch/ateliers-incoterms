@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision · Où passe le risque ?</title>
+<meta name="claude:search" content="Atelier de révision Incoterms 2020 : sur la fiche des 11 règles, les barres de coûts sont masquées. Pour chaque règle, le participant glisse le losange jaune jusqu'au point où le risque passe à l'acheteur : usine, remise au transporteur, le long du navire, à bord, port d'arrivée, lieu de destination, déchargé. Validation, correction avec l'écart en rouge, barres de coûts révélées et score sur 11.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#eef3fa,#131e3d);--line:light-dark(#d5deec,#2a3a66);--rail:light-dark(#e3e9f2,#1d2a50);--bar:light-dark(#1f4fbf,#5b8cff);--gold:#f2b705;--card:light-dark(#f7f9fc,#111b38)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);color:#fff}
+header .wrap{padding:20px 18px 16px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px}
+header h1{font-size:clamp(26px,4.5vw,38px);margin-top:4px}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px}
+main .wrap{padding-top:18px;padding-bottom:30px}
+
+/* chart */
+.sc{overflow-x:auto;padding-bottom:6px}
+#chart{min-width:1040px;background:var(--bg);padding:14px 10px 12px;border-radius:14px}
+.grid{display:grid;grid-template-columns:62px 318px minmax(0,1fr);align-items:center}
+.stations{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;align-items:end;padding-bottom:6px}
+.st .ic{font-size:26px;line-height:1}
+.st .lb{font-weight:700;font-size:13px;line-height:1.2;margin-top:4px}
+.st .sb{font-size:11.5px;color:var(--mute);line-height:1.2}
+.hd{font-weight:700;font-size:13px;color:var(--mute);padding:0 0 8px 8px;align-self:end}
+.grp{grid-row:span var(--n);align-self:stretch;margin:3px 0;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:13px;text-align:center;padding:6px 0}
+.grp.all{background:#007a37}.grp.sea{background:#1d6fb8}
+.rw{display:contents}
+.code{display:flex;align-items:center;gap:10px;margin:3px 0 3px 8px;padding:5px 10px;border-radius:10px;border:2px solid transparent;background:var(--tint);height:48px;width:calc(100% - 8px);text-align:left}
+.code b{font-family:Archivo,Arial,sans-serif;font-size:22px;color:var(--navy);min-width:52px}
+.code span{font-size:13px;line-height:1.25}
+.code span i{font-style:normal;color:var(--mute);display:block}
+.track{position:relative;height:48px;margin:3px 0}
+.track .rail{position:absolute;left:0;right:0;top:50%;height:12px;transform:translateY(-50%);background:var(--rail);border-radius:6px}
+.track .bar{position:absolute;left:0;top:50%;height:12px;transform:translateY(-50%);background:var(--bar);border-radius:6px}
+.track .dm{position:absolute;top:50%;width:22px;height:22px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);border-radius:3px}
+.track .tg{position:absolute;top:50%;transform:translate(10px,-50%);font-size:11.5px;font-weight:700;background:var(--deep);color:#fff;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.vline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14px}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend .sw{width:40px;height:12px;border-radius:6px;background:var(--bar)}
+.legend .sw.g{background:var(--rail)}
+.legend .d{width:16px;height:16px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.legend .r{margin-left:auto;font-weight:700;color:var(--navy)}
+
+/* interactive */
+.row-sel .code{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.dim .code,.dim .track{opacity:.32}
+.hint{margin:0 0 10px;color:var(--mute);font-size:15px}
+.cmp{margin-top:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cc h2{font-size:30px;color:var(--navy)}
+.cc .nm{color:var(--mute);font-weight:600;margin:2px 0 10px}
+.cc dl{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.cc dt{color:var(--mute);font-weight:600}
+.cc dd{margin:0;font-weight:600}
+.w{display:inline-block;border-radius:6px;padding:0 7px;color:#fff;font-size:13px;font-weight:700}
+.w.V{background:#002060}.w.A{background:#007a37}
+.diff{grid-column:1/-1;background:var(--tint);border-radius:14px;padding:14px 16px}
+.diff h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.diff ul{margin:0;padding-left:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tools .hint{margin:0}
+.pdf{min-height:46px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:700;padding:0 18px;font-size:16px}
+.pdf:disabled{opacity:.6}
+@media print{@page{size:A4 landscape;margin:8mm}header,footer,.noshot,.clr{display:none!important}body{background:#fff}.sc{overflow:visible}#chart{min-width:0;zoom:.78}.cmp{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.clr{min-height:40px;border-radius:10px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-weight:700;padding:0 14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:12px;padding-bottom:18px}
+</style>
+<style>
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar2 label{font-weight:600;color:var(--mute);font-size:15px}
+.bar2 input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);width:200px;font:inherit;color:inherit}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:16px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.sp{flex:1 1 auto}
+.code{cursor:default}
+.track{cursor:pointer;touch-action:none}
+.track .stop{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--line)}
+.track .start{position:absolute;top:50%;left:0;transform:translate(0,-50%);font-size:11px;font-weight:700;color:var(--mute)}
+.track .dm{cursor:grab;z-index:3;transition:left .15s}
+.track .dm.moving{transition:none;cursor:grabbing;box-shadow:0 0 0 4px rgba(242,183,5,.35)}
+.track .dm.zero{left:2.5%!important}
+.track .dm.bad{background:#d9342b}
+.track .dm.ok{background:var(--gold)}
+.track .dm.good{background:transparent;border:3px dashed #007a37;box-shadow:none;z-index:2}
+.track .gap{position:absolute;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#d9342b 0 8px,transparent 8px 13px);z-index:1}
+.track .bar{transition:width .5s}
+.rowres{position:absolute;right:-4px;top:50%;transform:translate(100%,-50%);font-weight:800;font-size:18px;width:26px;text-align:center}
+#chart{padding-right:40px}
+.sum{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--tint);border-radius:14px;padding:14px 16px}
+.sum .big{font-family:Archivo,Arial,sans-serif;font-size:52px;font-weight:800;color:var(--navy);line-height:1}
+.sum ul{margin:0;padding-left:20px;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.legend .d.r{background:#d9342b}
+.legend .d.g{background:transparent;border:2px dashed #007a37}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><div class="kicker">Formation Incoterms® 2020 · Révision</div>
+  <h1>Où passe le risque ?</h1>
+  <p>Glissez chaque losange jaune jusqu'au point où le risque passe à l'acheteur. Puis validez.</p></div>
+  <div class="timer" role="group" aria-label="Chronomètre 5 minutes"><output id="tShow">5:00</output><button type="button" id="tGo">Démarrer</button></div>
+</div></header>
+<main><div class="wrap">
+  <div class="bar2"><label for="team">Équipe</label><input id="team" placeholder="Nom de l'équipe" maxlength="30"><span class="sp"></span>
+    <button class="btn ghost" type="button" id="bEx">Exemple</button><button class="btn ghost" type="button" id="bReset">Recommencer</button></div>
+  <p class="hint">Sur téléphone, touchez directement le point voulu sur la ligne. Les barres bleues des coûts apparaissent après la validation.</p>
+  <div class="sc"><div id="chart"></div></div>
+  <div class="foot"><button class="btn" type="button" id="bVal">Valider</button><span class="legend" id="left" style="background:none;padding:0"></span></div>
+  <div id="res"></div>
+</div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+<script>
+{
+const ST=[['🏭','Usine','du vendeur'],['🚚','Remise au','1er transporteur'],['⚓','Port de départ','le long du navire'],['🚢','Port de départ','à bord du navire'],['🏗️','Port','d\'arrivée'],['📍','Lieu de','destination'],['📦','Lieu de destination','déchargé']];
+const R=[
+ {c:'EXW',en:'Ex Works',fr:'À l\'usine',g:'all',risk:0,cost:0,del:'Dans l\'usine du vendeur, non chargé',tr:'A',ins:'Acheteur (non obligatoire)',exp:'A',imp:'A'},
+ {c:'FCA',en:'Free Carrier',fr:'Franco transporteur',g:'all',risk:1,cost:1,del:'Remise au transporteur de l\'acheteur',tr:'A',ins:'Acheteur (non obligatoire)',exp:'V',imp:'A'},
+ {c:'CPT',en:'Carriage Paid To',fr:'Port payé jusqu\'à',g:'all',risk:1,cost:5,del:'Remise au premier transporteur',tr:'V',ins:'Acheteur (non obligatoire)',exp:'V',imp:'A'},
+ {c:'CIP',en:'Carriage and Insurance Paid To',fr:'Port payé, assurance comprise, jusqu\'à',g:'all',risk:1,cost:5,del:'Remise au premier transporteur',tr:'V',ins:'Vendeur, obligatoire, tous risques (ICC A)',exp:'V',imp:'A'},
+ {c:'DAP',en:'Delivered at Place',fr:'Rendu au lieu de destination',g:'all',risk:5,cost:5,del:'Au lieu de destination, prêt à décharger',tr:'V',ins:'Vendeur (non obligatoire, il porte le risque)',exp:'V',imp:'A'},
+ {c:'DPU',en:'Delivered at Place Unloaded',fr:'Rendu au lieu de destination déchargé',g:'all',risk:6,cost:6,del:'Au lieu de destination, déchargé',tr:'V',ins:'Vendeur (non obligatoire, il porte le risque)',exp:'V',imp:'A'},
+ {c:'DDP',en:'Delivered Duty Paid',fr:'Rendu droits acquittés',g:'all',risk:5,cost:5,tag:'+ droits et taxes import',del:'Au lieu de destination, dédouané, prêt à décharger',tr:'V',ins:'Vendeur (non obligatoire, il porte le risque)',exp:'V',imp:'V'},
+ {c:'FAS',en:'Free Alongside Ship',fr:'Franco le long du navire',g:'sea',risk:2,cost:2,del:'Le long du navire, au port de départ',tr:'A',ins:'Acheteur (non obligatoire)',exp:'V',imp:'A'},
+ {c:'FOB',en:'Free On Board',fr:'Franco à bord',g:'sea',risk:3,cost:3,del:'À bord du navire, au port de départ',tr:'A',ins:'Acheteur (non obligatoire)',exp:'V',imp:'A'},
+ {c:'CFR',en:'Cost and Freight',fr:'Coût et fret',g:'sea',risk:3,cost:4,del:'À bord du navire, au port de départ',tr:'V',ins:'Acheteur (non obligatoire)',exp:'V',imp:'A'},
+ {c:'CIF',en:'Cost, Insurance and Freight',fr:'Coût, assurance et fret',g:'sea',risk:3,cost:4,del:'À bord du navire, au port de départ',tr:'V',ins:'Vendeur, obligatoire, minimum ICC C',exp:'V',imp:'A'}
+];
+
+const pct=i=>((i+.5)/7*100);
+const KEY='revision-risque-v1';
+const $=i=>document.getElementById(i);
+let S;const blank=()=>({team:'',pos:{},done:false});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const placed=()=>R.filter(r=>S.pos[r.c]!==undefined).length;
+const score=()=>R.filter(r=>S.pos[r.c]===r.risk).length;
+function chart(){
+  let h=`<div class="grid"><div></div><div class="hd">Règle · anglais · <i style="font-style:normal">français</i></div><div class="stations">${ST.map(s=>`<div class="st"><div class="ic" aria-hidden="true">${s[0]}</div><div class="lb">${s[1]}</div><div class="sb">${s[2]}</div></div>`).join('')}</div>`;
+  ['all','sea'].forEach(g=>{const rs=R.filter(r=>r.g===g);
+    rs.forEach((r,k)=>{
+      if(k===0)h+=`<div class="grp ${g}" style="grid-row:span ${rs.length}">${g==='all'?'Tous modes de transport · 7 règles':'Maritime uniquement · 4 règles'}</div>`;
+      const p=S.pos[r.c],has=p!==undefined;
+      let extra='',dcls='dm';
+      if(!has)dcls+=' zero';
+      if(S.done){const ok=p===r.risk;dcls+=ok?' ok':' bad';
+        extra+=(r.cost>0?`<span class="bar" style="width:${pct(r.cost)}%"></span>`:'');
+        if(!ok){extra+=`<span class="dm good" style="left:${pct(r.risk)}%" title="Bonne position"></span>`;
+          if(has){const a=Math.min(pct(p),pct(r.risk)),b=Math.max(pct(p),pct(r.risk));extra+=`<span class="gap" style="left:${a}%;width:${b-a}%"></span>`;}}
+        if(r.tag)extra+=`<span class="tg" style="left:${pct(r.cost)}%">${r.tag}</span>`;
+        extra+=`<span class="rowres" style="color:${ok?'#007a37':'#d9342b'}">${ok?'✓':'✗'}</span>`;}
+      h+=`<div class="code" style="grid-column:2"><b>${r.c}</b><span>${r.en}<i>(${r.fr})</i></span></div>
+      <div class="track" data-c="${r.c}">${ST.map((_,i)=>`<span class="vline" style="left:${pct(i)}%"></span><span class="stop" style="left:${pct(i)}%"></span>`).join('')}<span class="rail"></span>${extra}
+        <span class="${dcls}" data-dm="${r.c}" style="left:${has?pct(p):2.5}%" role="slider" tabindex="0" aria-label="Transfert du risque ${r.c}" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${has?p+1:0}" aria-valuetext="${has?ST[p][1]+' '+ST[p][2]:'Non placé'}"></span></div>`;
+    });});
+  h+=`</div><div class="legend"><span class="k"><span class="d"></span>Votre choix</span>${S.done?`<span class="k"><span class="d r"></span>Erreur</span><span class="k"><span class="d g"></span>Bonne position</span><span class="k"><span class="sw"></span>Coûts payés par le vendeur</span>`:''}<span class="r">${S.done?'Le pointillé rouge montre l\'écart':'Point de départ : 0, à gauche de chaque ligne'}</span></div>`;
+  $('chart').innerHTML=h;
+}
+function render(){
+  chart();$('team').value=S.team;
+  const n=placed();$('bVal').disabled=S.done;$('bVal').textContent=S.done?'Validé':'Valider';
+  $('left').textContent=S.done?'':(n<R.length?`${R.length-n} losange${R.length-n>1?'s':''} encore à 0`:'Tous les losanges sont placés');
+  if(S.done){const p=score(),bad=R.filter(r=>S.pos[r.c]!==r.risk);
+    $('res').innerHTML=`<div class="sum"><div><div class="big">${p} / ${R.length}</div><div>${S.team?S.team+' · ':''}${p===R.length?'Parfait !':p>=8?'Très bien.':'Revoyez les écarts en rouge.'}</div></div>
+    ${bad.length?`<ul>${bad.map(r=>`<li><b>${r.c}</b> : le risque passe au point « ${ST[r.risk][1]} ${ST[r.risk][2]} »${S.pos[r.c]!==undefined?`, pas « ${ST[S.pos[r.c]][1]} ${ST[S.pos[r.c]][2]} »`:' (non placé)'}.</li>`).join('')}</ul>`:''}
+    <span class="sp"></span><button class="btn ghost" type="button" id="bAgain">Recommencer</button></div>`;}
+  else $('res').innerHTML='';
+  save();
+}
+const nearest=(track,x)=>{const r=track.getBoundingClientRect();const f=(x-r.left)/r.width*7-.5;return Math.max(0,Math.min(6,Math.round(f)));};
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  if(S.done)return;const t=e.target.closest('.track');if(!t)return;
+  const c=t.dataset.c;const dm=t.querySelector(`[data-dm="${c}"]`);
+  drag={c,t,dm};dm.classList.add('moving');dm.classList.remove('zero');
+  move(e);e.preventDefault();
+});
+function move(e){if(!drag)return;const r=drag.t.getBoundingClientRect();const x=Math.max(r.left,Math.min(r.right,e.clientX));drag.dm.style.left=((x-r.left)/r.width*100)+'%';}
+document.addEventListener('pointermove',e=>{if(drag){e.preventDefault();move(e);}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;S.pos[d.c]=nearest(d.t,e.clientX);render();});
+document.addEventListener('keydown',e=>{const dm=e.target.closest&&e.target.closest('[data-dm]');if(!dm||S.done)return;const c=dm.dataset.dm;let p=S.pos[c];
+  if(e.key==='ArrowRight'){p=p===undefined?0:Math.min(6,p+1);}else if(e.key==='ArrowLeft'){p=p===undefined?0:Math.max(0,p-1);}else return;
+  e.preventDefault();S.pos[c]=p;render();document.querySelector(`[data-dm="${c}"]`).focus();});
+$('bVal').addEventListener('click',()=>{const n=placed();if(n<R.length&&!confirm(`${R.length-n} losange(s) encore à 0. Valider quand même ?`))return;S.done=true;render();window.scrollTo({top:0,behavior:'smooth'});});
+const reset=()=>{const t=S.team;S=blank();S.team=t;render();left=300;show();};
+$('bReset').addEventListener('click',reset);
+document.addEventListener('click',e=>{if(e.target.id==='bAgain'){reset();window.scrollTo({top:0,behavior:'smooth'});}});
+$('bEx').addEventListener('click',()=>{if(S.done)return;S.pos.EXW=0;render();
+  const t=document.createElement('div');t.textContent='Exemple : en EXW, le risque passe dans l\'usine du vendeur.';t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#002060;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:9';document.body.appendChild(t);setTimeout(()=>t.remove(),2600);});
+$('team').addEventListener('input',e=>{S.team=e.target.value;save();});
+let left=300,tick=null;
+const show=()=>{$('tShow').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tShow').classList.toggle('end',left===0);};
+$('tGo').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(left===0)left=300;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);});
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}S=(d&&d.S)||saved||blank();if(!S.pos)S=blank();render();};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
