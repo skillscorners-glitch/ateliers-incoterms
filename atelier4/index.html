@@ -51,26 +51,44 @@ main .wrap{padding-top:20px;padding-bottom:36px}
 .rhead h2{font-size:clamp(30px,6vw,40px);color:var(--navy)}
 .rhead .nm{color:var(--mute);font-weight:600}
 .hint{margin:0 0 14px;color:var(--mute);font-size:15px}
-.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:20px;margin-bottom:16px}
-.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.col{border-radius:14px;padding:12px;min-height:150px;border:2px dashed var(--line)}
-.col h3{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.col.v h3{color:var(--navy)}.col.a h3{color:var(--green)}
-.col .list{display:grid;gap:8px}
-.col .empty{color:var(--mute);font-size:14px}
-.tile{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
-.pool .tile{flex:1 1 260px}
-.tile .t{font-weight:700;display:flex;gap:8px;align-items:center}
-.tile .ic{font-size:20px}
-.tile .acts{display:flex;gap:8px}
-.tile .acts button{flex:1 1 0;min-height:42px;border-radius:9px;border:2px solid var(--navy);background:transparent;font-weight:700;font-size:15px;color:var(--navy)}
-.tile .acts button.a{border-color:var(--green);color:var(--green)}
-.tile .acts button.back{flex:0 0 auto;border-color:var(--line);color:var(--mute);padding:0 12px}
-.tile.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--bg))}
-.tile.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
+.pool{display:flex;flex-wrap:wrap;gap:26px 14px;margin:6px 0 26px;padding:18px 14px 26px;border-radius:16px;background:var(--tint)}
+.pool .pz{flex:1 1 250px}
+.pool-t{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 -4px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.col{--cbg:var(--card);background:var(--cbg);border-radius:16px;padding:12px 12px 30px;min-height:220px;border:2px dashed transparent;transition:border-color .15s,background .15s}
+.col.hot,.col.armed{border-color:var(--green);--cbg:color-mix(in srgb,var(--green) 7%,var(--card))}
+.col.v.hot,.col.v.armed{border-color:var(--navy);--cbg:color-mix(in srgb,var(--navy) 7%,var(--card))}
+.stack{display:flex;flex-direction:column}
+/* puzzle piece: body + bottom tab + top socket */
+.pz{--pc:var(--bg);--pb:light-dark(#8a9bb8,#4a5d8f);position:relative;background:var(--pc);border:2px solid var(--pb);border-radius:10px;padding:20px 16px 22px;min-height:80px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pz::after{content:"";position:absolute;left:50%;bottom:-21px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--pc);border:2px solid var(--pb);clip-path:inset(50% -3px -3px -3px)}
+.pz::before{content:"";position:absolute;left:50%;top:-21px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--sock,var(--tint));border:2px solid var(--pb);clip-path:inset(50% -3px -3px -3px)}
+.stack .pz{--sock:var(--cbg);border-radius:0;margin-top:-2px}
+.stack .pz:first-child{margin-top:0}
+.pz.cap{--pc:var(--navy);--pb:var(--navy);color:#fff;min-height:54px;padding:12px 14px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:8px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:20px}
+.pz.cap::before{display:none}
+.col.a .pz.cap{--pc:#007a37;--pb:#007a37}
+.stack .pz:last-child:not(.cap){border-radius:0 0 12px 12px}
+.pz.slot{--pc:transparent;--pb:var(--line);border-style:dashed;color:var(--mute);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:0 0 12px 12px}
+.pz.slot::after{display:none}
+.pz.slot::before{border-style:dashed}
+.pool .pz,.col .pz.piece{cursor:grab}
+.pz.piece:hover{--pb:var(--navy)}
+.pz.sel{--pb:#f2b705;box-shadow:0 0 0 3px #f2b705}
+.pz.right{--pc:color-mix(in srgb,var(--green) 14%,var(--bg));--pb:var(--green)}
+.pz.wrong{--pc:color-mix(in srgb,var(--warn) 12%,var(--bg));--pb:var(--warn)}
+.pz .t{font-weight:700;display:flex;gap:10px;align-items:center;font-size:16px}
+.pz .ic{font-size:24px}
+.pz .x{position:absolute;top:6px;right:6px;border:0;background:transparent;color:var(--mute);font-size:18px;width:30px;height:30px;border-radius:8px}
+.pz .x:hover{background:var(--tint)}
+.pz .why{font-size:14px;margin:8px 0 0}
+.pz .why b{color:var(--warn)}.pz.right .why b{color:var(--green)}
+.dragging{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.tapbar{display:none;gap:10px;margin:-14px 0 18px}
+.tapbar.on{display:flex}
+.tapbar button{flex:1 1 0;min-height:48px;border-radius:12px;font-weight:800;font-size:16px;border:0;color:#fff;background:var(--navy)}
+.tapbar button.a{background:#007a37}
 .tile .why{font-size:14px;margin:0}
-.tile .why b{color:var(--warn)}
-.tile.right .why b{color:var(--green)}
 .ref{font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:auto;white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .res{font-weight:700;font-size:18px}
@@ -101,7 +119,7 @@ footer .wrap{padding-top:14px;padding-bottom:20px}
     <div>
       <div class="kicker">Formation Incoterms® 2020 · Chapitre 2 · Atelier 4</div>
       <h1>Puzzle des obligations</h1>
-      <p>Pour chaque règle, placez chaque carte du côté de celui qui s'en charge : le <b>vendeur</b> ou l'<b>acheteur</b>. Puis vérifiez.</p>
+      <p>Pour chaque règle, placez chaque pièce du puzzle du côté de celui qui s'en charge : le <b>vendeur</b> ou l'<b>acheteur</b>. Puis vérifiez.</p>
     </div>
     <div class="timer" role="group" aria-label="Chronomètre 20 minutes">
       <output id="tShow">20:00</output>
@@ -131,12 +149,12 @@ footer .wrap{padding-top:14px;padding-bottom:20px}
 <script>
 {
 const CARDS=[
- {k:'exp',ic:'📤',t:'Dédouanement export',ref:'A7 / B7'},
- {k:'chg',ic:'🏗️',t:'Chargement au départ',ref:'A2 / B2'},
- {k:'trp',ic:'🚚',t:'Transport principal',ref:'A4 / B4'},
- {k:'ass',ic:'🛡️',t:'Assurance du transport principal',ref:'A5 / B5'},
- {k:'dch',ic:'📦',t:'Déchargement à destination',ref:'A2 / B2'},
- {k:'imp',ic:'📥',t:'Dédouanement import, droits et taxes',ref:'A7 / B7'}
+ {k:'exp',ic:'📤',t:'Dédouanement export',ref:'A7 / B7',col:'#dbe7ff'},
+ {k:'chg',ic:'🏗️',t:'Chargement au départ',ref:'A2 / B2',col:'#ffe9c7'},
+ {k:'trp',ic:'🚚',t:'Transport principal',ref:'A4 / B4',col:'#d9f2e3'},
+ {k:'ass',ic:'🛡️',t:'Assurance du transport principal',ref:'A5 / B5',col:'#efe0ff'},
+ {k:'dch',ic:'📦',t:'Déchargement à destination',ref:'A2 / B2',col:'#ffdede'},
+ {k:'imp',ic:'📥',t:'Dédouanement import, droits et taxes',ref:'A7 / B7',col:'#d6f1f5'}
 ];
 // V = vendeur, A = acheteur ; order = CARDS
 const R={
@@ -180,35 +198,69 @@ function rulesBar(){
     return `<button type="button" data-r="${c}" class="${S.view==='rule'&&S.cur===c?'cur':''}" title="${R[c].n[0]} · ${R[c].n[1]}">${c}${s}</button>`;}).join('');
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lvl===S.lvl)));
 }
-function tile(c,cd,i,side){
-  const done=S.chk[c];
-  let cls='tile',extra='';
-  if(done){const ok=side===R[c].a[i];cls+=ok?' right':' wrong';
+function piece(c,cd,i,side,z){
+  const done=S.chk[c];let cls='pz piece',extra='';
+  if(done){const ok=side===R[c].a[i];cls='pz '+(ok?'right':'wrong');
     extra=`<p class="why"><b>${ok?'Correct.':'Non : '+who(R[c].a[i])+'.'}</b> ${why(c,cd.k,R[c].a[i])}</p>`;}
-  let acts='';
-  if(!done){acts=side?`<div class="acts"><button type="button" class="back" data-mv="${cd.k}" data-to="">↩ Retirer</button></div>`
-    :`<div class="acts"><button type="button" data-mv="${cd.k}" data-to="V">← Vendeur</button><button type="button" class="a" data-mv="${cd.k}" data-to="A">Acheteur →</button></div>`;}
-  return `<div class="${cls}"><div class="t"><span class="ic" aria-hidden="true">${cd.ic}</span>${cd.t}${done?`<span class="ref">${cd.ref}</span>`:''}</div>${acts}${extra}</div>`;
+  if(!done&&sel===cd.k)cls+=' sel';
+  return `<div class="${cls}" data-pc="${cd.k}" style="z-index:${z};${done?'':'--pc:light-dark('+cd.col+',#1c2a52)'}" ${done?'':'tabindex="0" role="button" aria-label="Pièce : '+cd.t+'"'}>
+    <div class="t"><span class="ic" aria-hidden="true">${cd.ic}</span>${cd.t}${done?`<span class="ref">${cd.ref}</span>`:''}</div>
+    ${!done&&side?`<button type="button" class="x" data-mv="${cd.k}" data-to="" aria-label="Retirer la pièce">✕</button>`:''}${extra}</div>`;
 }
+let sel=null;
 function ruleView(){
   const c=S.cur,r=R[c],pl=S.pl[c]||{},done=S.chk[c];
   const pool=CARDS.map((cd,i)=>[cd,i]).filter(([cd])=>!pl[cd.k]);
-  const col=side=>{const items=CARDS.map((cd,i)=>[cd,i]).filter(([cd])=>pl[cd.k]===side);
-    return items.length?items.map(([cd,i])=>tile(c,cd,i,side)).join(''):'<p class="empty">Aucune carte pour l\'instant.</p>';};
+  if(sel&&pl[sel])sel=null;
+  const col=(side,lab,ic)=>{const items=CARDS.map((cd,i)=>[cd,i]).filter(([cd])=>pl[cd.k]===side);
+    let h=`<div class="pz cap" style="z-index:50"><span aria-hidden="true">${ic}</span>${lab}</div>`;
+    h+=items.map(([cd,i],k)=>piece(c,cd,i,side,49-k)).join('');
+    if(!done)h+=`<div class="pz slot" style="z-index:1">${sel?'Touchez ici pour placer la pièce':'Glissez une pièce ici'}</div>`;
+    return `<div class="col ${side==='V'?'v':'a'}${sel&&!done?' armed':''}" data-drop="${side}"><div class="stack">${h}</div></div>`;};
   const idx=list().indexOf(c),nxt=list()[idx+1];
   let foot='';
-  if(!done){foot=`<button class="btn" type="button" data-act="check" ${pool.length?'disabled':''}>Vérifier ${c}</button><span class="legend">${pool.length?`Encore ${pool.length} carte${pool.length>1?'s':''} à placer`:'Toutes les cartes sont placées'}</span>`;}
+  if(!done){foot=`<button class="btn" type="button" data-act="check" ${pool.length?'disabled':''}>Vérifier ${c}</button><span class="legend">${pool.length?`Encore ${pool.length} pièce${pool.length>1?'s':''} à placer`:'Le puzzle est complet'}</span>`;}
   else{const p=ruleScore(c);foot=`<span class="res ${p===6?'ok':'ko'}">${p} / 6 ${p===6?'· Parfait !':'· Lisez les explications en rouge'}</span><span class="sp"></span><button class="btn ghost" type="button" data-act="redo">Refaire ${c}</button>${nxt?`<button class="btn" type="button" data-r="${nxt}">Règle suivante : ${nxt}</button>`:`<button class="btn" type="button" data-act="final">Voir le tableau final</button>`}`;}
   return `<div class="card">
     <div class="rhead"><h2>${c}</h2><span class="nm">(${r.n[0]} · ${r.n[1]})</span></div>
-    <p class="hint">${r.p?`Cas étudié : <b>${r.p}</b>. `:''}${done?'Correction : chaque carte affiche sa référence dans les Incoterms® 2020 (A = vendeur, B = acheteur).':'Touchez « Vendeur » ou « Acheteur » sous chaque carte.'}</p>
-    ${pool.length&&!done?`<div class="pool">${pool.map(([cd,i])=>tile(c,cd,i,'')).join('')}</div>`:''}
-    <div class="board">
-      <div class="col v"><h3>🏭 Vendeur</h3><div class="list">${col('V')}</div></div>
-      <div class="col a"><h3>🏢 Acheteur</h3><div class="list">${col('A')}</div></div>
-    </div>
+    <p class="hint">${r.p?`Cas étudié : <b>${r.p}</b>. `:''}${done?'Correction : chaque pièce affiche sa référence dans les Incoterms® 2020 (A = vendeur, B = acheteur).':'Glissez chaque pièce du puzzle dans la colonne Vendeur ou Acheteur. Sur téléphone : touchez une pièce, puis la colonne.'}</p>
+    ${pool.length&&!done?`<p class="pool-t">Pièces à placer</p><div class="pool">${pool.map(([cd,i],k)=>piece(c,cd,i,'',20-k)).join('')}</div>
+    <div class="tapbar${sel?' on':''}"><button type="button" data-tap="V">← Placer chez le Vendeur</button><button type="button" class="a" data-tap="A">Placer chez l'Acheteur →</button></div>`:''}
+    <div class="board">${col('V','Vendeur','🏭')}${col('A','Acheteur','🏢')}</div>
     <div class="foot">${foot}</div></div>`;
 }
+function place(k,side){const c=S.cur;S.pl[c]=S.pl[c]||{};if(side)S.pl[c][k]=side;else delete S.pl[c][k];sel=null;render();}
+// drag with pointer events (mouse + touch)
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  const p=e.target.closest('.pz.piece');if(!p||S.chk[S.cur])return;
+  drag={k:p.dataset.pc,el:p,x:e.clientX,y:e.clientY,moved:false,g:null};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+  e.preventDefault();
+  if(!drag.moved){drag.moved=true;const r=drag.el.getBoundingClientRect();const g=drag.el.cloneNode(true);g.classList.add('dragging');g.style.width=r.width+'px';g.style.zIndex=1000;document.body.appendChild(g);drag.g=g;drag.dx=e.clientX-r.left;drag.dy=e.clientY-r.top;drag.el.style.opacity='.3';}
+  if(e.clientY>innerHeight-70)scrollBy(0,14);else if(e.clientY<70)scrollBy(0,-14);
+  drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+  document.querySelectorAll('.col').forEach(c=>c.classList.remove('hot'));
+  const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');if(under)under.classList.add('hot');
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;
+  if(d.moved){d.g.remove();d.el.style.opacity='';
+    const under=document.elementFromPoint(e.clientX,e.clientY);const col=under&&under.closest('[data-drop]');
+    const inPool=under&&under.closest('.pool');
+    if(col)place(d.k,col.dataset.drop);else if(inPool)place(d.k,'');else render();}
+  else{sel=sel===d.k?null:d.k;render();}
+});
+document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('.pz.piece');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=sel===p.dataset.pc?null:p.dataset.pc;render();}});
+document.addEventListener('click',e=>{
+  if(!sel||S.chk[S.cur])return;
+  const t=e.target.closest('[data-tap]');if(t){place(sel,t.dataset.tap);return;}
+  const col=e.target.closest('[data-drop]');if(col&&!e.target.closest('.pz.piece')&&!e.target.closest('button'))place(sel,col.dataset.drop);
+});
 function finalView(){
   const ls=list(),checked=ls.filter(c=>S.chk[c]);
   const tot=checked.reduce((s,c)=>s+ruleScore(c),0),max=checked.length*6;
@@ -239,7 +291,7 @@ document.body.addEventListener('click',e=>{
   if(b.dataset.mv!==undefined){const c=S.cur;S.pl[c]=S.pl[c]||{};if(b.dataset.to)S.pl[c][b.dataset.mv]=b.dataset.to;else delete S.pl[c][b.dataset.mv];render();return;}
   const a=b.dataset.act;
   if(a==='check'){S.chk[S.cur]=true;render();}
-  if(a==='redo'){delete S.chk[S.cur];delete S.pl[S.cur];render();}
+  if(a==='redo'){delete S.chk[S.cur];delete S.pl[S.cur];sel=null;render();}
   if(a==='final'){S.view='final';render();window.scrollTo({top:0,behavior:'smooth'});}
   if(a==='copy'){const t=fiche();(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Fiche copiée'),()=>{prompt('Copiez la fiche :',t)});}
 });
