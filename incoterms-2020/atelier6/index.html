@@ -195,6 +195,7 @@ footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid
       <div class="row"><button type="button" class="mic" id="mic" hidden>📞 Call</button><span class="hint" id="micH">Exemple : « J'ai un import urgent de petits colis de Stuttgart, j'en ai besoin pour demain à Kénitra. Qu'est-ce que je peux faire ? »</span></div>
       <textarea id="txt" aria-label="Votre demande" placeholder="Décrivez votre besoin en quelques mots…"></textarea>
       <div class="row"><button type="button" class="btn go" id="bProp">✨ Proposer une solution</button><button type="button" class="btn ghost" id="bIaClr" style="border-color:#fff;color:#fff">Effacer</button><span class="hint" id="mode"></span></div>
+      <div class="row" id="aiLinkRow"><a class="btn" id="aiLink" href="https://claude.ai/artifact/NDesfg7KbtkMt1DDT9t3tp" target="_blank" rel="noopener" style="text-decoration:none;background:#002060;color:#fff">🤖 Consulter la vraie IA (compte Claude)</a><span class="hint">Sur ce site, la proposition est faite par l'assistant de la formation. Pour une proposition faite par l'IA, ouvrez ce lien avec votre compte Claude.</span></div>
     </div>
     <div id="iaOut" aria-live="polite"></div>
   </section>
@@ -488,7 +489,7 @@ $('mic').addEventListener('click',()=>{
   try{const d=await window.claude?.use?.('dictation');if(d){dict=d;$('mic').hidden=false;
     let fin='';d.onPartial(({text})=>{$('txt').value=base+fin+text;});d.onFinal(({text})=>{fin+=text+' ';$('txt').value=base+fin;});
     d.onState(({state})=>{if(state==='listening'){fin='';setOn(true);}else{setOn(false);parse($('txt').value);}});}}catch(e){}
-  try{const s=await window.claude?.use?.('sample');if(s){sample=s;$('mode').textContent='🤖 Proposition faite par l\'IA';}}catch(e){}
+  try{const s=await window.claude?.use?.('sample');if(s){sample=s;$('aiLinkRow').hidden=true;$('mode').textContent='🤖 Proposition faite par l\'IA';}}catch(e){}
 })();
 }
 </script>
