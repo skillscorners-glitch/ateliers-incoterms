@@ -144,6 +144,7 @@ footer .wrap{padding-top:12px;padding-bottom:18px}
     <div id="aiOn" hidden>
       <div class="ai-row">
         <label class="up" for="photo">📷 Choisir une photo<input type="file" id="photo" accept="image/*"></label>
+        <label class="up" for="photoCam">📸 Prendre une photo<input type="file" id="photoCam" accept="image/*" capture="environment"></label>
         <button class="pdf" type="button" id="bAna" disabled>🔍 Analyser avec l'IA</button>
         <button class="clr" type="button" id="bClr" hidden>Effacer</button>
       </div>
@@ -158,6 +159,7 @@ footer .wrap{padding-top:12px;padding-bottom:18px}
     <p class="ai-p">Chargez une photo, regardez-la bien, cochez les événements que vous voyez, puis vérifiez s'ils sont couverts en ICC A, B ou C.</p>
     <div class="ai-row">
       <label class="up" for="photo2">📷 Choisir une photo<input type="file" id="photo2" accept="image/*"></label>
+      <label class="up" for="photo2Cam">📸 Prendre une photo<input type="file" id="photo2Cam" accept="image/*" capture="environment"></label>
       <button class="clr" type="button" id="bClr2" hidden>Effacer</button>
     </div>
     <div class="ai-out"><img id="prev2" alt="Photo chargée" hidden><div id="res2" aria-live="polite"></div></div>
@@ -256,9 +258,9 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
   if(sel.includes(id))sel=sel.filter(x=>x!==id);else{if(sel.length>=3)return;sel.push(id);}
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(sel.includes(c.dataset.id))));$('bChk').disabled=!sel.length;});
 $('bChk').addEventListener('click',()=>show(sel.map(id=>({id})),'','res2'));
-$('photo2').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  blob2=await shrink(f);$('prev2').src=URL.createObjectURL(blob2);$('prev2').hidden=false;$('bClr2').hidden=false;$('res2').textContent='';});
-$('bClr2').addEventListener('click',()=>{blob2=null;sel=[];$('photo2').value='';$('prev2').hidden=true;$('bClr2').hidden=true;$('res2').textContent='';hits=[];rows();
+['photo2','photo2Cam'].forEach(i=>$(i).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  blob2=await shrink(f);$('prev2').src=URL.createObjectURL(blob2);$('prev2').hidden=false;$('bClr2').hidden=false;$('res2').textContent='';}));
+$('bClr2').addEventListener('click',()=>{blob2=null;sel=[];$('photo2').value='';$('photo2Cam').value='';$('prev2').hidden=true;$('bClr2').hidden=true;$('res2').textContent='';hits=[];rows();
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('bChk').disabled=true;});
 // Étape 2 : support IA
 (async()=>{
@@ -267,9 +269,9 @@ $('bClr2').addEventListener('click',()=>{blob2=null;sel=[];$('photo2').value='';
   let lim={};try{lim=await sample.limits();}catch(e){}
   if(!lim.images)return;
   $('aiOff').hidden=true;$('aiOn').hidden=false;
-  $('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-    blob=await shrink(f);$('prev').src=URL.createObjectURL(blob);$('prev').hidden=false;$('bAna').disabled=false;$('bClr').hidden=false;$('res').textContent='';});
-  $('bClr').addEventListener('click',()=>{blob=null;$('photo').value='';$('prev').hidden=true;$('bAna').disabled=true;$('bClr').hidden=true;$('res').textContent='';hits=[];rows();});
+  ['photo','photoCam'].forEach(i=>$(i).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+    blob=await shrink(f);$('prev').src=URL.createObjectURL(blob);$('prev').hidden=false;$('bAna').disabled=false;$('bClr').hidden=false;$('res').textContent='';}));
+  $('bClr').addEventListener('click',()=>{blob=null;$('photo').value='';$('photoCam').value='';$('prev').hidden=true;$('bAna').disabled=true;$('bClr').hidden=true;$('res').textContent='';hits=[];rows();});
   $('bAna').addEventListener('click',async()=>{
     if(!blob)return;$('bAna').disabled=true;$('res').innerHTML='<span class="spin"></span>Analyse de la photo en cours…';
     const list=ALL.map(r=>`${r.id} : ${r[0]}${r[1]?' ('+r[1]+')':''}`).join('\n');
