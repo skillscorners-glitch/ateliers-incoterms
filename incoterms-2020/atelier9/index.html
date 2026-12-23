@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 9 · Analyse de litiges</title>
+<meta name="claude:search" content="Atelier 9 de la formation Incoterms 2020, Analyse de litiges : 6 cas illustrés du plus simple au plus difficile (camion renversé en DAP, machine tombée au déchargement, caisse tombée au chargement en FOB, caisses emportées par les vagues en CIF avec ICC C, navire échoué en CFR, Ever Given canal de Suez et avarie commune). Qui porte le risque, qui paie, l'assurance couvre-t-elle, résultat, recommandations et fiches litiges cause, impact, prévention.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38);--okbg:light-dark(#e3f4ea,#0f3322);--kobg:light-dark(#fbe7e5,#3a1716);--amber:light-dark(#9a5b00,#ffc266)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(28px,5.5vw,42px)}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px;max-width:600px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+main .wrap{padding-top:20px;padding-bottom:36px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{font-weight:600;color:var(--mute);font-size:15px}
+.bar input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);width:200px}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:16px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.sp{flex:1 1 auto}
+.score{font-family:Archivo,Arial,sans-serif;font-weight:800;color:var(--navy)}
+.ctx{background:var(--tint);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.steps button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:46px;padding:4px 12px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
+.steps button .l{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--card);color:var(--mute)}
+.steps button.cur{border-color:var(--navy);background:var(--tint);color:var(--navy)}
+.steps button.done{border-color:var(--green)}
+.steps button.done .l{background:var(--green);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lvl{font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;color:#fff}
+.lvl.l1{background:#007a37}.lvl.l2{background:#1f6fb5}.lvl.l3{background:#b26b00}.lvl.l4{background:#b3261e}
+.num{font-weight:700;color:var(--green);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.card h2{font-size:clamp(22px,3.6vw,28px);margin:8px 0 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.ph{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;cursor:zoom-in;padding:0;display:block;width:100%}
+.ph img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.ph span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.cap{font-size:13px;color:var(--mute);margin-top:4px}
+.sit{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sit p{margin:0 0 8px}
+.cl{display:inline-block;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:15px}
+.cl small{display:block;font-weight:400;font-size:12px;color:#c9d6f2}
+.vsm-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0 8px;font-weight:700;color:var(--navy);font-size:15px}
+.vsm-h .lg{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;font-size:14px}
+.vsm{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.nd{flex:1 1 110px;max-width:190px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--card)}
+.nd .i{font-size:24px;line-height:1}
+.nd b{font-size:13px;line-height:1.25}
+.nd small{font-size:12px;line-height:1.3;font-weight:700}
+.nd.loss{border-color:var(--warn);background:var(--kobg)}.nd.loss small{color:var(--warn)}
+.nd.risk{border-color:var(--green);background:var(--okbg)}.nd.risk small{color:var(--green)}
+.nd.loss.risk small{color:var(--warn)}
+.ar{align-self:center;color:var(--mute);font-size:18px}
+@media (max-width:560px){.vsm{flex-direction:column}.nd{max-width:none;flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:10px;text-align:left;align-items:center}.nd .i{grid-row:span 2}.ar{transform:rotate(90deg)}}
+.qs{margin-top:16px;display:grid;gap:12px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:6px 14px;font-weight:600;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--tint);color:var(--navy)}
+.opt.good{border-color:var(--green);background:var(--okbg);color:var(--green)}
+.opt.bad{border-color:var(--warn);background:var(--kobg);color:var(--warn)}
+.opt:disabled{cursor:default}
+.qfb{margin-top:10px;border-radius:10px;padding:10px 12px;border:2px solid;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.qfb.ok{border-color:var(--green);background:var(--okbg)}.qfb.ok b{color:var(--green)}
+.qfb.ko{border-color:var(--warn);background:var(--kobg)}.qfb.ko b{color:var(--warn)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.hint{color:var(--mute);font-size:14px}
+.res{margin-top:16px;border-radius:14px;border:2px solid var(--navy);overflow:hidden}
+.res .hd{background:var(--deep);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.res .hd h3{font-size:19px}
+.res .hd .pts{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:20px}
+.res .bd{padding:14px 16px;background:var(--bg)}
+.res .bd p{margin:0 0 10px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:4px 0 12px}
+.who div{border-radius:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.who b{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.who span{font-weight:700}
+.res h4{font-size:16px;color:var(--navy);margin:12px 0 6px}
+.res ul{margin:0;padding-left:20px}
+.fiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.fiche div{border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.fiche div b{display:block;font-size:13px;margin-bottom:2px}
+.fiche .c b{color:var(--warn)}.fiche .i b{color:var(--amber)}.fiche .p b{color:var(--green)}
+#final{margin-top:22px}
+#final h2{color:var(--navy);margin-bottom:10px}
+.big{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:0 0 12px}
+.big .s{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:36px;color:var(--navy)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--deep);color:#fff;font-weight:700}
+.rule{margin-top:14px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <div class="kicker">Formation Incoterms® 2020 · Chapitre 3 · Atelier 9</div>
+    <h1>Analyse de litiges</h1>
+    <p>6 sinistres, du plus simple au plus difficile. Regardez la photo, lisez le contrat et dites qui porte le risque, qui paie le dommage et si l'assurance couvre.</p>
+  </div>
+  <div class="timer" role="group" aria-label="Chronomètre 15 minutes"><output id="tOut">15:00</output><button type="button" id="tGo">Démarrer</button></div>
+</div></header>
+<main><div class="wrap">
+  <div class="ctx">🏭 <b>Votre rôle :</b> vous êtes au service achats et logistique d'un équipementier automobile installé à <b>Casablanca</b>, fournisseur de Stellantis. Pour chaque cas, c'est votre marchandise qui a subi un sinistre.</div>
+  <div class="bar">
+    <label for="team">Équipe</label><input id="team" placeholder="Nom de l'équipe" autocomplete="off">
+    <span class="score" id="sc"></span>
+    <span class="sp"></span>
+    <button class="btn ghost" type="button" id="bFin">Fiches litiges</button>
+    <button class="btn ghost" type="button" id="bReset">Recommencer</button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Cas"></nav>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section id="final" hidden>
+    <h2>Fiches litiges : cause, impact, prévention</h2>
+    <div class="big"><span class="s" id="fScore"></span><span id="fTeam"></span></div>
+    <div class="tw"><table><thead><tr><th>Cas</th><th>Contrat</th><th>Qui paie ?</th><th>Cause</th><th>Impact</th><th>Prévention</th><th>Points</th></tr></thead><tbody id="fRows"></tbody></table></div>
+    <div class="rule">À retenir : payer le transport ne veut pas dire porter le risque. Dans les règles en C (CFR, CIF, CPT, CIP), le risque passe au départ. Assurez toujours la marchandise pendant le temps où le risque est chez vous, au bon niveau (ICC A pour des pièces de valeur). Le retard n'est jamais couvert en standard.</div>
+  </section>
+</div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik · Cas pédagogiques, images d'illustration. Cas 6 inspiré de l'Ever Given (canal de Suez, mars 2021).</div></footer>
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+<script>
+{
+const N={FCA:'Free Carrier · Franco transporteur',FOB:'Free On Board · Franco à bord',CFR:'Cost and Freight · Coût et fret',CIF:'Cost, Insurance and Freight · Coût, assurance et fret',DAP:'Delivered at Place · Rendu au lieu de destination',DPU:'Delivered at Place Unloaded · Rendu au lieu de destination déchargé',CIP:'Carriage and Insurance Paid To · Port payé, assurance comprise, jusqu\'à'};
+const LV={1:'Niveau 1 · Simple',2:'Niveau 2 · Moyen',3:'Niveau 3 · Règle en C',4:'Niveau 4 · Expert'};
+const K=[
+ {t:'Camion renversé en Espagne',lv:1,img:'cas1_camion.jpg',alt:'Camion semi-remorque renversé au bord de l\'autoroute, cartons tombés au sol',inc:'DAP',clause:'DAP usine de l\'acheteur, Casablanca – Incoterms® 2020',
+  s:'Vous achetez 20 palettes de pièces plastiques à un fournisseur de Saragosse (Espagne). Le fournisseur organise et paie le camion jusqu\'à votre usine. Sur l\'autoroute, en Espagne, avant le ferry, le camion se renverse. Les cartons sont écrasés.',
+  v:[['🏭','Usine Saragosse',''],['🚛','Autoroute Espagne','📍 Sinistre ici','loss'],['⛴️','Ferry Algésiras – Tanger Med',''],['🏢','Votre usine, Casablanca','🔁 Le risque passe ici','risk']],
+  q:[{q:'Qui porte le risque au moment de l\'accident ?',o:['Le vendeur','L\'acheteur (vous)'],a:0,e:'En DAP, le vendeur garde le risque jusqu\'à l\'arrivée à Casablanca. L\'accident a eu lieu en Espagne, donc avant le transfert du risque.'},
+     {q:'Qui supporte le coût des pièces abîmées ?',o:['Le vendeur (ou son assureur)','L\'acheteur (ou son assureur)','Personne : c\'est un accident'],a:0,e:'Le risque est chez le vendeur : c\'est lui, ou son assureur, qui supporte la perte et renvoie les pièces. Un accident ne change pas la règle de l\'Incoterm.'}],
+  who:['Le vendeur','Le vendeur (ou son assureur)','Non : le vendeur choisit de s\'assurer ou non'],
+  r:'En DAP, le vendeur porte le risque pendant tout le transport, jusqu\'à l\'arrivée à Casablanca, prête pour le déchargement. L\'accident a lieu en Espagne : la perte est pour le vendeur, qui doit vous renvoyer des pièces.',
+  f:{c:'Accident de la route pendant le transport principal.',i:'Pièces perdues, retard de livraison pour Stellantis.',p:'DAP vous protège pendant le transport. Prévoir un délai de remplacement et un stock de sécurité.'},
+  rec:['En DAP, vous n\'avez pas besoin d\'assurer le transport : le risque est chez le vendeur.','Faites des réserves écrites à la livraison si des colis arrivent abîmés.','Pour un flux juste-à-temps Stellantis, gardez un stock de sécurité et un délai de remplacement au contrat.']},
+ {t:'Machine tombée au déchargement',lv:1,img:'cas2_machine.jpg',alt:'Tour CNC renversé et cassé devant un camion et un chariot élévateur',inc:'DAP',clause:'DAP usine de l\'acheteur, Casablanca – Incoterms® 2020',
+  s:'Un tour CNC arrive d\'Allemagne par camion à votre usine de Casablanca. Le camion est arrivé, prêt à être déchargé. Votre cariste décharge la machine avec un chariot élévateur et la fait tomber. La vitre et le carter sont cassés.',
+  v:[['🏭','Usine Allemagne',''],['🚛','Camion',''],['🏢','Camion arrivé à Casablanca','🔁 Le risque passe ici','risk'],['🏗️','Déchargement par votre cariste','📍 Sinistre ici','loss']],
+  q:[{q:'Qui porte le risque pendant le déchargement ?',o:['Le vendeur','L\'acheteur (vous)'],a:1,e:'En DAP, le risque passe quand le camion arrive, prêt à être déchargé. Le déchargement vient après : il est à la charge et au risque de l\'acheteur.'},
+     {q:'Quel Incoterm® aurait mis le déchargement, et son risque, à la charge du vendeur ?',o:['DDP','DPU','CIP'],a:1,e:'DPU est la seule règle où le vendeur décharge à destination. En DDP et en CIP, le déchargement reste à l\'acheteur.'}],
+  who:['L\'acheteur','L\'acheteur (ou son assureur, en ICC A pour la manutention)','Seulement en ICC A (dommages de manutention)'],
+  r:'En DAP, le vendeur livre sur le camion arrivé, prêt à être déchargé. Le déchargement et son risque sont à l\'acheteur. Le dommage est pour vous. Seule une assurance ICC A couvre les dommages accidentels de manutention.',
+  f:{c:'Chute pendant le déchargement fait par l\'acheteur.',i:'Machine à réparer, mise en service retardée.',p:'DPU si le vendeur a la grue et l\'équipe, sinon un manutentionnaire spécialisé et une assurance ICC A.'},
+  rec:['Pour une machine lourde, choisissez DPU si le vendeur a les moyens de décharger.','Sinon, faites décharger par un spécialiste du levage, avec une assurance qui couvre la manutention (ICC A).','Écrivez dans le contrat qui décharge, avec quels moyens.']},
+ {t:'Caisse tombée à l\'eau au chargement',lv:2,img:'cas3_grue.jpg',alt:'Caisse en bois tombée à l\'eau entre le quai et le navire, élingues de la grue rompues',inc:'FOB',clause:'FOB port de Valence – Incoterms® 2020',
+  s:'Vous importez un moule d\'emboutissage depuis Valence (Espagne) par navire conventionnel. Vous avez choisi et payé le navire. Pendant le chargement, l\'élingue de la grue se rompt : la caisse tombe à l\'eau, entre le quai et le navire. L\'assurance du vendeur est en ICC C.',
+  v:[['🏭','Usine Espagne',''],['⚓','Quai de Valence',''],['🏗️','Grue de chargement','📍 Sinistre ici','loss'],['🚢','À bord du navire','🔁 Le risque passe ici','risk'],['🏢','Casablanca','']],
+  q:[{q:'La marchandise était-elle livrée au sens de FOB ?',o:['Oui : elle était au port','Non : elle n\'était pas encore à bord'],a:1,e:'En FOB, la livraison a lieu quand la marchandise est à bord du navire. Une caisse qui tombe de la grue n\'est pas encore à bord.'},
+     {q:'Qui supporte la perte ?',o:['Le vendeur','L\'acheteur (vous)','L\'armateur, automatiquement'],a:0,e:'Le risque n\'est pas encore passé : la perte est pour le vendeur. L\'armateur ne paie que si une faute de sa part est prouvée.'},
+     {q:'L\'assurance ICC C du vendeur couvre-t-elle ce sinistre ?',o:['Oui','Non'],a:1,e:'La perte totale d\'un colis tombé pendant le chargement est couverte en ICC A et B, mais pas en ICC C.'}],
+  who:['Le vendeur','Le vendeur','Non : il faut au moins ICC B'],
+  r:'En FOB, le risque passe quand la marchandise est à bord du navire. La caisse est tombée avant : la perte est pour le vendeur. Mais son assurance ICC C ne couvre pas la perte d\'un colis tombé pendant le chargement : il faut au moins l\'ICC B.',
+  f:{c:'Rupture de l\'élingue pendant le chargement à bord.',i:'Moule perdu, à refabriquer : plusieurs semaines de retard.',p:'Assurance ICC B au minimum pour les colis lourds, contrôle du matériel de levage.'},
+  rec:['FOB reste adapté aux colis lourds hors conteneur.','Le moment exact du transfert compte : « à bord », pas « au port ».','Pour un colis de grande valeur, demandez une assurance ICC A ou B, jamais C seule.']},
+ {t:'Caisses emportées par la tempête',lv:3,img:'cas4_tempete.jpg',alt:'Caisse en bois emportée par une vague géante depuis le pont d\'un navire pendant une tempête',inc:'CIF',clause:'CIF port de Casablanca – Incoterms® 2020',
+  s:'Vous achetez des pièces de rechange en caisses à un fournisseur de Shanghai. Le vendeur a payé le fret jusqu\'à Casablanca et une assurance ICC C. Pendant une tempête, une caisse arrimée sur le pont est emportée par les vagues. Votre collègue dit : « Le vendeur a payé le transport jusqu\'à Casablanca, c\'est donc son problème ».',
+  v:[['🏭','Usine Shanghai',''],['🚢','À bord, port de Shanghai','🔁 Le risque passe ici','risk'],['🌊','Tempête en mer','📍 Sinistre ici','loss'],['⚓','Port de Casablanca','Fret payé jusqu\'ici']],
+  q:[{q:'Qui porte le risque pendant la tempête ?',o:['Le vendeur, car il a payé le fret','L\'acheteur, car le risque est passé à bord à Shanghai'],a:1,e:'Dans les règles en C, le vendeur paie le fret, mais le risque passe à bord au port de départ. Payer le transport ne veut pas dire porter le risque.'},
+     {q:'L\'assurance ICC C couvre-t-elle les marchandises emportées par les vagues ?',o:['Oui','Non'],a:1,e:'Les marchandises emportées par les vagues sont couvertes en ICC A et B seulement. L\'ICC C couvre surtout les événements majeurs : incendie, naufrage, échouement.'},
+     {q:'Qui paie finalement la caisse perdue ?',o:['Le vendeur','L\'assureur ICC C','L\'acheteur (vous)'],a:2,e:'Le risque est à l\'acheteur et l\'ICC C ne couvre pas cet événement : l\'acheteur supporte la perte.'}],
+  who:['L\'acheteur','L\'acheteur','Non : il fallait ICC A ou B'],
+  r:'En CIF, le vendeur paie le fret, mais le risque passe à l\'acheteur dès que la marchandise est à bord au port de départ. L\'assurance prise par le vendeur vous profite, mais en ICC C elle ne couvre pas les marchandises emportées par les vagues. Votre collègue se trompe : c\'est vous qui supportez la perte.',
+  f:{c:'Caisse emportée par une vague pendant une tempête.',i:'Pièces perdues, non remboursées par l\'ICC C.',p:'Exiger ICC A (ou B) au contrat, même en CIF. Pour du conteneur, préférer CIP.'},
+  rec:['Payer le transport ne veut pas dire porter le risque : dans les règles en C, le risque passe au départ.','En CIF, l\'ICC C est le minimum : écrivez au contrat « assurance ICC A » pour des pièces de valeur.','Pour des pièces en conteneur, choisissez CIP : l\'ICC A y est obligatoire.']},
+ {t:'Navire échoué près du port',lv:3,img:'cas5_echouement.jpg',alt:'Vraquier échoué sur des rochers près d\'un port, remorqueurs à côté',inc:'CFR',clause:'CFR port de Casablanca – Incoterms® 2020',
+  s:'Vous importez des bobines d\'acier en vrac de Turquie. Le vendeur a payé le fret. Vous avez pris vous-même une assurance ICC C. À l\'approche de Casablanca, le navire s\'échoue sur des rochers. Une partie des bobines est mouillée et le navire reste bloqué 3 semaines. Votre ligne de production manque d\'acier.',
+  v:[['🏭','Aciérie Turquie',''],['🚢','À bord, port d\'Iskenderun','🔁 Le risque passe ici','risk'],['🌊','Traversée',''],['🪨','Échouement près de Casablanca','📍 Sinistre ici','loss']],
+  q:[{q:'Qui porte le risque au moment de l\'échouement ?',o:['Le vendeur','L\'acheteur (vous)'],a:1,e:'En CFR, le risque passe à bord au port de départ en Turquie. Pendant le voyage, il est à l\'acheteur.'},
+     {q:'Votre assurance ICC C couvre-t-elle les bobines abîmées par l\'échouement ?',o:['Oui','Non'],a:0,e:'L\'échouement du navire est un événement majeur : il est couvert par les trois clauses, ICC A, B et C.'},
+     {q:'Les 3 semaines de retard (arrêt de ligne) sont-elles couvertes ?',o:['Oui, par l\'ICC C','Non, le retard n\'est couvert par aucune clause standard'],a:1,e:'Aucune clause ICC standard ne couvre le simple retard ni ses conséquences, comme l\'arrêt de la ligne.'}],
+  who:['L\'acheteur','Votre assureur pour les bobines, vous pour le retard','Oui pour les bobines, non pour le retard'],
+  r:'En CFR, le risque passe à bord au port de départ : il est à vous. L\'échouement est un événement majeur, couvert même en ICC C : l\'assureur rembourse les bobines abîmées. Le retard, lui, n\'est jamais couvert en standard : l\'arrêt de ligne reste à votre charge.',
+  f:{c:'Échouement du navire à l\'arrivée.',i:'Bobines mouillées (remboursées), 3 semaines d\'arrêt de ligne (non couvert).',p:'Assurer dès le départ en CFR ou FOB, garder un stock de sécurité et une deuxième source.'},
+  rec:['En CFR et FOB, c\'est à vous d\'assurer la marchandise dès le chargement à bord.','L\'assurance rembourse la marchandise, pas le retard : prévoyez un stock de sécurité pour les matières critiques.','Gardez une deuxième source ou un transport de secours (camion depuis l\'Europe).']},
+ {t:'Ever Given · Canal de Suez, 2021',lv:4,img:'cas6_ever_given.jpg',alt:'Vue satellite du porte-conteneurs Ever Given en travers du canal de Suez',inc:'FOB',clause:'FOB Shanghai – Incoterms® 2020',
+  s:'Mars 2021 : le porte-conteneurs Ever Given bloque le canal de Suez pendant 6 jours. Imaginez que votre conteneur de faisceaux électriques venant de Chine est à bord. Votre contrat est en FOB Shanghai et vous n\'avez pas pris d\'assurance. L\'armateur déclare une « avarie commune » : chaque propriétaire de marchandise doit payer une part des frais de sauvetage pour récupérer son conteneur.',
+  v:[['🏭','Usine Chine',''],['🏗️','Terminal Shanghai','Conteneur remis ici'],['🚢','À bord','🔁 Le risque passe ici (FOB)','risk'],['🚧','Canal de Suez','📍 Blocage 6 jours','loss'],['⚓','Tanger Med',''],['🏢','Casablanca','']],
+  q:[{q:'Qui doit payer la contribution d\'avarie commune pour votre conteneur ?',o:['Le vendeur','L\'acheteur, propriétaire de la marchandise à ce moment','Personne : c\'est la faute du navire'],a:1,e:'En FOB, le risque est passé à l\'acheteur au chargement à bord. Au moment du blocage, la marchandise est à lui : il doit payer sa part d\'avarie commune.'},
+     {q:'Avec une assurance ICC C, l\'avarie commune aurait-elle été couverte ?',o:['Oui : les clauses A, B et C couvrent l\'avarie commune','Non : seule l\'ICC A la couvre'],a:0,e:'L\'avarie commune est couverte par les trois clauses ICC (A, B et C). Même une assurance minimale aurait payé la contribution.'},
+     {q:'Quel était le meilleur Incoterm® pour ce conteneur ?',o:['FOB Shanghai','FCA terminal de Shanghai','EXW usine'],a:1,e:'Pour un conteneur, FCA au terminal est la bonne règle : le vendeur remet le conteneur au terminal, bien avant le chargement à bord. FOB laisserait le risque au vendeur sans qu\'il contrôle la marchandise.'}],
+  who:['L\'acheteur','L\'acheteur, seul, car il n\'est pas assuré','Oui, avec n\'importe quelle clause ICC'],
+  r:'Le risque était à vous depuis le chargement à bord. Sans assurance, vous payez vous-même la contribution d\'avarie commune pour récupérer le conteneur, en plus des conséquences du retard. Les clauses ICC A, B et C couvrent toutes l\'avarie commune. Et pour un conteneur, la bonne règle était FCA, pas FOB.',
+  f:{c:'Blocage du canal, avarie commune déclarée par l\'armateur.',i:'Contribution à payer pour récupérer le conteneur, plusieurs semaines de retard.',p:'Toujours assurer un import maritime, FCA ou CIP pour le conteneur, plan de continuité (stock, route de secours).'},
+  rec:['Ne transportez jamais par mer sans assurance : même l\'ICC C couvre l\'avarie commune.','Pour un conteneur, utilisez FCA, CPT ou CIP, pas FOB.','Pour les pièces critiques, prévoyez un plan de continuité : stock, fret aérien de secours, deuxième fournisseur.']}
+];
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
+const TOT=K.reduce((n,k)=>n+k.q.length,0);
+const blank=()=>({cur:0,pick:K.map(()=>[]),done:K.map(()=>false)});
+let S=blank();
+const pts=i=>K[i].q.filter((q,j)=>S.pick[i][j]===q.a).length;
+const score=()=>K.reduce((n,k,i)=>n+(S.done[i]?pts(i):0),0);
+function render(){
+  $('steps').innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}" class="${i===S.cur?'cur ':''}${S.done[i]?'done':''}" ${i===S.cur?'aria-current="step"':''}>Cas ${i+1}<span class="l">${S.done[i]?pts(i)+'/'+k.q.length:'N'+k.lv}</span></button>`).join('');
+  const k=K[S.cur],i=S.cur,d=S.done[i];
+  let h=`<div class="top"><span class="num">Cas ${i+1} sur ${K.length}</span><span class="lvl l${k.lv}">${LV[k.lv]}</span></div><h2>${esc(k.t)}</h2>
+  <div class="grid"><div><button type="button" class="ph" id="ph" aria-label="Agrandir la photo"><img src="${k.img}" alt="${esc(k.alt)}"><span>🔍 Agrandir</span></button></div>
+  <div class="sit"><p>${esc(k.s)}</p><span class="cl">Contrat : « ${esc(k.clause)} »<small>${k.inc} (${esc(N[k.inc])})</small></span></div></div>
+  <div class="vsm-h"><span>VSM du flux</span><span class="lg">🔁 Transfert du risque</span><span class="lg">📍 Lieu du sinistre</span></div>
+  <div class="vsm">${k.v.map((n,j)=>`<div class="nd ${n[3]||''}"><span class="i" aria-hidden="true">${n[0]}</span><b>${esc(n[1])}</b>${n[2]?`<small>${esc(n[2])}</small>`:''}</div>${j<k.v.length-1?'<span class="ar" aria-hidden="true">➜</span>':''}`).join('')}</div>
+  <div class="qs">${k.q.map((q,j)=>{const pk=S.pick[i][j],ans=pk!==undefined,ok=pk===q.a;return `<div class="q"><p>${j+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,m)=>{let c='';if(ans){if(m===q.a)c='good';else if(pk===m)c='bad';}return `<button type="button" class="opt ${c}" data-j="${j}" data-m="${m}" aria-pressed="${pk===m}" ${ans?'disabled':''}>${ans&&m===q.a?'✓ ':ans&&pk===m?'✗ ':''}${esc(o)}</button>`;}).join('')}</div>${ans?`<div class="qfb ${ok?'ok':'ko'}"><b>${ok?'✅ Correct !':'❌ Faux. La bonne réponse : '+esc(q.o[q.a])}</b><span>Pourquoi : ${esc(q.e)}</span></div>`:''}</div>`;}).join('')}</div>`;
+  if(!d){const n=S.pick[i].filter(x=>x!==undefined).length;h+=`<div class="act"><button class="btn" type="button" id="bChk" ${n===k.q.length?'':'disabled'}>Voir le résultat du cas</button><span class="hint">${n===k.q.length?'Toutes les questions sont répondues.':'Répondez aux '+k.q.length+' questions : la correction s\'affiche après chaque réponse.'}</span></div>`;}
+  else{const p=pts(i);
+    h+=`<div class="res"><div class="hd"><h3>${p===k.q.length?'✅ Bravo, analyse correcte':p?'🟠 Analyse en partie correcte':'❌ À revoir'}</h3><span class="pts">${p} / ${k.q.length}</span></div><div class="bd">
+     <div class="who"><div><b>Qui porte le risque ?</b><span>${esc(k.who[0])}</span></div><div><b>Qui paie le dommage ?</b><span>${esc(k.who[1])}</span></div><div><b>L'assurance couvre ?</b><span>${esc(k.who[2])}</span></div></div>
+     <h4>Résultat</h4><p>${esc(k.r)}</p>
+     <h4>Fiche litige</h4><div class="fiche"><div class="c"><b>Cause</b>${esc(k.f.c)}</div><div class="i"><b>Impact</b>${esc(k.f.i)}</div><div class="p"><b>Prévention</b>${esc(k.f.p)}</div></div>
+     <h4>Recommandations</h4><ul>${k.rec.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+     <div class="act">${i<K.length-1?`<button class="btn" type="button" id="bNext">Cas suivant →</button>`:`<button class="btn" type="button" id="bEnd">Voir les fiches litiges</button>`}</div>`;}
+  $('card').innerHTML=h;
+  $('sc').textContent=`Score : ${score()} / ${TOT}`;
+  if(!$('final').hidden)fin();
+}
+function fin(){
+  $('fScore').textContent=`${score()} / ${TOT}`;$('fTeam').textContent=S.team?'Équipe : '+S.team:'';
+  $('fRows').innerHTML=K.map((k,i)=>`<tr><td><b>${i+1}. ${esc(k.t)}</b></td><td>${esc(k.clause)}</td><td>${esc(k.who[1])}</td><td>${esc(k.f.c)}</td><td>${esc(k.f.i)}</td><td>${esc(k.f.p)}</td><td>${S.done[i]?pts(i)+' / '+k.q.length:'–'}</td></tr>`).join('');
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;render();});
+$('card').addEventListener('click',e=>{
+  if(e.target.closest('#ph')){$('lbImg').src=K[S.cur].img;$('lbImg').alt=K[S.cur].alt;$('lb').hidden=false;return;}
+  const o=e.target.closest('.opt');if(o&&!o.disabled){const j=+o.dataset.j;if(S.pick[S.cur][j]!==undefined)return;S.pick[S.cur][j]=+o.dataset.m;render();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bChk'){S.done[S.cur]=true;render();}
+  if(b.id==='bNext'){const n=K.findIndex((k,i)=>i>S.cur&&!S.done[i]);S.cur=n>=0?n:Math.min(K.length-1,S.cur+1);render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.id==='bEnd'){$('final').hidden=false;fin();$('final').scrollIntoView({behavior:'smooth'});}
+});
+$('lb').addEventListener('click',()=>{$('lb').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true;});
+$('team').addEventListener('input',e=>{S.team=e.target.value.trim();if(!$('final').hidden)fin();});
+$('bFin').addEventListener('click',()=>{$('final').hidden=false;fin();$('final').scrollIntoView({behavior:'smooth'});});
+$('bReset').addEventListener('click',()=>{if(!ask2($('bReset'),'Cliquez encore pour confirmer'))return;const t=S.team;S=blank();S.team=t;$('final').hidden=true;render();left=900;show();if(tick){clearInterval(tick);tick=null;}$('tGo').textContent='Démarrer';});
+let left=900,tick=null;
+const show=()=>{const o=$('tOut');o.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;o.classList.toggle('end',!left);};
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(!left)left=900;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);
+});
+render();show();
+}
+</script>
+</body>
+</html>
