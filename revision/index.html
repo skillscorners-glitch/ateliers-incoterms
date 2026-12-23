@@ -147,6 +147,7 @@ const R=[
 
 const pct=i=>((i+.5)/7*100);
 const KEY='revision-risque-v1';
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
 const $=i=>document.getElementById(i);
 let S;const blank=()=>({team:'',pos:{},done:false});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -198,7 +199,7 @@ document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null
 document.addEventListener('keydown',e=>{const dm=e.target.closest&&e.target.closest('[data-dm]');if(!dm||S.done)return;const c=dm.dataset.dm;let p=S.pos[c];
   if(e.key==='ArrowRight'){p=p===undefined?0:Math.min(6,p+1);}else if(e.key==='ArrowLeft'){p=p===undefined?0:Math.max(0,p-1);}else return;
   e.preventDefault();S.pos[c]=p;render();document.querySelector(`[data-dm="${c}"]`).focus();});
-$('bVal').addEventListener('click',()=>{const n=placed();if(n<R.length&&!confirm(`${R.length-n} losange(s) encore à 0. Valider quand même ?`))return;S.done=true;render();window.scrollTo({top:0,behavior:'smooth'});});
+$('bVal').addEventListener('click',()=>{const n=placed();if(n<R.length&&!ask2($('bVal'),`${R.length-n} encore à 0 : cliquez encore pour valider`))return;S.done=true;render();window.scrollTo({top:0,behavior:'smooth'});});
 const reset=()=>{const t=S.team;S=blank();S.team=t;render();left=300;show();};
 $('bReset').addEventListener('click',reset);
 document.addEventListener('click',e=>{if(e.target.id==='bAgain'){reset();window.scrollTo({top:0,behavior:'smooth'});}});

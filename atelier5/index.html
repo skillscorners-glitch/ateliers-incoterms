@@ -226,6 +226,7 @@ function why(c,k,g){
   if(k==='imp')return g==='V'?"En DDP, le vendeur fait les formalités d'import au Maroc et paie les droits et taxes éventuels.":"Les formalités d'import au Maroc sont à l'acheteur dans toutes les règles, sauf DDP.";
 }
 const KEY='atelier5-mapping-v1';
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
 const $=i=>document.getElementById(i);
 const blank=()=>({team:'',lvl:2,cur:'EXW',ans:{},chk:{},view:'rule'});
 let S;
@@ -327,7 +328,7 @@ document.body.addEventListener('click',e=>{
 });
 $('bFin').addEventListener('click',()=>{S.view='final';render();});
 $('bEx').addEventListener('click',()=>{S.cur='EXW';S.view='rule';S.ans.EXW={d:R.EXW.d};KEYS.forEach((k,i)=>S.ans.EXW[k]=R.EXW.v[i]);S.chk.EXW=true;render();toast('Exemple : EXW, placé et corrigé');});
-$('bReset').addEventListener('click',()=>{if(!confirm('Effacer toutes les réponses du groupe ?'))return;const l=S.lvl,t=S.team;S=blank();S.lvl=l;S.team=t;S.cur=list()[0];render();left=1800;show();});
+$('bReset').addEventListener('click',()=>{if(!ask2($('bReset'),'Cliquez encore pour confirmer'))return;const l=S.lvl,t=S.team;S=blank();S.lvl=l;S.team=t;S.cur=list()[0];render();left=1800;show();});
 $('team').addEventListener('input',e=>{S.team=e.target.value;save();});
 
 let left=1800,tick=null;

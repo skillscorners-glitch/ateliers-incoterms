@@ -185,6 +185,7 @@ function why(code,k,ans){
   return W[code]||W['_'+ans]||W._;
 }
 const KEY='atelier4-puzzle-v1';
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
 const $=i=>document.getElementById(i);
 const blank=()=>({team:'',lvl:1,cur:'EXW',pl:{},chk:{},view:'rule'});
 let S;
@@ -297,7 +298,7 @@ document.body.addEventListener('click',e=>{
 });
 $('bFin').addEventListener('click',()=>{S.view='final';render();});
 $('bEx').addEventListener('click',()=>{S.lvl=S.lvl||1;S.cur='EXW';S.view='rule';S.pl.EXW={};CARDS.forEach((cd,i)=>S.pl.EXW[cd.k]=R.EXW.a[i]);S.chk.EXW=true;render();toast('Exemple : EXW, placé et corrigé');});
-$('bReset').addEventListener('click',()=>{if(!confirm('Effacer toutes les réponses de l\'équipe ?'))return;const l=S.lvl,t=S.team;S=blank();S.lvl=l;S.team=t;S.cur=list()[0];render();left=1200;show();});
+$('bReset').addEventListener('click',()=>{if(!ask2($('bReset'),'Cliquez encore pour confirmer'))return;const l=S.lvl,t=S.team;S=blank();S.lvl=l;S.team=t;S.cur=list()[0];render();left=1200;show();});
 $('team').addEventListener('input',e=>{S.team=e.target.value;save();});
 
 let left=1200,tick=null;
