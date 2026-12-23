@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 2 · Mes flux, mes Incoterms</title>
+<meta name="claude:search" content="Atelier interactif de formation sur les Incoterms 2020. Une équipe décrit un flux import ou export réel : mode de transport, points de passage, Incoterm utilisé et problèmes vécus. La page dessine un VSM simplifié et la carte du flux avec le point de transfert du risque. L'équipe analyse d'abord ses écarts, coche ensuite des écarts proposés, vrais ou faux, puis obtient la correction et un score. Outil pédagogique de type fiche de diagnostic logistique, en bleu marine et vert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--amber:light-dark(#9a5b00,#ffc266);--card:light-dark(#f4f8fd,#111b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:22px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:8px 0 0;color:#c9d6f2;max-width:60ch}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid transparent;font-weight:600;background:var(--green);color:#fff}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.btn.light{background:#fff;color:#002060}
+.timer{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:10px;padding:4px 6px}
+.timer select{width:auto;min-height:36px;border-radius:8px;border:0;padding:4px 6px;background:#fff;color:#002060;font-size:15px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:24px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:36px;border-radius:8px;border:0;padding:4px 12px;background:#3fd37f;color:#002060;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Formation Incoterms® 2020 · Chapitre 1 · Atelier 2</div>
+      <h1>Mes flux, mes Incoterms</h1>
+      <p>Décrivez un flux réel de votre entreprise. La carte montre où passe le risque, qui paie quoi, et les écarts à corriger.</p>
+    </div>
+    <div class="hbtns">
+      <div class="timer" role="group" aria-label="Chronomètre">
+        <select id="tPreset" aria-label="Durée">
+          <option value="120">2 min</option><option value="300">5 min</option><option value="600">10 min</option><option value="900">15 min</option>
+        </select>
+        <output id="tShow">2:00</output>
+        <button type="button" id="tGo" aria-label="Démarrer">Démarrer</button>
+      </div>
+      <button class="btn light" id="bSample" type="button">Exemple</button>
+      <button class="btn ghost" id="bReset" type="button">Recommencer</button>
+      <button class="btn ghost" id="bPresent" type="button">Mode restitution</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding-top:26px;padding-bottom:40px;align-items:start}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step{margin-bottom:22px}
+.step h2{font-size:20px;display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--navy)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+input[type=text],select,textarea{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500;font-size:15px}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stations{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.st input[type=checkbox]{width:22px;height:22px;accent-color:#007a37}
+.st .nm{font-weight:600;font-size:15px}
+.st input[type=text]{grid-column:2;min-height:40px;font-size:16px;padding:6px 10px}
+.st .dl{grid-column:2;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.st input[type=number],.num1{width:84px;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.st.fixed{background:var(--tint)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.sample{font-size:13px;color:var(--mute);margin:0 0 12px}
+</style>
+<style>
+.vsm{border-bottom:1px solid var(--line);background:var(--card)}
+.vsm .wrap{padding-top:22px;padding-bottom:22px}
+.vsm h2{font-size:24px;color:var(--navy)}
+.vsm .lead{margin:4px 0 14px;color:var(--mute);font-size:15px;max-width:80ch}
+.vrow{display:flex;align-items:stretch;gap:0;min-width:980px}
+.info{padding-top:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;min-width:980px;font-size:13px;font-weight:600;color:var(--navy)}
+.info .line{flex:1;margin:0 10px;border-top:2px dashed var(--navy);position:relative;text-align:center}
+.info .line span{position:relative;top:-11px;background:var(--card);padding:0 8px}
+.pbox{flex:1 1 0;border:2px solid var(--navy);border-radius:10px;background:var(--bg);padding:8px;text-align:center;position:relative}
+.pbox svg{width:34px;height:34px;color:var(--navy)}
+.pbox .t{font-size:13px;font-weight:700;line-height:1.2}
+.pbox .n{font-size:12px;color:var(--mute);line-height:1.2}
+.pbox.risk{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 30%,transparent)}
+.pbox .flag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.mv{flex:0 0 54px;display:grid;place-items:center;color:var(--navy)}
+.mv svg{width:40px;height:26px}
+.ladder{display:flex;min-width:980px;margin-top:10px;font-size:12px;color:var(--mute)}
+.ladder .c{flex:1 1 0;border-bottom:3px solid var(--navy);text-align:center;padding-bottom:2px}
+.ladder .g{flex:0 0 54px;border-top:3px solid transparent;margin-top:18px;text-align:center;padding-top:2px;color:var(--green);font-weight:700}
+.ladder .g.on{border-top-color:var(--green)}
+.ladder .c b{color:var(--ink);font-size:14px}
+.tot{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin-top:12px}
+.tot .big{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:34px;color:var(--navy);line-height:1}
+.tot span{color:var(--mute);font-size:14px}
+</style>
+<section class="vsm" aria-label="Cartographie VSM du flux">
+  <div class="wrap">
+    <h2>VSM du flux : la chaîne en un coup d'œil</h2>
+    <p class="lead">Value Stream Mapping simplifié : flux d'information en haut, étapes physiques au centre, délais en bas. Le cadre vert marque l'endroit où le risque passe à l'acheteur.</p>
+    <div class="scroll">
+      <div class="info"><span>Vendeur</span><div class="line"><span id="vInfo">← Commande · confirmation · avis d'expédition →</span></div><span>Acheteur</span></div>
+      <div class="vrow" id="vRow"></div>
+      <div class="ladder" id="vLad"></div>
+    </div>
+    <div class="tot"><div class="big" id="vTot">0 j</div><span id="vTotTxt"></span></div>
+  </div>
+</section>
+<main>
+<div class="wrap">
+<form class="panel" id="f" autocomplete="off">
+  <p class="sample">Exemple pré-rempli : cliquez sur « Recommencer » pour saisir votre propre flux, ou sur « Exemple » pour le revoir.</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>Équipe et flux</h2>
+    <div class="row2">
+      <div><label for="team">Équipe</label><input type="text" id="team"></div>
+      <div><label for="company">Entreprise</label><input type="text" id="company"></div>
+    </div>
+    <label>Sens du flux</label>
+    <div class="seg" data-k="dir"></div>
+    <label for="product">Marchandise</label><input type="text" id="product">
+    <div class="row2">
+      <div><label for="from">Origine (vendeur)</label><input type="text" id="from"></div>
+      <div><label for="to">Destination (acheteur)</label><input type="text" id="to"></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>Dessinez le flux</h2>
+    <label>Mode de transport principal</label>
+    <div class="seg" data-k="mode"></div>
+    <label for="transit">Durée du transport principal (jours)</label>
+    <input type="number" min="0" step="0.5" id="transit" class="num1">
+    <label>Points de passage <span style="font-weight:400;color:var(--mute)">(cochez et nommez)</span></label>
+    <div class="stations" id="stations"></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>Incoterm utilisé</h2>
+    <div class="row2">
+      <div><label for="inco">Règle</label><select id="inco"></select></div>
+      <div><label for="place">Lieu indiqué au contrat</label><input type="text" id="place"></div>
+    </div>
+    <label>Version citée au contrat</label>
+    <div class="seg" data-k="version"></div>
+    <label>Qui organise le transport principal ?</label>
+    <div class="seg" data-k="org"></div>
+    <label>Les pièces ont-elles une forte valeur ?</label>
+    <div class="seg" data-k="value"></div>
+  </section>
+
+  <section class="step" style="margin-bottom:0">
+    <h2><span class="num">4</span>Problèmes vécus</h2>
+    <div class="seg" id="probs"></div>
+    <label for="notes">Ce qui s'est passé</label>
+    <textarea id="notes"></textarea>
+  </section>
+</form>
+
+<style>
+.out{position:sticky;top:16px;display:grid;gap:18px;align-items:start}
+@media(max-width:900px){.out{position:static}}
+.mapcard{background:var(--deep);color:#fff;border-radius:16px;padding:20px 20px 16px}
+.mapcard h2{font-size:24px}
+.meta{color:#c9d6f2;font-size:14px;margin-top:4px}
+.badge{display:inline-block;background:#fff;color:#002060;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:22px;border-radius:10px;padding:4px 12px;margin-top:12px}
+.flow{display:flex;gap:0;margin-top:20px;padding-bottom:6px}
+.node{flex:1 0 92px;position:relative;text-align:center;padding:0 4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#fff;margin:0 auto;position:relative;z-index:2;border:4px solid #002060;box-shadow:0 0 0 2px #fff}
+.node::before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:4px;background:#5c7bc2;z-index:1}
+.node:first-child::before{display:none}
+.node .lb{font-size:13px;font-weight:600;margin-top:8px;line-height:1.25}
+.node .sub{font-size:12px;color:#c9d6f2;line-height:1.25}
+.pin{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#3fd37f;color:#002060;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;z-index:3}
+.node.edge .pin{left:0;transform:translateX(-50%)}
+.rib{margin-top:14px;display:grid;gap:8px}
+.rb{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;font-size:12px;font-weight:700}
+.bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.v{background:#7fa2ff;color:#002060}.a{background:#3fd37f;color:#002060}
+.legend{font-size:12px;color:#c9d6f2;margin-top:10px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.diag h3{font-size:20px;color:var(--navy);margin-bottom:10px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pill{border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.p-r{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.p-a{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.p-g{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.ic.r{background:var(--warn)}.ic.a{background:var(--amber)}.ic.g{background:var(--green)}
+.items b{display:block}
+.items p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.reco{margin-top:14px;padding:14px;border-radius:12px;background:var(--tint)}
+.reco b{color:var(--navy)}
+.ph{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.steps3{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps3 span{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.steps3 span.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:#007a37}
+.chk.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--bg))}
+.chk.ko{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--bg))}
+.verd{font-size:13px;font-weight:700;margin-top:4px}
+.ok .verd{color:var(--green)}.ko .verd{color:var(--warn)}
+.chk p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.big strong{font-family:Archivo,Arial,sans-serif;font-size:52px;line-height:1;color:var(--navy)}
+.big span{color:var(--mute)}
+.mine{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts .btn.ghost{color:var(--navy)}
+#copied{font-size:14px;color:var(--green);align-self:center}
+</style>
+<aside class="out" aria-live="polite">
+  <div class="mapcard">
+    <h2 id="mTitle"></h2>
+    <div class="meta" id="mMeta"></div>
+    <div class="badge" id="mBadge"></div>
+    <div class="scroll"><div class="flow" id="flow" style="padding-top:34px"></div></div>
+    <div class="rib" id="rib"></div>
+    <div class="legend">Bleu : vendeur · Vert : acheteur</div>
+  </div>
+  <div class="diag">
+    <h3>Analyse des écarts</h3>
+    <div id="phase"></div>
+    <div class="acts">
+      <button class="btn" type="button" id="bCopy">Copier la fiche</button>
+      <span id="copied"></span>
+    </div>
+  </div>
+</aside>
+</div>
+</main>
+
+<style>
+body.present form{display:none}
+body.present main .wrap{grid-template-columns:minmax(0,1fr)}
+body.present .out{position:static;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+body.present .mapcard h2{font-size:32px}
+@media(max-width:900px){body.present .out{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+</style>
+<footer><div class="wrap">Livrable de l'atelier : carte des flux actuels et des écarts constatés. Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+
+<script>
+{
+const OPT={
+  dir:[['import','Import'],['export','Export']],
+  mode:[['camion','Camion / RoRo'],['conteneur','Maritime conteneur'],['vrac','Maritime vrac'],['aerien','Aérien'],['express','Express'],['multi','Multimodal']],
+  version:[['2020','Incoterms® 2020'],['old','Ancienne version'],['none','Aucune version']],
+  org:[['vendeur','Le vendeur'],['acheteur',"L'acheteur"],['nsp','Je ne sais pas']],
+  value:[['oui','Oui'],['non','Non']]
+};
+const INCO=[['EXW','EXW · Ex Works'],['FCA','FCA · Free Carrier'],['CPT','CPT · Carriage Paid To'],['CIP','CIP · Carriage and Insurance Paid To'],['DAP','DAP · Delivered At Place'],['DPU','DPU · Delivered at Place Unloaded'],['DDP','DDP · Delivered Duty Paid'],['FAS','FAS · Free Alongside Ship'],['FOB','FOB · Free On Board'],['CFR','CFR · Cost and Freight'],['CIF','CIF · Cost, Insurance and Freight'],['NSP','Je ne sais pas'],['AUTRE','Autre terme (« Franco », etc.)']];
+const ST=[
+  {id:'orig',t:'origin',nm:'Site du vendeur',fixed:true},
+  {id:'hubd',t:'hub',nm:'Entrepôt du transitaire (départ)'},
+  {id:'cexp',t:'cust',nm:'Douane export'},
+  {id:'pdep',t:'pdep',nm:"Port ou aéroport de départ"},
+  {id:'parr',t:'parr',nm:"Port ou aéroport d'arrivée"},
+  {id:'cimp',t:'cust',nm:'Douane import'},
+  {id:'hubz',t:'hub',nm:'Zone franche / entrepôt sous douane'},
+  {id:'dest',t:'dest',nm:"Site de l'acheteur",fixed:true}
+];
+const PROBS=['Retards','Avarie ou casse','Frais de terminal contestés','Blocage en douane','Surcoût de transport','Assurance insuffisante','Documents manquants','EUR.1 / origine refusée','Surestaries'];
+const MAR=['FAS','FOB','CFR','CIF'];
+const SAMPLE={team:'Équipe 1',company:'Équipementier, zone franche de Kénitra',dir:'import',product:'Connecteurs et faisceaux',from:'Stuttgart, Allemagne',to:'Kénitra, Maroc',mode:'camion',
+  transit:1,st:{orig:{on:1,n:'Usine fournisseur, Stuttgart',d:2},hubd:{on:0,n:'',d:0},cexp:{on:1,n:'Douane allemande',d:0.5},pdep:{on:1,n:'Algésiras (RoRo)',d:3},parr:{on:1,n:'Tanger Med',d:1},cimp:{on:1,n:'Douane Tanger Med',d:2},hubz:{on:1,n:'Kenitra Atlantic Free Zone',d:1},dest:{on:1,n:'Usine, Kénitra',d:0}},
+  inco:'FOB',place:'Stuttgart',version:'none',org:'acheteur',value:'oui',probs:['Avarie ou casse','Frais de terminal contestés'],notes:"Remorque endommagée pendant la traversée : chacun dit que le risque était chez l'autre."};
+const blank=()=>({team:'',company:'',dir:'import',product:'',from:'',to:'',mode:'camion',transit:0,st:Object.fromEntries(ST.map(s=>[s.id,{on:s.fixed?1:0,n:'',d:0}])),inco:'NSP',place:'',version:'none',org:'nsp',value:'non',probs:[],notes:'',mine:'',quiz:{phase:0,ids:[],picks:[]}});
+let S;
+const KEY='atelier2-flux-v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function buildForm(){
+  document.querySelectorAll('.seg[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    el.innerHTML=OPT[k].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('');
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;sync();};
+  });
+  $('inco').innerHTML=INCO.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  $('stations').innerHTML=ST.map(s=>`<div class="st${s.fixed?' fixed':''}">
+    <input type="checkbox" id="c_${s.id}" ${s.fixed?'checked disabled':''} aria-label="${s.nm}">
+    <label for="c_${s.id}" class="nm" style="margin:0">${s.nm}</label>
+    <input type="text" id="n_${s.id}" placeholder="Nom du lieu" aria-label="Nom : ${s.nm}">
+    <div class="dl"><input type="number" min="0" step="0.5" id="d_${s.id}" aria-label="Délai en jours : ${s.nm}"> jours sur place (préparation, attente, contrôle)</div>
+  </div>`).join('');
+  $('probs').innerHTML=PROBS.map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="false">${p}</button>`).join('');
+  $('probs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;S.probs=S.probs.includes(p)?S.probs.filter(x=>x!==p):[...S.probs,p];sync();};
+  ['team','company','product','from','to','place','notes'].forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).value;render();save();}));
+  $('transit').addEventListener('input',()=>{S.transit=parseFloat($('transit').value)||0;render();save();});
+  $('inco').addEventListener('change',()=>{S.inco=$('inco').value;render();save();});
+  ST.forEach(s=>{
+    if(!s.fixed)$('c_'+s.id).addEventListener('change',e=>{S.st[s.id].on=e.target.checked?1:0;render();save();});
+    $('n_'+s.id).addEventListener('input',e=>{S.st[s.id].n=e.target.value;render();save();});
+    $('d_'+s.id).addEventListener('input',e=>{S.st[s.id].d=parseFloat(e.target.value)||0;render();save();});
+  });
+}
+
+function fill(){
+  ['team','company','product','from','to','place','notes'].forEach(k=>$(k).value=S[k]||'');
+  $('inco').value=S.inco;
+  ST.forEach(s=>{$('c_'+s.id).checked=!!S.st[s.id].on;$('n_'+s.id).value=S.st[s.id].n||'';$('d_'+s.id).value=S.st[s.id].d||'';});
+  $('transit').value=S.transit||'';
+}
+
+function sync(){
+  document.querySelectorAll('.seg[data-k]').forEach(el=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[el.dataset.k]===b.dataset.v)));
+  document.querySelectorAll('#probs .chip').forEach(b=>b.setAttribute('aria-pressed',S.probs.includes(b.dataset.p)));
+  render();save();
+}
+
+function analyse(){
+  const i=S.inco, nodes=ST.filter(s=>S.st[s.id].on);
+  const known=!['NSP','AUTRE'].includes(i);
+  const grp=known?(i==='EXW'?'E':['FCA','FAS','FOB'].includes(i)?'F':['CPT','CIP','CFR','CIF'].includes(i)?'C':'D'):null;
+  const sea=MAR.includes(i);
+  let at=-1;
+  if(known){
+    if(i==='EXW')at=0;
+    else if(['FCA','CPT','CIP'].includes(i))at=nodes.findIndex(n=>n.id==='hubd')>0?nodes.findIndex(n=>n.id==='hubd'):0;
+    else if(sea){at=nodes.findIndex(n=>n.t==='pdep');}
+    else at=nodes.length-1;
+  }
+  const P=S.probs, seller=['C','D'].includes(grp), place=S.place.trim();
+  const modeL=OPT.mode.find(m=>m[0]===S.mode)[1];
+  // every possible gap: id, level, statement shown in the checklist, condition, explanation
+  const C=[
+    {id:'nsp',lvl:'r',q:"L'Incoterm du flux n'est pas connu de l'équipe",c:i==='NSP',p:"Sans règle connue, personne ne sait qui porte le risque ni qui paie. Retrouver le contrat ou la commande."},
+    {id:'autre',lvl:'r',q:"Le contrat utilise un terme qui n'est pas un Incoterm®",c:i==='AUTRE',p:"« Franco », « rendu », « CIF déchargé »… n'ont pas de définition commune. Remplacer par une règle Incoterms® 2020."},
+    {id:'seamode',lvl:'r',q:"La règle maritime choisie ne convient pas au mode de transport",c:sea&&S.mode!=='vrac',p:`${i} vise le vrac remis au bord du navire. En ${modeL.toLowerCase()}, utiliser FCA, CPT ou CIP.`},
+    {id:'noport',lvl:'r',q:"La règle est maritime mais le flux n'a pas de port d'embarquement",c:sea&&at<0,p:`En ${i}, le risque passe au port d'embarquement : il doit figurer dans le flux.`},
+    {id:'exwexp',lvl:'r',q:"EXW est utilisé pour une exportation",c:i==='EXW'&&S.dir==='export',p:"L'acheteur étranger ne peut pas dédouaner au Maroc, et l'entreprise n'a pas de preuve d'exportation. Préférer FCA."},
+    {id:'ddpimp',lvl:'a',q:"DDP est imposé au fournisseur étranger",c:i==='DDP'&&S.dir==='import',p:"Le vendeur doit dédouaner et payer TVA et droits au Maroc : souvent impossible pour lui. Vérifier ou passer en DAP."},
+    {id:'noplace',lvl:'r',q:"Le lieu de livraison n'est pas indiqué",c:known&&!place,p:"Une règle sans lieu ne dit pas où se fait la livraison."},
+    {id:'vague',lvl:'a',q:"Le lieu indiqué est trop vague (une ville seule)",c:known&&!!place&&place.split(/\s+/).length<2,p:`« ${place} » : préciser l'adresse, le terminal ou le quai.`},
+    {id:'version',lvl:'a',q:"La version « Incoterms® 2020 » n'est pas citée",c:known&&S.version!=='2020',p:"Écrire « Incoterms® 2020 » après la règle et le lieu."},
+    {id:'orgB',lvl:'r',q:"L'acheteur organise le transport alors que la règle le confie au vendeur",c:known&&S.org==='acheteur'&&seller,p:`En ${i}, c'est le vendeur qui conclut et paie le transport principal.`},
+    {id:'orgV',lvl:'r',q:"Le vendeur organise le transport alors que la règle le confie à l'acheteur",c:known&&S.org==='vendeur'&&!seller,p:`En ${i}, c'est l'acheteur qui organise le transport principal.`},
+    {id:'orgN',lvl:'a',q:"L'équipe ne sait pas qui organise le transport principal",c:S.org==='nsp',p:"Savoir qui choisit le transporteur dit qui maîtrise délais, coûts et traçabilité."},
+    {id:'cif',lvl:'a',q:"L'assurance CIF minimale ne couvre pas assez des pièces de valeur",c:i==='CIF'&&S.value==='oui',p:"CIF n'impose que la clause ICC C. Négocier ICC A ou passer en CIP."},
+    {id:'assB',lvl:'a',q:"L'acheteur doit s'assurer lui-même : rien n'est imposé au vendeur",c:['EXW','FCA','FAS','FOB','CPT','CFR'].includes(i)&&S.value==='oui',p:`En ${i}, aucune assurance n'est imposée au vendeur : l'acheteur doit assurer ses pièces de valeur à partir du transfert du risque.`},
+    {id:'thc',lvl:'a',q:"Le contrat ne dit pas qui paie les frais de terminal",c:P.includes('Frais de terminal contestés'),p:"Préciser qui paie la manutention au terminal (THC) au départ et à l'arrivée."},
+    {id:'eur1',lvl:'a',q:"Personne n'est chargé de fournir la preuve d'origine (EUR.1)",c:P.includes('EUR.1 / origine refusée'),p:"Prévoir au contrat qui fournit l'EUR.1 ou la déclaration d'origine, et quand."},
+    {id:'avarie',lvl:'a',q:"L'avarie est survenue après le transfert du risque à l'acheteur",c:P.includes('Avarie ou casse')&&known&&at>=0&&at<nodes.length-1,p:known&&at>=0?`En ${i}, le risque passe à l'acheteur au point « ${nodes[at].nm} ». Une avarie pendant le transport principal est pour l'acheteur.`:''},
+    {id:'douane',lvl:'a',q:"Les documents d'import n'ont pas été vérifiés avant l'expédition",c:P.includes('Blocage en douane'),p:`Dédouanement import : ${i==='DDP'?'vendeur':'acheteur'}. Vérifier les documents exigés avant l'expédition.`}
+  ];
+  // misconceptions: never a gap, whatever the flux
+  const F=[
+    {id:'f_prop',q:"L'Incoterm devrait fixer le transfert de propriété",p:"Faux : la propriété se règle dans le contrat de vente (clause de réserve de propriété), pas par l'Incoterm."},
+    {id:'f_prix',q:"Le prix de vente doit figurer dans l'Incoterm",p:"Faux : l'Incoterm répartit coûts et risques, il ne fixe ni le prix ni le paiement."},
+    {id:'f_2010',q:"Il faudrait les Incoterms® 2010, plus adaptés au transport routier",p:"Faux : la version 2020 s'applique à tous les modes, et c'est la dernière version."},
+    {id:'f_ins',q:"Le vendeur doit toujours assurer la marchandise, quelle que soit la règle",p:"Faux : seules CIF et CIP imposent une assurance au vendeur."},
+    {id:'f_pay',q:"La règle aurait dû imposer le paiement par crédit documentaire",p:"Faux : le moyen de paiement se choisit dans le contrat, l'Incoterm doit seulement rester cohérent avec lui."}
+  ];
+  const items=C.filter(x=>x.c);
+  let rec,why;
+  if(S.mode==='vrac'){rec=S.org==='vendeur'?(S.value==='oui'?'CIF (en négociant ICC A)':'CFR'):'FOB';why='Flux maritime de vrac remis au bord du navire.';}
+  else if(S.org==='vendeur'){rec=S.value==='oui'?'CIP':'CPT';why='Le vendeur organise le transport et la marchandise voyage hors vrac : règles tous modes.';if(S.dir==='export'&&S.mode==='camion')rec+=' ou DAP';}
+  else{rec='FCA';why="L'acheteur organise le transport : livraison au transporteur, export dédouané par le vendeur.";}
+  return {nodes,at,grp,known,items,all:C,falsy:F,rec,why,sea};
+}
+
+// stable pseudo-random order, seeded by the team name
+function seeded(arr,seed){let h=2166136261;for(const ch of seed)h=Math.imul(h^ch.charCodeAt(0),16777619);const r=()=>((h=Math.imul(h^(h>>>15),2246822507)^Math.imul(h^(h>>>13),3266489909))>>>0)/4294967296;return arr.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+function buildQuiz(A){
+  const truth=A.items.map(x=>x.id);
+  const near=seeded(A.all.filter(x=>!x.c),S.team+'n').slice(0,3).map(x=>x.id);
+  const mis=seeded(A.falsy,S.team+'m').slice(0,2).map(x=>x.id);
+  return seeded([...truth,...near,...mis],S.team+'q');
+}
+
+function render(){
+  const A=analyse(), n=A.nodes;
+  $('mTitle').textContent=(S.team||'Équipe')+(S.company?' · '+S.company:'');
+  $('mMeta').textContent=[S.dir==='import'?'Import':'Export',S.product,(S.from||'?')+' → '+(S.to||'?'),OPT.mode.find(m=>m[0]===S.mode)[1]].filter(Boolean).join(' · ');
+  $('mBadge').textContent=A.known?`${S.inco} ${S.place||'(lieu ?)'} ${S.version==='2020'?'· Incoterms® 2020':''}`:(S.inco==='NSP'?'Incoterm inconnu':'Terme hors Incoterms®');
+  $('flow').innerHTML=n.map((s,k)=>{
+    const pin=k===A.at?`<div class="pin">Transfert du risque</div>`:'';
+    const nm=S.st[s.id].n;
+    return `<div class="node">${pin}<div class="dot"></div><div class="lb">${esc(s.nm)}</div>${nm?`<div class="sub">${esc(nm)}</div>`:''}</div>`;
+  }).join('');
+  // ribbons: percentage of segments
+  const seg=Math.max(1,n.length-1);
+  const bar=(label,vPart,txtV,txtA)=>{const v=Math.round(vPart*100);return `<div class="rb"><span>${label}</span><div class="bar">${v>0?`<span class="v" style="width:${v}%">${v>18?txtV:''}</span>`:''}${v<100?`<span class="a" style="width:${100-v}%">${100-v>18?txtA:''}</span>`:''}</div></div>`;};
+  let rib='';
+  if(A.known&&A.at>=0){
+    rib+=bar('Risque',A.at/seg,'Vendeur','Acheteur');
+    const pay=A.grp==='E'?0:A.grp==='F'?(A.sea?Math.max(A.at,0)/seg:1/seg):A.grp==='C'?(n.findIndex(x=>x.t==='parr')>0?n.findIndex(x=>x.t==='parr')/seg:(seg-1)/seg):1;
+    rib+=bar('Transport payé',Math.min(1,pay),'Vendeur','Acheteur');
+    const exp=S.inco==='EXW'?'Acheteur':'Vendeur', imp=S.inco==='DDP'?'Vendeur':'Acheteur';
+    rib+=`<div class="rb"><span>Dédouanement</span><div style="font-size:13px">Export : <b>${exp}</b> · Import : <b>${imp}</b></div></div>`;
+  }else rib='<div class="rb"><span>Risque</span><div style="font-size:13px">Impossible à situer sans Incoterm connu.</div></div>';
+  $('rib').innerHTML=rib;
+  renderDiag(A);
+  renderVSM(A);
+  window.__A=A;
+}
+
+const IC={
+ origin:'<path d="M3 21V10l5 3V10l5 3V6h8v15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9h2M16 13h2M16 17h2" stroke="currentColor" stroke-width="1.8"/>',
+ dest:'<path d="M3 21V10l5 3V10l5 3V6h8v15z" fill="currentColor" opacity=".9"/>',
+ hub:'<path d="M3 10l9-6 9 6v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 21v-7h10v7M7 17h10" stroke="currentColor" stroke-width="1.8"/>',
+ cust:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ pdep:'<path d="M4 15h16l-2 5H6zM7 15V9h6v6M13 11h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V4" stroke="currentColor" stroke-width="1.8"/>',
+ parr:'<path d="M4 15h16l-2 5H6zM7 15V9h6v6M13 11h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9V4" stroke="currentColor" stroke-width="1.8"/>'
+};
+const MV={
+ truck:'<svg viewBox="0 0 40 26"><path d="M2 5h20v13H2zM22 10h8l5 5v3H22z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="20" r="3" fill="currentColor"/><circle cx="29" cy="20" r="3" fill="currentColor"/></svg>',
+ ship:'<svg viewBox="0 0 40 26"><path d="M3 15h34l-5 8H8z" fill="currentColor"/><path d="M10 15V8h10v7M20 11h8v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ plane:'<svg viewBox="0 0 40 26"><path d="M3 13h30l4-3M14 13l-5-9h4l9 9M14 13l-5 9h4l9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ push:'<svg viewBox="0 0 40 26"><path d="M4 13h28M26 6l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>'
+};
+function renderVSM(A){
+  const n=A.nodes;
+  const main=S.mode==='aerien'||S.mode==='express'?'plane':(S.mode==='conteneur'||S.mode==='vrac')?'ship':'truck';
+  $('vRow').innerHTML=n.map((s,k)=>{
+    const risk=k===A.at;
+    const box=`<div class="pbox${risk?' risk':''}">${risk?'<span class="flag">Transfert du risque</span>':''}<svg viewBox="0 0 24 24" aria-hidden="true">${IC[s.t]||IC.hub}</svg><div class="t">${esc(s.nm)}</div>${S.st[s.id].n?`<div class="n">${esc(S.st[s.id].n)}</div>`:''}</div>`;
+    if(k===n.length-1)return box;
+    const nx=n[k+1], isMain=s.t==='pdep'&&nx.t==='parr';
+    const ic=isMain?MV[main]:(k===0||nx.t==='dest'||nx.t==='pdep')?MV.truck:MV.push;
+    return box+`<div class="mv" title="${isMain?'Transport principal':'Transfert'}">${ic}</div>`;
+  }).join('');
+  let tot=0,stay=0;
+  $('vLad').innerHTML=n.map((s,k)=>{
+    const d=+S.st[s.id].d||0; tot+=d; stay+=d;
+    let g='';
+    if(k<n.length-1){const nx=n[k+1];const isMain=s.t==='pdep'&&nx.t==='parr';const t=isMain?(+S.transit||0):0;tot+=t;g=`<div class="g${isMain?' on':''}">${isMain?t+' j':''}</div>`;}
+    return `<div class="c"><b>${d?d+' j':'–'}</b></div>`+g;
+  }).join('');
+  const tr=+S.transit||0;
+  $('vTot').textContent=(Math.round(tot*10)/10)+' j';
+  $('vTotTxt').textContent=tot?`délai total porte à porte · ${Math.round(stay*10)/10} j aux étapes, ${tr} j de transport principal${tot?' ('+Math.round(tr/tot*100)+' % du délai)':''}`:'Saisissez les délais à chaque étape (étape 2) pour obtenir le délai total.';
+}
+
+function renderDiag(A){
+  const Q=S.quiz||(S.quiz={phase:0,ids:[],picks:[]});
+  const truth=new Set(A.items.map(x=>x.id));
+  const byId=Object.fromEntries([...A.all,...A.falsy].map(x=>[x.id,x]));
+  const bar=`<div class="steps3">${['1 · Votre analyse','2 · Écarts proposés','3 · Correction'].map((t,k)=>`<span class="${k===Q.phase?'on':''}">${t}</span>`).join('')}</div>`;
+  let h=bar;
+  if(Q.phase===0){
+    h+=`<p class="ph">Observez le VSM et la carte. Quels écarts voyez-vous dans votre flux ? Notez-les avant de regarder les propositions.</p>
+      <label for="mine" style="margin-top:0">Écarts identifiés par l'équipe</label>
+      <textarea id="mine" placeholder="Un écart par ligne">${esc(S.mine||'')}</textarea>
+      <div class="acts"><button class="btn" type="button" data-go="1">Voir les écarts proposés</button></div>`;
+  }else{
+    const done=Q.phase===2;
+    const found=Q.ids.filter(id=>truth.has(id)&&Q.picks.includes(id)).length;
+    const wrong=Q.picks.filter(id=>!truth.has(id)).length;
+    const tot=truth.size;
+    if(done){
+      h+=`<div class="big"><strong>${found} / ${tot}</strong><span>écart${tot>1?'s':''} trouvé${tot>1?'s':''}${wrong?` · ${wrong} fausse${wrong>1?'s':''} piste${wrong>1?'s':''} cochée${wrong>1?'s':''}`:' · aucune fausse piste'}</span></div>`;
+    }else h+=`<p class="ph">Cochez les affirmations qui sont de vrais écarts pour <b>votre</b> flux. Attention : certaines sont fausses.</p>`;
+    h+=`<div class="items" style="display:grid;gap:10px">${Q.ids.map(id=>{
+      const x=byId[id]; if(!x)return '';
+      const on=Q.picks.includes(id), real=truth.has(id), good=on===real;
+      const verdict=!done?'':real?(on?'Vrai écart, bien vu':'Vrai écart, oublié'):(on?'Fausse piste':'Fausse piste, bien écartée');
+      return `<label class="chk${done?(good?' ok':' ko'):''}"><input type="checkbox" data-q="${id}" ${on?'checked':''} ${done?'disabled':''}><div><b>${esc(x.q)}</b>${done?`<div class="verd">${verdict}</div><p>${esc(x.p)}</p>`:''}</div></label>`;}).join('')}</div>`;
+    if(!tot&&done)h+=`<p class="ph" style="margin-top:12px">Aucun écart dans ce flux : règle, lieu, version et organisation du transport sont cohérents.</p>`;
+    if(done){
+      h+=S.mine?`<label>Votre analyse de départ</label><div class="mine">${esc(S.mine)}</div>`:'';
+      h+=`<div class="reco"><b>Incoterm cohérent avec ce flux : ${esc(A.rec)}</b> + lieu précis + « Incoterms® 2020 ».<br><span style="font-size:14px">${esc(A.why)}</span></div>
+        <div class="acts"><button class="btn ghost" type="button" data-go="0">Refaire l'analyse</button></div>`;
+    }else h+=`<div class="acts"><button class="btn" type="button" data-go="2">Corriger</button><button class="btn ghost" type="button" data-go="0">Retour à notre analyse</button></div>`;
+  }
+  const el=$('phase');
+  const keepFocus=document.activeElement&&document.activeElement.id==='mine';
+  if(keepFocus)return; // ne pas redessiner pendant la saisie
+  el.innerHTML=h;
+}
+$('phase').addEventListener('input',e=>{if(e.target.id==='mine'){S.mine=e.target.value;save();}});
+$('phase').addEventListener('change',e=>{const id=e.target.dataset.q;if(!id)return;const Q=S.quiz;Q.picks=e.target.checked?[...new Set([...Q.picks,id])]:Q.picks.filter(x=>x!==id);save();});
+$('phase').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const go=+b.dataset.go, Q=S.quiz;
+  if(go===1){Q.ids=buildQuiz(window.__A);Q.picks=[];}
+  if(go===0){Q.picks=[];}
+  Q.phase=go;save();document.activeElement.blur();render();
+  $('phase').closest('.diag').scrollIntoView({block:'start',behavior:'smooth'});
+});
+
+function ficheText(){
+  const A=window.__A;
+  const L=[`ATELIER 2 · MES FLUX, MES INCOTERMS`,`${S.team||'Équipe'}${S.company?' · '+S.company:''}`,
+    `${S.dir==='import'?'Import':'Export'} · ${S.product} · ${S.from} → ${S.to}`,
+    `Mode : ${OPT.mode.find(m=>m[0]===S.mode)[1]}`,
+    `Flux : ${A.nodes.map(s=>s.nm+(S.st[s.id].n?' ('+S.st[s.id].n+')':'')).join(' → ')}`,
+    `Incoterm actuel : ${S.inco} ${S.place} ${S.version==='2020'?'Incoterms® 2020':'(version non citée)'}`,
+    A.at>=0?`Transfert du risque : ${A.nodes[A.at].nm}`:'',
+    `Délai total porte à porte : ${$('vTot').textContent}`,
+    S.probs.length?`Problèmes vécus : ${S.probs.join(', ')}`:'',S.notes?`Faits : ${S.notes}`:'','',
+    'ANALYSE DE L\'ÉQUIPE',S.mine||'(non renseignée)'].concat((S.quiz&&S.quiz.phase===2)?['',`SCORE : ${A.items.filter(x=>S.quiz.picks.includes(x.id)).length} / ${A.items.length} écarts trouvés, ${S.quiz.picks.filter(id=>!A.items.some(x=>x.id===id)).length} fausse(s) piste(s)`,'','ÉCARTS CONSTATÉS'].concat(A.items.map(x=>`- ${x.q} : ${x.p}`)).concat(['',`Incoterm cohérent : ${A.rec} + lieu précis + Incoterms® 2020`]):[]);
+  return L.filter((x,k)=>x!==''||k>0).join('\n');
+}
+
+$('bCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ficheText());$('copied').textContent='Fiche copiée. Collez-la sur WhatsApp ou dans un mail.';}
+  catch(e){$('copied').textContent='Copie refusée par le navigateur : utilisez le mode restitution.';}
+});
+$('bPresent').addEventListener('click',()=>{const on=document.body.classList.toggle('present');$('bPresent').textContent=on?'Retour au formulaire':'Mode restitution';window.scrollTo({top:0});});
+const resetUI=$('bReset');let armed=false;
+resetUI.addEventListener('click',()=>{
+  if(!armed){armed=true;resetUI.textContent='Confirmer : tout effacer';setTimeout(()=>{armed=false;resetUI.textContent='Recommencer';},3500);return;}
+  armed=false;resetUI.textContent='Recommencer';S=blank();fill();sync();window.scrollTo({top:0});
+});
+$('bSample').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(SAMPLE));S.mine='';S.quiz={phase:0,ids:[],picks:[]};fill();sync();});
+// chrono
+let left=120,tick=null;
+const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const showT=()=>{$('tShow').textContent=fmt(left);$('tShow').classList.toggle('end',left===0);};
+$('tPreset').addEventListener('change',()=>{clearInterval(tick);tick=null;left=+$('tPreset').value;$('tGo').textContent='Démarrer';showT();});
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(left===0)left=+$('tPreset').value;
+  $('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);showT();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);
+});
+
+buildForm();
+const start=d=>{
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  S=(d&&d.S)||saved||JSON.parse(JSON.stringify(SAMPLE));
+  if(S.transit==null)S.transit=0;ST.forEach(s=>{S.st[s.id]=S.st[s.id]||{on:s.fixed?1:0,n:''};if(S.st[s.id].d==null)S.st[s.id].d=0;});
+  fill();sync();
+};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
