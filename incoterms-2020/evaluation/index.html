@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évaluation finale · Incoterms® 2020</title>
+<meta name="claude:search" content="Évaluation finale de la formation Incoterms 2020 CETIEV : 15 questions (vrai ou faux, QCM chapitres 1 et 2, chapitre 3 transport douane Landed Cost), correction après chaque réponse avec explication, score final sur 15, PDF à télécharger et envoi par WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38);--okbg:light-dark(#e3f4ea,#0f3322);--kobg:light-dark(#fbe7e5,#3a1716)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);color:#fff}
+header .wrap{padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(28px,5.5vw,40px)}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px}
+main .wrap{padding-top:22px;padding-bottom:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.btn{min-height:50px;padding:10px 20px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:17px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.navy{background:var(--deep)}
+.btn.wa{background:#1fa855}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.fld{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.fld label{font-weight:700}
+.fld input{min-height:50px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--bg);font-size:18px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.info div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.info b{display:block;font-family:Archivo,Arial,sans-serif;font-size:26px;color:var(--navy)}
+.prog{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.sec{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--navy);margin-bottom:8px}
+.q{font-family:Archivo,Arial,sans-serif;font-size:clamp(21px,3.4vw,26px);font-weight:700;margin:0 0 14px;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:56px;font-weight:600}
+.opt .k{flex:none;width:32px;height:32px;border-radius:8px;background:var(--tint);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.opt.good{border-color:var(--green);background:var(--okbg)}
+.opt.good .k{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--warn);background:var(--kobg)}
+.opt.bad .k{background:var(--warn);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;border:2px solid}
+.fb.ok{border-color:var(--green);background:var(--okbg)}.fb.ok b{color:var(--green)}
+.fb.ko{border-color:var(--warn);background:var(--kobg)}.fb.ko b{color:var(--warn)}
+.fb p{margin:6px 0 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.big{text-align:center;padding:10px 0 4px}
+.big .s{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:64px;color:var(--navy);line-height:1}
+.big .m{display:inline-block;margin-top:8px;font-weight:800;border-radius:999px;padding:4px 14px;color:#fff}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0}
+.parts div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.parts b{display:block;font-size:13px;color:var(--mute)}
+.parts span{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:22px;color:var(--navy)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--deep);color:#fff}
+td.r{font-weight:800;text-align:center}
+.ok{color:var(--green)}.ko{color:var(--warn)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Formation Incoterms® 2020 · CETIEV</div>
+  <h1>Évaluation finale</h1>
+  <p>15 questions · correction après chaque réponse</p>
+</div></header>
+<main><div class="wrap"><div class="card" id="app" aria-live="polite"></div></div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+<script>
+{
+const VF=['Vrai','Faux'];
+const S1='Chapitres 1 et 2 · Vrai ou faux',S2='Chapitres 1 et 2 · Les 11 règles',S3='Chapitre 3 · Transport, douane et coûts';
+const Q=[
+ {s:S1,q:'L\'Incoterm® transfère la propriété de la marchandise à l\'acheteur.',o:VF,a:1,e:'L\'Incoterm règle les frais, les risques et les formalités. Le transfert de propriété dépend du contrat de vente et de la loi applicable.'},
+ {s:S1,q:'L\'Incoterm® fixe le moment où le risque passe du vendeur à l\'acheteur.',o:VF,a:0,e:'C\'est son rôle principal : chaque règle fixe le point précis où le risque passe à l\'acheteur.'},
+ {s:S1,q:'Les Incoterms® s\'appliquent automatiquement à tout contrat de vente international.',o:VF,a:1,e:'Ils s\'appliquent seulement s\'ils sont écrits dans le contrat, avec la règle, le lieu et la version (Incoterms® 2020).'},
+ {s:S1,q:'Un Incoterm® ne fixe ni le prix ni les conditions de paiement.',o:VF,a:0,e:'Le prix, le paiement et la devise se négocient à part, dans le contrat de vente.'},
+ {s:S1,q:'FOB (Free On Board · Franco à bord) peut être utilisé pour un transport par camion ou par avion.',o:VF,a:1,e:'FOB est une règle maritime (navire). Pour le camion ou l\'avion, on utilise FCA (Free Carrier · Franco transporteur).'},
+ {s:S1,q:'En EXW (Ex Works · À l\'usine), le vendeur doit charger la marchandise sur le camion de l\'acheteur.',o:VF,a:1,e:'En EXW, le vendeur met la marchandise à disposition chez lui, sans la charger. Le chargement est à l\'acheteur.'},
+ {s:S1,q:'En DDP (Delivered Duty Paid · Rendu droits acquittés), le vendeur paie les droits et taxes à l\'import.',o:VF,a:0,e:'DDP est la règle d\'obligation maximale du vendeur : il paie tout jusqu\'à destination, droits et taxes d\'import compris.'},
+ {s:S2,q:'Seule règle où le vendeur décharge la marchandise à destination :',o:['DAP (Delivered at Place · Rendu au lieu de destination)','DPU (Delivered at Place Unloaded · Rendu au lieu de destination déchargé)','DDP (Delivered Duty Paid · Rendu droits acquittés)','CIP (Carriage and Insurance Paid To · Port payé, assurance comprise)'],a:1,e:'En DPU, le vendeur livre la marchandise déchargée au lieu convenu. C\'est la seule règle avec déchargement par le vendeur.'},
+ {s:S2,q:'En CIF (Cost, Insurance and Freight · Coût, assurance et fret), quelle couverture minimale est exigée ?',o:['ICC A (tous risques)','ICC B','ICC C','Aucune'],a:2,e:'En CIF, le minimum est l\'ICC C, limitée aux événements majeurs. Les parties peuvent prévoir mieux dans le contrat.'},
+ {s:S2,q:'Nouveauté FCA (Free Carrier · Franco transporteur) 2020 : le vendeur peut obtenir…',o:['Un certificat d\'origine','Un connaissement (B/L) « à bord »','Une lettre de voiture CMR','Une facture pro forma'],a:1,e:'En FCA 2020, les parties peuvent convenir que le transporteur de l\'acheteur remette au vendeur un connaissement « à bord », utile pour le crédit documentaire.'},
+ {s:S2,q:'En CPT (Carriage Paid To · Port payé jusqu\'à), quand le risque passe-t-il à l\'acheteur ?',o:['À l\'arrivée à destination','À la remise au premier transporteur','Au port de destination','Au dédouanement import'],a:1,e:'En CPT, le vendeur paie le transport jusqu\'à destination, mais le risque passe dès la remise au premier transporteur.'},
+ {s:S2,q:'Famille où le vendeur paie le transport principal, mais où le risque passe au départ :',o:['E (EXW)','F (FCA, FAS, FOB)','C (CPT, CIP, CFR, CIF)','D (DAP, DPU, DDP)'],a:2,e:'Dans les règles en C, le vendeur paie le transport principal, mais le risque passe au départ. Payer le transport ne veut pas dire porter le risque.'},
+ {s:S2,q:'Quelle clause est correctement rédigée ?',o:['Franco usine','FOB Casablanca','FCA Kénitra, quai usine vendeur, Incoterms® 2020','CIF Maroc'],a:2,e:'Une clause complète contient la règle, un lieu précis et la version : « FCA Kénitra, quai usine vendeur, Incoterms® 2020 ».'},
+ {s:S3,q:'Qui maîtrise les délais, les coûts et la traçabilité du transport ?',o:['Toujours le vendeur','Toujours l\'acheteur','Celui qui choisit le transporteur','Le transitaire, quel que soit l\'Incoterm'],a:2,e:'Celui qui choisit le transporteur choisit le délai, le prix et le suivi : c\'est un vrai levier de pilotage.'},
+ {s:S3,q:'Que comprend la valeur en douane à l\'import au Maroc ?',o:['Le prix EXW seul','Le prix + la TVA','Le prix + le transport et l\'assurance jusqu\'à la frontière','Le prix + la livraison jusqu\'à l\'usine'],a:2,e:'La valeur en douane comprend le prix de la marchandise, plus le transport et l\'assurance jusqu\'à l\'entrée sur le territoire marocain.'}
+];
+const T=Q.length;
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let st={name:'',org:'',i:0,ans:[]};
+const score=()=>st.ans.filter((a,i)=>a===Q[i].a).length;
+const mention=s=>{const p=s/T;return p>=0.85?['Excellent','#007a37']:p>=0.7?['Acquis','#1f6fb5']:p>=0.5?['En cours d\'acquisition','#b26b00']:['À revoir','#b3261e'];};
+const dateFr=()=>new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+function home(){
+  $('app').innerHTML=`<h2 style="color:var(--navy)">Bienvenue</h2>
+  <p>Cette évaluation porte sur toute la formation. Après chaque réponse, vous voyez si elle est correcte et pourquoi. À la fin, vous obtenez votre score et pouvez télécharger votre résultat en PDF ou l'envoyer par WhatsApp.</p>
+  <div class="info"><div><b>${T}</b>questions</div><div><b>3</b>parties</div><div><b>≈ 10</b>minutes</div></div>
+  <div class="fld"><label for="nm">Nom et prénom</label><input id="nm" autocomplete="name" placeholder="Ex. Sara El Amrani" value="${esc(st.name)}"></div>
+  <div class="fld"><label for="og">Entreprise (facultatif)</label><input id="og" autocomplete="organization" placeholder="Ex. Équipementier automobile" value="${esc(st.org)}"></div>
+  <div class="act"><button class="btn" type="button" id="go" ${st.name?'':'disabled'}>Commencer l'évaluation →</button></div>`;
+  const chk=()=>{$('go').disabled=!$('nm').value.trim();};
+  $('nm').addEventListener('input',chk);
+  $('nm').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('nm').value.trim())$('go').click();});
+  $('go').addEventListener('click',()=>{st.name=$('nm').value.trim();st.org=$('og').value.trim();st.i=0;st.ans=[];quest();});
+}
+function quest(){
+  const i=st.i,q=Q[i],a=st.ans[i],done=a!==undefined;
+  let h=`<div class="prog"><span>Question ${i+1} / ${T}</span><span>Score : ${score()}</span></div><div class="bar"><i style="width:${Math.round((i+(done?1:0))/T*100)}%"></i></div>
+  <span class="sec">${esc(q.s)}</span><p class="q">${esc(q.q)}</p><div class="opts">`+q.o.map((o,m)=>{let c='';if(done){if(m===q.a)c='good';else if(m===a)c='bad';}
+   return `<button type="button" class="opt ${c}" data-m="${m}" ${done?'disabled':''}><span class="k">${done&&m===q.a?'✓':done&&m===a?'✗':String.fromCharCode(65+m)}</span><span>${esc(o)}</span></button>`;}).join('')+`</div>`;
+  if(done){const ok=a===q.a;h+=`<div class="fb ${ok?'ok':'ko'}"><b>${ok?'✅ Correct !':'❌ Faux. La bonne réponse : '+esc(q.o[q.a])}</b><p>Pourquoi : ${esc(q.e)}</p></div>
+   <div class="act"><button class="btn" type="button" id="nx">${i<T-1?'Question suivante →':'Voir mon résultat →'}</button></div>`;}
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(st.ans[i]!==undefined)return;st.ans[i]=+b.dataset.m;quest();}));
+  const nx=$('nx');if(nx){nx.addEventListener('click',()=>{if(i<T-1){st.i++;quest();}else result();window.scrollTo({top:0,behavior:'smooth'});});nx.focus();}
+}
+const parts=()=>[S1,S2,S3].map(s=>{const idx=Q.map((q,i)=>i).filter(i=>Q[i].s===s);return {s,ok:idx.filter(i=>st.ans[i]===Q[i].a).length,n:idx.length};});
+function result(){
+  const sc=score(),[m,col]=mention(sc);
+  $('app').innerHTML=`<div class="big"><div style="font-weight:700;color:var(--mute)">${esc(st.name)}${st.org?' · '+esc(st.org):''}</div><div class="s">${sc} / ${T}</div><span class="m" style="background:${col}">${m} · ${Math.round(sc/T*100)} %</span></div>
+  <div style="height:14px"></div>
+  <div class="act" style="justify-content:center"><button class="btn navy" type="button" id="pdf">📄 Télécharger le PDF</button><button class="btn wa" type="button" id="wa">💬 Envoyer au formateur (WhatsApp)</button></div>
+  <p class="note" style="text-align:center">Le PDF se télécharge, puis WhatsApp s'ouvre sur la conversation du formateur avec votre résultat. Joignez le PDF avec 📎 si vous le souhaitez.</p>
+  <div class="act" style="justify-content:center;margin-top:4px"><button class="btn ghost" type="button" id="share" hidden>📲 Partager le PDF (téléphone)</button></div>
+  <p class="note" id="msg" style="text-align:center"></p>
+  <h3 style="color:var(--navy);margin-top:18px">Détail des réponses</h3>
+  <div class="tw"><table><thead><tr><th>#</th><th>Question</th><th>Votre réponse</th><th>Bonne réponse</th><th></th></tr></thead><tbody>
+  ${Q.map((q,i)=>{const ok=st.ans[i]===q.a;return `<tr><td>${i+1}</td><td>${esc(q.q)}</td><td>${esc(q.o[st.ans[i]]??'–')}</td><td>${esc(q.o[q.a])}</td><td class="r ${ok?'ok':'ko'}">${ok?'✓':'✗'}</td></tr>`;}).join('')}
+  </tbody></table></div>
+  <div class="act"><button class="btn ghost" type="button" id="again">Recommencer</button></div>`;
+  $('pdf').addEventListener('click',()=>savePdf(false));
+  $('wa').addEventListener('click',shareWa);
+  try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'t.pdf',{type:'application/pdf'})]})){$('share').hidden=false;$('share').addEventListener('click',sharePdf);}}catch(e){}
+  $('again').addEventListener('click',()=>{st.ans=[];st.i=0;home();});
+}
+// PDF
+const pdfTxt=t=>String(t).replace(/[→➜]/g,'->').replace(/[✓✅]/g,'OK').replace(/[✗❌]/g,'X').replace(/[^\x00-\u00ff€–—…’‘“”•]/g,'');
+function buildPdf(){
+  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+  const d=new J({unit:'mm',format:'a4'}),W=210,M=15;let y=0;
+  const sc=score(),[m]=mention(sc);
+  d.setFillColor(0,32,96);d.rect(0,0,W,34,'F');d.setTextColor(255,255,255);
+  d.setFont('helvetica','bold');d.setFontSize(18);d.text(pdfTxt('Évaluation finale · Incoterms® 2020'),M,15);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text(pdfTxt('Formation CETIEV · Formateur : Mustapha Ahaik · '+dateFr()),M,23);
+  d.setTextColor(20,33,61);y=46;
+  d.setFont('helvetica','bold');d.setFontSize(12);d.text(pdfTxt('Participant : '+st.name+(st.org?' ('+st.org+')':'')),M,y);
+  y+=12;d.setFontSize(30);d.setTextColor(0,32,96);d.text(`${sc} / ${T}`,M,y);
+  d.setFontSize(13);d.text(pdfTxt(`${m} · ${Math.round(sc/T*100)} %`),M+42,y);
+  y+=9;d.setTextColor(20,33,61);d.setFont('helvetica','normal');d.setFontSize(10);
+  y+=4;d.setDrawColor(201,214,234);d.line(M,y,W-M,y);y+=6;
+  Q.forEach((q,i)=>{const ok=st.ans[i]===q.a;
+    const ql=d.splitTextToSize(pdfTxt(`${i+1}. ${q.q}`),W-2*M-14);
+    const al=d.splitTextToSize(pdfTxt(`Votre réponse : ${q.o[st.ans[i]]??'-'}`+(ok?'':`   ·   Bonne réponse : ${q.o[q.a]}`)),W-2*M-14);
+    const h=(ql.length+al.length)*4.6+3;
+    if(y+h>285){d.addPage();y=18;}
+    d.setFillColor(...(ok?[0,122,55]:[179,38,30]));d.roundedRect(M,y-3.6,10,5.6,1,1,'F');
+    d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(8);d.text(ok?'OK':'X',M+5,y+0.4,{align:'center'});
+    d.setTextColor(20,33,61);d.setFontSize(9.5);d.text(ql,M+14,y);y+=ql.length*4.6;
+    d.setFont('helvetica','normal');d.setTextColor(...(ok?[0,122,55]:[179,38,30]));d.text(al,M+14,y);y+=al.length*4.6+3;d.setTextColor(20,33,61);
+  });
+  const n=d.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFontSize(8);d.setTextColor(85,97,122);d.text(pdfTxt(`Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik · page ${p}/${n}`),M,292);}
+  return d;
+}
+const fileName=()=>('Evaluation_Incoterms_'+(st.name||'participant')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_')+'.pdf';
+async function savePdf(){
+  const d=buildPdf();if(!d){$('msg').textContent='Le PDF n\'a pas pu être créé (connexion internet nécessaire).';return;}
+  const blob=d.output('blob');
+  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:fileName(),data:blob});$('msg').textContent='PDF enregistré.';return;}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $('msg').textContent='PDF téléchargé.';
+}
+const WA='212666377160';
+const summary=()=>{const sc=score(),[m]=mention(sc);
+  return `Évaluation finale · Incoterms® 2020 (CETIEV)\nParticipant : ${st.name}${st.org?' ('+st.org+')':''}\nDate : ${dateFr()}\nScore : ${sc}/${T} · ${m} (${Math.round(sc/T*100)} %)\n`+'\nDétail : '+Q.map((q,i)=>`${i+1}${st.ans[i]===q.a?'✅':'❌'}`).join(' ');};
+async function shareWa(){
+  await savePdf();
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(summary()),'_blank','noopener');
+  $('msg').textContent='WhatsApp s\'ouvre sur la conversation du formateur. Envoyez le message, et joignez le PDF téléchargé avec 📎.';
+}
+async function sharePdf(){
+  const d=buildPdf();if(!d)return;
+  try{const f=new File([d.output('blob')],fileName(),{type:'application/pdf'});await navigator.share({files:[f],text:summary(),title:'Évaluation Incoterms® 2020'});$('msg').textContent='Choisissez WhatsApp, puis le contact du formateur.';}catch(e){}
+}
+home();
+}
+</script>
+</body>
+</html>
