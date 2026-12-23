@@ -140,6 +140,9 @@ td.r{font-weight:800;font-family:Archivo,Arial,sans-serif}
 .ia .st.voice .mic{background:#002060;color:#fff}
 .ia .st.voice .mic.on{background:#b3261e;color:#fff}
 .ia .st.voice #bIaClr{border-color:#002060!important;color:#002060!important}
+.ialink{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;color:#14213d;border-radius:12px;padding:12px 14px;margin:0 0 12px;border:3px solid #3fd37f}
+.ialink a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:12px;background:#007a37;color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.ialink[hidden]{display:none}
 footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
@@ -159,6 +162,7 @@ footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid
     <label for="team">Équipe</label><input id="team" placeholder="Nom de l'équipe" autocomplete="off">
     <span class="score" id="sc">Score : 0 / 10</span>
     <span class="sp"></span>
+    <a class="btn" href="#ia" style="text-decoration:none;display:inline-flex;align-items:center;background:#002060">🤖 Scénario IA</a>
     <button class="btn ghost" type="button" id="bGrid">Grille corrigée</button>
     <button class="btn ghost" type="button" id="bReset">Recommencer</button>
   </div>
@@ -174,6 +178,8 @@ footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid
     <span class="badge">🤖 Scénario IA</span>
     <h2 id="iaT">Votre flux : l'IA propose l'Incoterm® et le transport</h2>
     <p class="lead">Décrivez votre besoin réel. L'assistant propose l'Incoterm, le mode de transport, des transporteurs à consulter, le délai et le coût, avec une option rapide et une option économique.</p>
+    <div class="ialink" id="aiLinkRow"><span>📱 Sur ce site, la proposition vient de l'assistant de la formation. Pour la <b>vraie IA</b>, avec votre compte Claude :</span><a id="aiLink" href="https://claude.ai/artifact/NDesfg7KbtkMt1DDT9t3tp" target="_blank" rel="noopener">🤖 Ouvrir la version IA</a></div>
+
     <div class="st">
       <h3>Étape 1 · Je sélectionne</h3>
       <div class="fg">
@@ -195,7 +201,7 @@ footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid
       <div class="row"><button type="button" class="mic" id="mic" hidden>📞 Call</button><span class="hint" id="micH">Exemple : « J'ai un import urgent de petits colis de Stuttgart, j'en ai besoin pour demain à Kénitra. Qu'est-ce que je peux faire ? »</span></div>
       <textarea id="txt" aria-label="Votre demande" placeholder="Décrivez votre besoin en quelques mots…"></textarea>
       <div class="row"><button type="button" class="btn go" id="bProp">✨ Proposer une solution</button><button type="button" class="btn ghost" id="bIaClr" style="border-color:#fff;color:#fff">Effacer</button><span class="hint" id="mode"></span></div>
-      <div class="row" id="aiLinkRow"><a class="btn" id="aiLink" href="https://claude.ai/artifact/NDesfg7KbtkMt1DDT9t3tp" target="_blank" rel="noopener" style="text-decoration:none;background:#002060;color:#fff">🤖 Consulter la vraie IA (compte Claude)</a><span class="hint">Sur ce site, la proposition est faite par l'assistant de la formation. Pour une proposition faite par l'IA, ouvrez ce lien avec votre compte Claude.</span></div>
+
     </div>
     <div id="iaOut" aria-live="polite"></div>
   </section>
