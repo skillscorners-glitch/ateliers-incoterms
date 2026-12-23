@@ -93,6 +93,53 @@ td.r{font-weight:800;font-family:Archivo,Arial,sans-serif}
 .big{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 12px}
 .big .s{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:36px;color:var(--navy)}
 .rule{margin-top:14px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}
+.ia{margin-top:26px;background:var(--deep);color:#fff;border-radius:16px;padding:18px}
+.ia h2{color:#fff;font-size:clamp(22px,3.6vw,28px)}
+.ia .badge{display:inline-block;background:#3fd37f;color:#002060;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.ia p.lead{color:#c9d6f2;margin:6px 0 14px}
+.ia .st{background:rgba(255,255,255,.08);border-radius:12px;padding:14px;margin-top:12px}
+.ia .st h3{font-size:18px;margin-bottom:10px;color:#8fe0b0}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.fg label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:#dbe5fa}
+.fg input,.fg select,.ia textarea{min-height:44px;border-radius:10px;border:2px solid #3a5591;background:#0d2a6b;color:#fff;padding:6px 10px;font:inherit;font-size:16px}
+.ia textarea{width:100%;min-height:90px;resize:vertical}
+.tg{display:inline-flex;border:2px solid #3a5591;border-radius:10px;overflow:hidden}
+.tg button{border:0;background:transparent;color:#fff;padding:8px 14px;min-height:42px;font-weight:700}
+.tg button[aria-pressed=true]{background:#3fd37f;color:#002060}
+.mic{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:6px 18px;border-radius:999px;border:0;background:#fff;color:#002060;font-weight:800;font-size:16px}
+.mic.on{background:#ff8a80;color:#3a0a06;animation:pul 1.2s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 8px rgba(255,138,128,.25)}}
+.ia .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.ia .go{background:#3fd37f;color:#002060}
+.ia .hint{color:#a9b9dc;font-size:14px}
+.out{margin-top:14px;background:var(--bg);color:var(--ink);border-radius:14px;padding:16px}
+.out .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.out .inc{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:34px;color:var(--navy)}
+.out .nm{color:var(--mute);font-size:15px}
+.out .cl{display:inline-block;margin:8px 0;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kp b{display:block;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.kp span{font-weight:700;font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:6px}
+.two div{border:2px solid var(--line);border-radius:12px;padding:12px}
+.two div.f{border-color:var(--green)}
+.two h4{margin:0 0 6px;font-size:16px;font-family:Archivo,Arial,sans-serif}
+.out ul,.out ol{margin:6px 0 0;padding-left:20px}
+.out h4.t{margin:14px 0 4px;font-size:16px;font-family:Archivo,Arial,sans-serif;color:var(--navy)}
+.out .src{font-size:13px;color:var(--mute);margin-top:10px}
+.out .who{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--tint);color:var(--navy)}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes sp{to{transform:rotate(360deg)}}
+.rc{min-width:0}.rc th{width:34%;background:var(--card);color:var(--ink);font-weight:700;font-size:14px}.rc td{font-size:15px}
+.nd.rk{border-color:var(--green);background:var(--okbg)}.nd.rk small{color:var(--green);font-weight:700}
+.det{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.det summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px;display:flex;align-items:center}
+.ia .st.voice{background:#fff;color:#14213d}
+.ia .st.voice h3{color:#002060}
+.ia .st.voice .hint{color:#55617a}
+.ia .st.voice textarea{background:#fff;color:#14213d;border-color:#c9d6ea}
+.ia .st.voice .mic{background:#002060;color:#fff}
+.ia .st.voice .mic.on{background:#b3261e;color:#fff}
+.ia .st.voice #bIaClr{border-color:#002060!important;color:#002060!important}
 footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
@@ -122,6 +169,34 @@ footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid
     <div class="big"><span class="s" id="gScore">0 / 10</span><span id="gTeam"></span></div>
     <div class="tw"><table><thead><tr><th>#</th><th>Scénario</th><th>Votre choix</th><th>Bonne réponse</th><th>Résultat</th></tr></thead><tbody id="gRows"></tbody></table></div>
     <div class="rule">À retenir : conteneur → FCA, CPT ou CIP · vrac maritime → FAS, FOB, CFR ou CIF · le vendeur ne peut pas exporter → EXW · le vendeur décharge → DPU · le vendeur paie tout, droits compris → DDP.</div>
+  </section>
+  <section class="ia" id="ia" aria-labelledby="iaT">
+    <span class="badge">🤖 Scénario IA</span>
+    <h2 id="iaT">Votre flux : l'IA propose l'Incoterm® et le transport</h2>
+    <p class="lead">Décrivez votre besoin réel. L'assistant propose l'Incoterm, le mode de transport, des transporteurs à consulter, le délai et le coût, avec une option rapide et une option économique.</p>
+    <div class="st">
+      <h3>Étape 1 · Je sélectionne</h3>
+      <div class="fg">
+        <label>Flux<span class="tg" id="fx"><button type="button" data-v="import" aria-pressed="true">Import</button><button type="button" data-v="export" aria-pressed="false">Export</button></span></label>
+        <label>Départ<input id="dep" list="villes" placeholder="Ex. Stuttgart, Allemagne"></label>
+        <label>Arrivée<input id="arr" list="villes" placeholder="Ex. Kénitra, Maroc"></label>
+        <label>Marchandise<select id="mar">
+          <option value="colis">Petits colis (moins de 70 kg)</option><option value="palettes">Quelques palettes</option><option value="camion">Camion complet</option><option value="conteneur">Conteneur complet</option><option value="vrac">Vrac (matière première)</option><option value="lourd">Colis lourd ou machine</option></select></label>
+        <label>Poids total (kg)<input id="poids" type="number" min="1" inputmode="numeric" placeholder="Ex. 25"></label>
+        <label>Délai souhaité<select id="del">
+          <option value="demain">Pour demain</option><option value="3j">En 2 à 3 jours</option><option value="semaine">En 1 semaine</option><option value="libre">Pas urgent</option></select></label>
+        <label>Priorité<select id="pri"><option value="equilibre">Équilibre temps et coût</option><option value="temps">Le temps</option><option value="cout">Le coût</option></select></label>
+        <label>Qui organise le transport ?<select id="org"><option value="?">À décider</option><option value="moi">Moi (mon entreprise)</option><option value="autre">Mon fournisseur ou mon client</option></select></label>
+      </div>
+      <datalist id="villes"></datalist>
+    </div>
+    <div class="st voice">
+      <h3>Étape 2 · Consulter l'IA · 🎙️ IA Voice</h3>
+      <div class="row"><button type="button" class="mic" id="mic" hidden>📞 Call</button><span class="hint" id="micH">Exemple : « J'ai un import urgent de petits colis de Stuttgart, j'en ai besoin pour demain à Kénitra. Qu'est-ce que je peux faire ? »</span></div>
+      <textarea id="txt" aria-label="Votre demande" placeholder="Décrivez votre besoin en quelques mots…"></textarea>
+      <div class="row"><button type="button" class="btn go" id="bProp">✨ Proposer une solution</button><button type="button" class="btn ghost" id="bIaClr" style="border-color:#fff;color:#fff">Effacer</button><span class="hint" id="mode"></span></div>
+    </div>
+    <div id="iaOut" aria-live="polite"></div>
   </section>
 </div></main>
 <footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
@@ -235,6 +310,186 @@ $('tGo').addEventListener('click',()=>{
   tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';toast('Temps écoulé !');}},1000);
 });
 render();show();
+}
+</script>
+<script>
+{
+const N={EXW:'Ex Works · À l\'usine',FCA:'Free Carrier · Franco transporteur',FAS:'Free Alongside Ship · Franco le long du navire',FOB:'Free On Board · Franco à bord',CFR:'Cost and Freight · Coût et fret',CIF:'Cost, Insurance and Freight · Coût, assurance et fret',CPT:'Carriage Paid To · Port payé jusqu\'à',CIP:'Carriage and Insurance Paid To · Port payé, assurance comprise, jusqu\'à',DAP:'Delivered at Place · Rendu au lieu de destination',DPU:'Delivered at Place Unloaded · Rendu au lieu de destination déchargé',DDP:'Delivered Duty Paid · Rendu droits acquittés'};
+const $=i=>document.getElementById(i);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const C={MA:['Tanger','Tanger Med','Kénitra','Casablanca','Rabat','Meknès','Melloussa','Tétouan','Fès','Agadir','Maroc'],
+ EU:['Stuttgart','Munich','Berlin','Hambourg','Francfort','Cologne','Allemagne','Paris','Lyon','Lille','France','Madrid','Barcelone','Valence','Huelva','Algésiras','Espagne','Milan','Turin','Italie','Lisbonne','Porto','Portugal','Bratislava','Žilina','Slovaquie','Prague','République tchèque','Pologne','Belgique','Pays-Bas','Rotterdam','Anvers','Roumanie','Istanbul','Bursa','Turquie','Londres','London','Manchester','Birmingham','Royaume-Uni','Angleterre','Bruxelles','Amsterdam','Genève','Zurich','Suisse','Vienne','Autriche','Budapest','Hongrie','Suède','Göteborg'],
+ ASIA:['Shanghai','Shenzhen','Ningbo','Chine','Séoul','Busan','Corée','Tokyo','Japon','Inde','Vietnam','Thaïlande'],
+ AMER:['Détroit','New York','États-Unis','USA','Mexique','Brésil','Canada']};
+$('villes').innerHTML=Object.values(C).flat().filter(v=>!/^(Maroc|France|Espagne|Italie|Portugal|Allemagne|Slovaquie|Chine|Corée|Japon|Inde|Vietnam|Thaïlande|Turquie|Pologne|Belgique|Pays-Bas|Roumanie|USA|États-Unis|Mexique|Brésil|Canada|République tchèque|Royaume-Uni|Angleterre|Suisse|Autriche|Hongrie|Suède|London)$/.test(v)).map(v=>`<option value="${esc(v)}">`).join('');
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const zone=t=>{const n=norm(t);for(const [z,l] of Object.entries(C))if(l.some(v=>n.includes(norm(v))))return z;return n?'EU':'';};
+let flux='import';
+$('fx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flux=b.dataset.v;$('fx').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+const setFlux=v=>{flux=v;$('fx').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));};
+// lit la phrase et remplit les champs
+let lastP='';
+function parse(t){const n=norm(t);if(!n||n===lastP)return;lastP=n;
+  if(/\bexport|j'envoie|envoyer a (mon|un) client|livrer (mon|un) client/.test(n))setFlux('export');else if(/\bimport|recevoir|j'achete|acheter/.test(n))setFlux('import');
+  const all=Object.values(C).flat().filter(v=>v.length>3).sort((a,b)=>b.length-a.length);const found=[];
+  all.forEach(v=>{const i=n.indexOf(norm(v));if(i>=0&&!found.some(f=>f.i<=i&&i<f.i+f.v.length))found.push({v,i});});found.sort((a,b)=>a.i-b.i);
+  const fromM=n.match(/\bde ([a-z\u00e0-\u00ff -]+?)(?:,|\.| pour| vers| a | j'| en |$)/);
+  if(found.length){let d=found[0].v,a=found[1]&&found[1].v;
+    if(found.length===1){if(zone(d)==='MA'){a=d;d='';}else{a=flux==='import'?'Kénitra, Maroc':'';}}
+    if(d&&!$('dep').value)$('dep').value=d;if(a&&!$('arr').value)$('arr').value=a;}
+  if(/petit[s]? colis|colis|echantillon|enveloppe|piece[s]? de rechange/.test(n))$('mar').value='colis';
+  if(/palette/.test(n))$('mar').value='palettes';if(/camion complet/.test(n))$('mar').value='camion';if(/conteneur|container/.test(n))$('mar').value='conteneur';if(/vrac/.test(n))$('mar').value='vrac';if(/machine|presse|moule|lourd/.test(n))$('mar').value='lourd';
+  const kg=n.match(/(\d+[\.,]?\d*)\s*(kg|kilo)/);if(kg)$('poids').value=parseFloat(kg[1].replace(',','.'));
+  const tn=n.match(/(\d+[\.,]?\d*)\s*(tonne|t\b)/);if(tn)$('poids').value=parseFloat(tn[1].replace(',','.'))*1000;
+  if(/demain|aujourd|24 ?h|tres urgent|urgent/.test(n)){$('del').value=/demain|aujourd|24 ?h/.test(n)?'demain':'3j';$('pri').value='temps';}
+  else if(/semaine/.test(n))$('del').value='semaine';
+  if(/pas cher|moins cher|economi|cout bas|petit budget/.test(n))$('pri').value='cout';
+  if(/mon fournisseur (organise|s'occupe)|le fournisseur (organise|s'occupe)|mon client (organise|s'occupe)/.test(n))$('org').value='autre';
+  if(/je (gere|organise)|mon transitaire|mon compte/.test(n))$('org').value='moi';
+}
+// moteur de règles (sans IA)
+function rules(f){
+  const zd=zone(f.dep)||'EU',za=zone(f.arr)||'MA',far=[zd,za].some(z=>z==='ASIA'||z==='AMER');
+  const imp=f.flux==='import',me=f.org==='moi',other=f.org==='autre';
+  let mode,inc,alt,del,cost,carriers,eco,fast,warn=[];
+  const lieuD=f.dep||'lieu de départ',lieuA=f.arr||'lieu d\'arrivée';
+  if(f.mar==='colis'){
+    mode='Express aérien (intégrateur, porte-à-porte)';del=far?'2 à 4 jours':'1 à 2 jours (J+1 souvent possible)';cost='€€€ (cher au kilo, mais rapide)';
+    carriers=['DHL Express','UPS','FedEx','Aramex'];
+    inc=imp?(me?'FCA':'DAP'):(me?'DAP':'FCA');if(f.org==='?')inc='DAP';
+    fast={t:'Express prioritaire',d:`Enlèvement le jour même chez le ${imp?'fournisseur':'vendeur'}, livraison ${far?'en 2 à 3 jours':'J+1'} avant midi.`,c:'€€€€'};
+    eco={t:'Express économique',d:`Même intégrateur, service « economy » : ${far?'4 à 6 jours':'2 à 4 jours'}.`,c:'€€'};
+    if(f.poids>70)warn.push('Au-delà de 70 kg environ, comparez avec du fret aérien ou une palette express.');
+    warn.push('Pour un import urgent, préparez la facture et la déclaration avant le départ : l\'intégrateur dédouane, mais une facture incomplète bloque le colis.');
+  }else if(f.mar==='palettes'||f.mar==='camion'){
+    if(far){mode='Fret aérien (palettes) ou maritime en groupage (LCL)';del=f.del==='demain'||f.del==='3j'?'3 à 5 jours en aérien':'30 à 45 jours en maritime';cost=f.del==='libre'?'€':'€€€';carriers=['Transitaire : DHL Global Forwarding, Kuehne+Nagel, DSV, DB Schenker','Compagnies : Royal Air Maroc Cargo, Emirates SkyCargo, Maersk, CMA CGM'];
+      inc=imp?(me?'FCA':'CPT'):(me?'CPT':'FCA');
+      fast={t:'Fret aérien',d:'Vol direct ou avec escale via un transitaire : 3 à 5 jours porte-à-porte.',c:'€€€'};
+      eco={t:'Maritime en groupage (LCL)',d:'Vos palettes partagent un conteneur : 30 à 45 jours.',c:'€'};
+    }else{mode=f.mar==='camion'?'Camion complet (route + ferry via Tanger Med)':'Route en groupage (camion + ferry via Tanger Med)';
+      del=f.mar==='camion'?'3 à 5 jours':(f.del==='demain'?'Impossible en route : voir option rapide':'5 à 8 jours en groupage');cost=f.mar==='camion'?'€€':'€';
+      carriers=['DSV','DB Schenker','Kuehne+Nagel','Geodis','Transitaires et transporteurs marocains (Tanger, Casablanca)'];
+      inc=imp?(me?'FCA':'DAP'):(me?'DAP':'FCA');
+      fast={t:f.mar==='camion'?'Camion express à deux chauffeurs':'Camion dédié ou palette express',d:'Départ immédiat, sans attente de groupage : 2 à 3 jours.',c:'€€€'};
+      eco={t:'Groupage routier',d:'Vos palettes partagent un camion : 5 à 8 jours.',c:'€'};
+      if(zd==='EU'||za==='EU')warn.push('Accord Maroc–UE (ou Maroc–Royaume-Uni) : prévoyez l\'EUR.1 ou la déclaration d\'origine sur facture pour bénéficier des droits réduits.');}
+  }else if(f.mar==='conteneur'){
+    mode='Maritime en conteneur complet (FCL)';del=far?'25 à 40 jours':'3 à 7 jours (lignes courtes Europe–Tanger Med)';cost='€';
+    carriers=['Maersk','CMA CGM','MSC','Hapag-Lloyd','via votre transitaire'];
+    inc=f.org==='?'?'FCA':imp?(me?'FCA':'CIP'):(me?'CIP':'FCA');alt=f.org==='?'?'CPT ou CIP si l\'autre partie paie le fret principal':'CPT si l\'assurance est gérée à part';
+    fast={t:'Conteneur sur un service direct',d:'Choisir une ligne directe sans transbordement, réserver tôt.',c:'€€'};
+    eco={t:'Service maritime standard',d:'Avec transbordement, délai plus long.',c:'€'};
+    warn.push('Conteneur : évitez FOB, CFR et CIF. Le risque passerait au port alors que le conteneur est remis au terminal bien avant.');
+    if(f.del==='demain'||f.del==='3j')warn.push('Le délai demandé est trop court pour un conteneur : envoyez la quantité urgente en express ou en aérien, le reste en maritime.');
+  }else if(f.mar==='vrac'){
+    mode='Maritime en vrac (navire affrété)';del=far?'20 à 40 jours':'3 à 10 jours';cost='€ (le moins cher à la tonne)';
+    carriers=['Armateurs et courtiers d\'affrètement via votre transitaire'];
+    inc=imp?(me?'FOB':'CFR'):(me?'CFR':'FOB');alt=imp&&!me?'CIF si le vendeur doit aussi assurer':'';
+    fast={t:'Navire au premier départ disponible',d:'Affrètement spot, plus cher.',c:'€€'};eco={t:'Contrat de fret ou partage de navire',d:'Délai plus long, coût réduit.',c:'€'};
+    if(f.del==='demain'||f.del==='3j')warn.push('Le vrac ne peut pas arriver en 1 à 3 jours : prévoyez un stock de sécurité.');
+  }else{
+    mode=far?'Maritime conventionnel ou RoRo':'Route en convoi exceptionnel + ferry';del=far?'25 à 40 jours':'4 à 8 jours';cost='€€';
+    carriers=['Transitaires spécialisés colis lourds : Kuehne+Nagel, DSV, Bolloré Logistics (AGL)'];
+    inc=far?(imp?(me?'FAS':'CFR'):(me?'CFR':'FAS')):(imp?(me?'FCA':'DPU'):(me?'DPU':'FCA'));
+    alt=!far?'DPU si le vendeur décharge avec sa grue, sinon DAP':'';
+    fast={t:'Transport dédié',d:'Moyens réservés pour vous, départ rapide.',c:'€€€'};eco={t:'Départ groupé',d:'Attente d\'un départ régulier.',c:'€€'};
+  }
+  if(f.del==='demain'&&f.mar!=='colis'&&f.mar!=='palettes'&&!warn.some(w=>/trop court|ne peut pas/.test(w)))warn.push('Pour demain, seul l\'express porte-à-porte est réaliste.');
+  const pref=f.pri==='cout'||(f.pri==='equilibre'&&(f.del==='semaine'||f.del==='libre'))?'eco':'fast';
+  const steps=imp?[me?`Ouvrez l'envoi avec votre compte transporteur ou votre transitaire et demandez l'enlèvement chez le fournisseur (${lieuD}).`:`Demandez au fournisseur d'organiser le transport jusqu'à ${lieuA}.`,
+    'Le fournisseur fait le dédouanement export et remet la facture, la liste de colisage et la preuve d\'origine.',
+    'Votre transitaire ou l\'intégrateur dédouane à l\'import au Maroc (déclaration BADR).','Livraison, contrôle à réception, paiement des droits et de la TVA si vous êtes l\'importateur.']
+   :[me?`Réservez le transport jusqu'à ${lieuA} et dédouanez à l'export au Maroc.`:`Votre client organise l'enlèvement à ${lieuD} : préparez la marchandise et le dédouanement export.`,
+    'Préparez la facture, la liste de colisage et l\'EUR.1 ou la déclaration d\'origine si le client est dans l\'UE.','Suivez l\'envoi et informez le client de l\'arrivée.','Le client dédouane à l\'import dans son pays.'];
+  const lieu=['EXW','FCA','FAS','FOB'].includes(inc)?lieuD:lieuA;
+  return {incoterm:inc,alternative:alt||'',mode,delai:del,cout:cost,transporteurs:carriers,option_rapide:fast,option_economique:eco,recommandee:pref,
+    pourquoi:`${imp?'Import':'Export'} ${f.mar==='colis'?'de petits colis':f.mar==='palettes'?'de palettes':f.mar==='conteneur'?'en conteneur':f.mar==='vrac'?'en vrac':f.mar==='camion'?'en camion complet':'d\'un colis lourd'}, ${me?'transport organisé par vous':other?'transport organisé par l\'autre partie':'organisation à décider'}. ${inc} (${N[inc]}) répartit clairement les frais et le risque pour ce schéma.`,
+    clause:`${inc} ${lieu} – Incoterms® 2020`,etapes:steps,vigilance:warn};
+}
+function show(r,who){
+  const inc=String(r.incoterm||'').toUpperCase().match(/EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP/);const code=inc?inc[0]:'';
+  const opt=(o,k)=>o?`<div class="${r.recommandee===k?'f':''}"><h4>${k==='fast'?'⚡ Option rapide':'💰 Option économique'}${r.recommandee===k?' · conseillée':''}</h4><p style="margin:0">${esc(o.t)} : ${esc(o.d)}</p><p style="margin:6px 0 0;font-weight:700">Coût : ${esc(o.c)}</p></div>`:'';
+  const f=form(),dep=f.dep||'Départ',arr=f.arr||'Arrivée';
+  const early=['EXW','FCA','FAS','FOB','CFR','CIF','CPT','CIP'].includes(code);
+  const ico=/express|a[ée]rien/i.test(r.mode||'')?'✈️':/mariti|navire|vrac|conteneur/i.test(r.mode||'')?'🚢':'🚛';
+  const best=r.recommandee==='eco'?r.option_economique:r.option_rapide;
+  const nodes=[['🏭',dep,early?'🔁 Le risque passe ici':'',early?'risk':''],[ico,r.mode,'⏱ '+(r.delai||''),''],['🛃','Douane',f.flux==='import'?'Import au Maroc : '+(code==='DDP'?'vendeur':'acheteur'):'Export : '+(code==='EXW'?'acheteur':'vendeur'),''],['🏢',arr,early?'':'🔁 Le risque passe ici',early?'':'risk']];
+  $('iaOut').innerHTML=`<div class="out">
+   <span class="who">${who}</span>
+   <h4 class="t" style="margin-top:8px">Récapitulatif</h4>
+   <div class="tw"><table class="rc"><tbody>
+    <tr><th>Incoterm®</th><td><b>${esc(code||r.incoterm)}</b> ${code?'('+esc(N[code])+')':''}</td></tr>
+    <tr><th>Trajet</th><td>${esc(dep)} → ${esc(arr)}</td></tr>
+    <tr><th>Mode de transport</th><td>${esc(r.mode)}</td></tr>
+    <tr><th>Délai</th><td>${esc(r.delai)}</td></tr>
+    <tr><th>Coût</th><td>${esc(r.cout)}</td></tr>
+    <tr><th>Option conseillée</th><td>${best?esc(best.t)+' ('+esc(best.c)+')':'–'}</td></tr>
+    <tr><th>Transporteurs</th><td>${esc((r.transporteurs||[]).slice(0,3).join(', '))}</td></tr>
+    <tr><th>Clause</th><td>${esc(r.clause)}</td></tr>
+   </tbody></table></div>
+   <h4 class="t">VSM de la proposition</h4>
+   <div class="vsm">${nodes.map((n,k)=>`<div class="nd${n[3]==='risk'?' rk':''}"><span class="i" aria-hidden="true">${n[0]}</span><b>${esc(n[1])}</b>${n[2]?`<small>${esc(n[2])}</small>`:''}</div>${k<nodes.length-1?'<span class="ar" aria-hidden="true">➜</span>':''}`).join('')}</div>
+   <details class="det"><summary>Voir le détail de la proposition</summary>
+   <div class="hd"><span class="inc">${esc(code||r.incoterm)}</span><span class="nm">${code?'('+esc(N[code])+')':''}</span></div>
+   <span class="cl">« ${esc(r.clause)} »</span>
+   ${r.alternative?`<p style="margin:4px 0">Autre possibilité : ${esc(r.alternative)}</p>`:''}
+   <p style="margin:6px 0">${esc(r.pourquoi)}</p>
+   <div class="kp"><div><b>Mode de transport</b><span>${esc(r.mode)}</span></div><div><b>Délai estimé</b><span>${esc(r.delai)}</span></div><div><b>Coût</b><span>${esc(r.cout)}</span></div></div>
+   <h4 class="t">Optimiser le temps et l'argent</h4><div class="two">${opt(r.option_rapide,'fast')}${opt(r.option_economique,'eco')}</div>
+   <h4 class="t">Transporteurs à consulter</h4><ul>${(r.transporteurs||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <h4 class="t">Comment gérer</h4><ol>${(r.etapes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   ${(r.vigilance||[]).length?`<h4 class="t">⚠️ Points de vigilance</h4><ul>${r.vigilance.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   </details>
+   <p class="src">Proposition indicative pour la formation : délais et coûts à confirmer par des devis (€ = bon marché, €€€€ = très cher).</p></div>`;
+  $('iaOut').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const form=()=>({flux,dep:$('dep').value.trim(),arr:$('arr').value.trim(),mar:$('mar').value,poids:+$('poids').value||0,del:$('del').value,pri:$('pri').value,org:$('org').value,texte:$('txt').value.trim()});
+let sample=null;
+$('mode').textContent='Assistant de la formation (règles)';
+$('bProp').addEventListener('click',async()=>{
+  parse($('txt').value);const f=form();
+  if(!sample){show(rules(f),'Assistant de la formation');return;}
+  const b=$('bProp');b.disabled=true;$('iaOut').innerHTML='<div class="out"><span class="spin"></span> L\'IA prépare sa proposition…</div>';
+  const lab={colis:'petits colis (moins de 70 kg)',palettes:'quelques palettes',camion:'camion complet',conteneur:'conteneur complet',vrac:'vrac',lourd:'colis lourd ou machine'};
+  const prompt=`Tu es expert en logistique internationale et en Incoterms® 2020, pour une formation de débutants dans l'industrie automobile au Maroc (CETIEV).
+Demande du participant :
+- Flux : ${f.flux}
+- Départ : ${f.dep||'non précisé'}
+- Arrivée : ${f.arr||'non précisé'}
+- Marchandise : ${lab[f.mar]}${f.poids?', environ '+f.poids+' kg':''}
+- Délai souhaité : ${{demain:'pour demain',['3j']:'2 à 3 jours',semaine:'1 semaine',libre:'pas urgent'}[f.del]}
+- Priorité : ${{temps:'le temps',equilibre:'équilibre temps et coût',cout:'le coût'}[f.pri]}
+- Qui organise le transport : ${{moi:'le participant (son entreprise)',autre:'son fournisseur ou son client',['?']:'à décider'}[f.org]}
+- Message libre : ${f.texte||'aucun'}
+Propose une solution optimisée en temps et en argent. Règles : conteneur = FCA, CPT ou CIP (jamais FOB/CFR/CIF) ; express et urgences = DAP ou DDP si le vendeur organise, FCA si l'acheteur a son compte transporteur ; vrac maritime = FOB, CFR ou CIF ; Maroc–UE : penser à l'EUR.1 ; dédouanement Maroc via BADR. Cite des transporteurs ou transitaires réels adaptés (exemples), sans inventer de prix précis : coût en niveaux € à €€€€.
+Réponds uniquement en JSON, en français simple :
+{"incoterm":"code","alternative":"autre Incoterm possible et quand, ou vide","mode":"mode de transport conseillé","delai":"délai estimé","cout":"niveau € à €€€€ avec une courte précision","pourquoi":"2 phrases simples","clause":"règle + lieu précis + Incoterms® 2020","transporteurs":["..."],"option_rapide":{"t":"titre","d":"description courte","c":"€..."},"option_economique":{"t":"titre","d":"description courte","c":"€..."},"recommandee":"fast ou eco","etapes":["3 à 5 étapes pour gérer le flux"],"vigilance":["1 à 3 points"]}`;
+  try{const r=await sample.json(prompt,{modelTier:'default'});show(r,'🤖 Proposition de l\'IA');}
+  catch(e){show(rules(f),e&&e.code==='rate_limited'?'IA occupée : proposition de l\'assistant':'Assistant de la formation');}
+  b.disabled=false;
+});
+$('bIaClr').addEventListener('click',()=>{lastP='';['dep','arr','poids','txt'].forEach(i=>$(i).value='');$('iaOut').innerHTML='';});
+// micro : dictée Claude, sinon reconnaissance vocale du navigateur
+let dict=null,rec=null,on=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const setOn=v=>{on=v;$('mic').classList.toggle('on',v);$('mic').textContent=v?'⏹ Arrêter':'📞 Call';};
+let base='';
+if(SR){$('mic').hidden=false;}
+$('mic').addEventListener('click',()=>{
+  if(dict){if(on){dict.stop().catch(()=>{});return;}base=$('txt').value?$('txt').value+' ':'';dict.start().catch(e=>{setOn(false);if(e&&e.code==='not_granted'){$('mic').hidden=true;$('micH').textContent='Micro refusé : écrivez votre demande.';}});return;}
+  if(!SR)return;
+  if(on){rec&&rec.stop();return;}
+  rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=true;base=$('txt').value?$('txt').value+' ':'';let fin='';
+  rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t;}$('txt').value=base+fin+tmp;};
+  rec.onend=()=>{setOn(false);parse($('txt').value);};rec.onerror=e=>{setOn(false);if(e.error==='not-allowed'){$('mic').hidden=true;$('micH').textContent='Micro non autorisé : écrivez votre demande.';}};
+  try{rec.start();setOn(true);}catch(e){setOn(false);}
+});
+(async()=>{
+  try{const d=await window.claude?.use?.('dictation');if(d){dict=d;$('mic').hidden=false;
+    let fin='';d.onPartial(({text})=>{$('txt').value=base+fin+text;});d.onFinal(({text})=>{fin+=text+' ';$('txt').value=base+fin;});
+    d.onState(({state})=>{if(state==='listening'){fin='';setOn(true);}else{setOn(false);parse($('txt').value);}});}}catch(e){}
+  try{const s=await window.claude?.use?.('sample');if(s){sample=s;$('mode').textContent='🤖 Proposition faite par l\'IA';}}catch(e){}
+})();
 }
 </script>
 </body>
