@@ -62,6 +62,7 @@ thead th.hl{background:#b88a00}
 .rule{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tint);font-weight:700;color:var(--navy)}
 .ai{background:#002060;color:#fff;border-radius:16px;padding:16px 18px;margin-top:22px}
 .ai[hidden]{display:none}
+#man{margin-top:22px}
 .pick-t{font-weight:700;margin:14px 0 8px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{border:2px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}.chip[aria-pressed="true"]{border-color:#007a37;background:rgba(0,122,55,.12);font-weight:700}
 .ai-h{display:flex;align-items:center;gap:10px}
 .ai h2{font-size:22px}
@@ -138,16 +139,30 @@ footer .wrap{padding-top:12px;padding-bottom:18px}
     <div class="rule">À retenir : ICC A = tous risques sauf exclusions · ICC B = liste élargie · ICC C = événements majeurs seulement. Pour des pièces de valeur, demandez l'ICC A, même en CIF.</div>
   </div>
   <section class="ai" id="ai">
-    <div class="ai-h"><span class="ai-badge">Étape 2 · Mise en pratique</span><h2>Analyser une photo d'événement</h2></div>
-    <p class="ai-p" id="aiTxt">Chargez la photo d'un sinistre (navire échoué, conteneur ouvert, palette tombée…). Regardez-la bien, cochez les événements que vous voyez, puis vérifiez s'ils sont couverts en ICC A, B ou C.</p>
-    <div class="ai-row">
-      <label class="up" for="photo">📷 Choisir une photo<input type="file" id="photo" accept="image/*"></label>
-      <button class="pdf" type="button" id="bAna" disabled>🔍 Analyser</button>
-      <button class="clr" type="button" id="bClr" hidden>Effacer</button>
+    <div class="ai-h"><span class="ai-badge">Étape 2 · Support IA</span><h2>Analyse d'une photo par l'IA</h2></div>
+    <p class="ai-p">Chargez la photo d'un sinistre (navire échoué, conteneur ouvert, palette tombée…). L'IA décrit ce qu'elle voit, détecte les événements et indique automatiquement ce qui est couvert ou non en ICC A, B et C.</p>
+    <div id="aiOn" hidden>
+      <div class="ai-row">
+        <label class="up" for="photo">📷 Choisir une photo<input type="file" id="photo" accept="image/*"></label>
+        <button class="pdf" type="button" id="bAna" disabled>🔍 Analyser avec l'IA</button>
+        <button class="clr" type="button" id="bClr" hidden>Effacer</button>
+      </div>
+      <div class="ai-out"><img id="prev" alt="Photo chargée" hidden><div id="res" aria-live="polite"></div></div>
     </div>
-    <div class="ai-out"><img id="prev" alt="Photo chargée" hidden><div id="res" aria-live="polite"></div></div>
-    <div id="man"><p class="pick-t">Quels événements voyez-vous sur la photo ? (1 à 3)</p><div class="chips" id="chips"></div>
-    <button class="pdf" type="button" id="bChk" disabled>✅ Vérifier la couverture</button></div>
+    <div id="aiOff"><p class="ai-p"><b>L'analyse par l'IA fonctionne dans Claude.</b> Ouvrez-la avec votre compte Claude :</p>
+      <div class="ai-row"><a class="pdf" id="aiLink" href="https://claude.ai/artifact/QnX6dUkST46agChFc5B7Tx" target="_blank" rel="noopener" style="text-decoration:none">🤖 Ouvrir l'analyse IA</a></div></div>
+    <p class="legend">Résultat indicatif pour la formation. En cas réel, la couverture dépend de la police et de l'expertise.</p>
+  </section>
+  <section class="ai" id="man">
+    <div class="ai-h"><span class="ai-badge">Étape 3 · Mise en pratique</span><h2>À vous : analysez la photo</h2></div>
+    <p class="ai-p">Chargez une photo, regardez-la bien, cochez les événements que vous voyez, puis vérifiez s'ils sont couverts en ICC A, B ou C.</p>
+    <div class="ai-row">
+      <label class="up" for="photo2">📷 Choisir une photo<input type="file" id="photo2" accept="image/*"></label>
+      <button class="clr" type="button" id="bClr2" hidden>Effacer</button>
+    </div>
+    <div class="ai-out"><img id="prev2" alt="Photo chargée" hidden><div id="res2" aria-live="polite"></div></div>
+    <p class="pick-t">Quels événements voyez-vous sur la photo ? (1 à 3)</p><div class="chips" id="chips"></div>
+    <button class="pdf" type="button" id="bChk" disabled>✅ Vérifier la couverture</button>
     <p class="legend">Résultat indicatif pour la formation. En cas réel, la couverture dépend de la police et de l'expertise.</p>
   </section>
 </div></main>
@@ -222,7 +237,7 @@ async function shrink(file){
   const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
 }
-function show(evs,desc){
+function show(evs,desc,out){
   hits=evs.map(e=>e.id);rows();
   let h=desc?`<p class="desc">${esc(desc)}</p>`:'';
   if(!evs.length)h+='<p class="verdict">Aucun événement de transport reconnu sur cette photo.</p>';
@@ -232,33 +247,36 @@ function show(evs,desc){
   if(evs.length){const all=c=>evs.every(e=>ALL.find(r=>r.id===e.id)[2+c]);
     const best=all(2)?'ICC C suffit':all(1)?'il faut au moins ICC B':all(0)?'seule l\'ICC A couvre tout':'au moins un événement n\'est couvert par aucune clause standard';
     h+=`<p class="verdict">Conclusion : ${best}. Les lignes concernées sont surlignées dans le tableau.</p>`;}
-  $('res').innerHTML=h;
+  $(out).innerHTML=h;
 }
-let sel=[];
+// Étape 3 : mise en pratique
+let sel=[],blob2=null;
 $('chips').innerHTML=ALL.map(r=>`<button type="button" class="chip" data-id="${r.id}" aria-pressed="false">${r[5]} ${esc(r[0])}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;
   if(sel.includes(id))sel=sel.filter(x=>x!==id);else{if(sel.length>=3)return;sel.push(id);}
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(sel.includes(c.dataset.id))));$('bChk').disabled=!sel.length;});
-$('bChk').addEventListener('click',()=>show(sel.map(id=>({id})),''));
-$('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  blob=await shrink(f);$('prev').src=URL.createObjectURL(blob);$('prev').hidden=false;$('bAna').disabled=false;$('bClr').hidden=false;$('res').textContent='';});
-$('bClr').addEventListener('click',()=>{blob=null;sel=[];$('photo').value='';$('prev').hidden=true;$('bAna').disabled=true;$('bClr').hidden=true;$('res').textContent='';hits=[];rows();
+$('bChk').addEventListener('click',()=>show(sel.map(id=>({id})),'','res2'));
+$('photo2').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  blob2=await shrink(f);$('prev2').src=URL.createObjectURL(blob2);$('prev2').hidden=false;$('bClr2').hidden=false;$('res2').textContent='';});
+$('bClr2').addEventListener('click',()=>{blob2=null;sel=[];$('photo2').value='';$('prev2').hidden=true;$('bClr2').hidden=true;$('res2').textContent='';hits=[];rows();
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('bChk').disabled=true;});
-$('bAna').hidden=true;
+// Étape 2 : support IA
 (async()=>{
   let sample=null;try{sample=await window.claude?.use?.('sample');}catch(e){}
   if(!sample)return;
   let lim={};try{lim=await sample.limits();}catch(e){}
   if(!lim.images)return;
-  $('bAna').hidden=false;
-  $('aiTxt').textContent="Chargez la photo d'un sinistre. Cochez vous-même les événements, ou cliquez sur Analyser : Claude décrit la photo, détecte les événements et indique s'ils sont couverts en ICC A, B ou C.";
+  $('aiOff').hidden=true;$('aiOn').hidden=false;
+  $('photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+    blob=await shrink(f);$('prev').src=URL.createObjectURL(blob);$('prev').hidden=false;$('bAna').disabled=false;$('bClr').hidden=false;$('res').textContent='';});
+  $('bClr').addEventListener('click',()=>{blob=null;$('photo').value='';$('prev').hidden=true;$('bAna').disabled=true;$('bClr').hidden=true;$('res').textContent='';hits=[];rows();});
   $('bAna').addEventListener('click',async()=>{
     if(!blob)return;$('bAna').disabled=true;$('res').innerHTML='<span class="spin"></span>Analyse de la photo en cours…';
     const list=ALL.map(r=>`${r.id} : ${r[0]}${r[1]?' ('+r[1]+')':''}`).join('\n');
     const prompt=`Tu es expert en assurance transport de marchandises (Institute Cargo Clauses 2009). Regarde la photo d'un événement de transport. Liste des risques possibles, avec leur identifiant :\n${list}\n\nRéponds uniquement en JSON : {"description": "une phrase simple en français sur ce que montre la photo", "events": [{"id": "r?", "justification": "courte phrase en français, ce qui sur la photo le montre"}]}. Mets 1 à 3 événements, les plus probables, du plus au moins probable. Si la photo ne montre aucun événement de transport, renvoie "events": [] et explique-le dans description.`;
     try{const out=await sample.json(prompt,{images:[blob],modelTier:'default'});
-      show((out&&Array.isArray(out.events)?out.events:[]).filter(e=>ALL.find(r=>r.id===e.id)).slice(0,3),out&&out.description||'');
-    }catch(err){$('res').textContent='L\'analyse n\'a pas abouti. Cochez les événements vous-même.';}
+      show((out&&Array.isArray(out.events)?out.events:[]).filter(e=>ALL.find(r=>r.id===e.id)).slice(0,3),out&&out.description||'','res');
+    }catch(err){$('res').textContent=err&&err.code==='rate_limited'?'Trop de demandes pour le moment. Réessayez dans un instant.':'L\'analyse n\'a pas abouti. Réessayez avec une autre photo.';}
     $('bAna').disabled=false;});
 })();
 }
