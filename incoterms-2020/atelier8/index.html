@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 8 · Landed Cost</title>
+<meta name="claude:search" content="Atelier 8 de la formation Incoterms 2020, Landed Cost (coût rendu usine) simplifié : 3 offres EXW, CIF et DDP, 5 blocs de frais, qui paie quoi, calcul du coût rendu par les participants avec correction immédiate et classement final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38);--okbg:light-dark(#e3f4ea,#0f3322);--kobg:light-dark(#fbe7e5,#3a1716)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(28px,5.5vw,42px)}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px;max-width:560px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+main .wrap{padding-top:20px;padding-bottom:36px}
+.sec{margin-bottom:22px}
+.sec h2{font-size:21px;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec h2 .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font-size:16px;flex:none}
+.mission{background:var(--tint);border-radius:14px;padding:14px 16px;font-size:17px}
+.formula{margin-top:10px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:18px;text-align:center}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.of{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.of b{font-family:Archivo,Arial,sans-serif;font-size:28px;color:var(--navy)}
+.of small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:6px}
+.of .p{font-weight:800;font-size:20px}
+.vsm{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.nd{flex:1 1 140px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--card)}
+.nd .i{font-size:28px;line-height:1}
+.nd b{font-size:14px;line-height:1.25}
+.nd span.a{font-weight:800;color:var(--navy);font-size:17px}
+.ar{align-self:center;color:var(--mute);font-size:18px}
+@media (max-width:560px){.vsm{flex-direction:column}.nd{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;text-align:left;align-items:center}.ar{transform:rotate(90deg);align-self:center}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--deep);color:#fff}
+td.me{background:var(--kobg);color:var(--warn);font-weight:700}
+td.inc{color:var(--green);font-weight:600}
+.lg{font-size:14px;color:var(--mute);margin-top:6px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.cc{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.cc h3{font-size:22px;color:var(--navy)}
+.cc label{display:block;font-weight:600;font-size:14px;color:var(--mute);margin:8px 0 4px}
+.cc .row{display:flex;gap:8px}
+.cc input{flex:1;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);font-size:20px;font-weight:700}
+.btn{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:16px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;border:2px solid;font-size:15px}
+.fb.ok{border-color:var(--green);background:var(--okbg)}.fb.ok b{color:var(--green)}
+.fb.ko{border-color:var(--warn);background:var(--kobg)}.fb.ko b{color:var(--warn)}
+.fb p{margin:4px 0 0}
+#res{border:2px solid var(--navy);border-radius:14px;overflow:hidden}
+#res .hd{background:var(--deep);color:#fff;padding:12px 16px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:19px}
+#res .bd{padding:14px 16px}
+.bar{display:grid;grid-template-columns:70px 1fr 90px;gap:10px;align-items:center;margin:8px 0}
+.bar b{font-family:Archivo,Arial,sans-serif;font-size:20px;color:var(--navy)}
+.bar .t{height:26px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--navy);border-radius:8px}
+.bar.best .t i{background:var(--green)}
+.bar span{font-weight:800;text-align:right}
+.lesson{margin-top:12px;background:var(--okbg);border:2px solid var(--green);border-radius:12px;padding:12px 14px;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.corr{border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:8px;padding:4px 10px;font-size:13px;min-height:34px;opacity:.75}.corr:hover{opacity:1}
+footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <div class="kicker">Formation Incoterms® 2020 · Chapitre 3 · Atelier 8</div>
+    <h1>Landed Cost</h1>
+    <p>Coût rendu usine : quelle offre coûte vraiment le moins cher une fois la marchandise arrivée à l'usine ?</p>
+  </div>
+  <div class="timer" role="group" aria-label="Chronomètre 10 minutes"><output id="tOut">10:00</output><button type="button" id="tGo">Démarrer</button></div>
+</div></header>
+<main><div class="wrap">
+  <section class="sec">
+    <h2><span class="n">1</span>La mission</h2>
+    <div class="mission">Vous êtes acheteur dans une usine de Kénitra. Vous achetez un lot de pièces en Espagne. <b>3 fournisseurs</b> vous font une offre, chacun avec un Incoterm différent. <b>Laquelle choisir ?</b></div>
+    <div class="formula">Landed Cost = Prix de l'offre + les frais qui restent à votre charge</div>
+  </section>
+  <section class="sec">
+    <h2><span class="n">2</span>Les 3 offres</h2>
+    <div class="offers" id="offers"></div>
+  </section>
+  <section class="sec">
+    <h2><span class="n">3</span>Les frais du transport (VSM)</h2>
+    <div class="vsm" id="vsm"></div>
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th>Frais</th><th>EXW</th><th>CIF</th><th>DDP</th></tr></thead><tbody id="who"></tbody></table></div>
+    <p class="lg">🔴 <b>Vous payez</b> = à ajouter au prix · 🟢 <b>Inclus</b> = déjà dans le prix du fournisseur</p>
+  </section>
+  <section class="sec">
+    <h2><span class="n">4</span>À vous : calculez le Landed Cost</h2>
+    <div class="calc" id="calc"></div>
+    <p class="lg" id="hint" style="font-weight:600"></p>
+  </section>
+  <section class="sec" id="resSec" hidden>
+    <h2><span class="n">5</span>Résultat</h2>
+    <div id="res"></div>
+  </section>
+  <div class="act" style="justify-content:space-between;align-items:center"><button class="btn ghost" type="button" id="bReset">Recommencer</button><button type="button" id="bCorr" class="corr">🔒 Correction</button></div>
+</div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik · Montants en euros, pédagogiques.</div></footer>
+<script>
+{
+const N={EXW:'Ex Works · À l\'usine',CIF:'Cost, Insurance and Freight · Coût, assurance et fret',DDP:'Delivered Duty Paid · Rendu droits acquittés'};
+const F=[
+ {k:'dep',i:'🚚',t:'Départ',d:'Chargement, camion jusqu\'au port, export',a:4050},
+ {k:'fret',i:'🚢',t:'Fret + assurance',d:'Navire Valence → Casablanca',a:1700},
+ {k:'arr',i:'⚓',t:'Arrivée au port',d:'Terminal et dédouanement import',a:700},
+ {k:'dt',i:'💶',t:'Droits de douane',d:'Payés à l\'import',a:1340},
+ {k:'liv',i:'🏭',t:'Livraison',d:'Camion jusqu\'à l\'usine',a:600}];
+const O=[
+ {c:'EXW',p:50000,me:['dep','fret','arr','dt','liv'],s:'Fournisseur A'},
+ {c:'CIF',p:54200,me:['arr','dt','liv'],s:'Fournisseur B'},
+ {c:'DDP',p:57400,me:[],s:'Fournisseur C'}];
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString('fr-FR').replace(/[\u202f\s]/g,'\u00a0')+'\u00a0€';
+const lc=o=>o.p+F.filter(f=>o.me.includes(f.k)).reduce((s,f)=>s+f.a,0);
+let ans={};
+$('offers').innerHTML=O.map(o=>`<div class="of"><div class="lg" style="margin:0">${o.s}</div><b>${o.c}</b><small>(${N[o.c]})</small><div class="p">${fmt(o.p)}</div></div>`).join('');
+$('vsm').innerHTML=F.map((f,j)=>`<div class="nd"><span class="i" aria-hidden="true">${f.i}</span><b>${f.t}<br><small style="font-weight:400;color:var(--mute)">${f.d}</small></b><span class="a">${fmt(f.a)}</span></div>${j<F.length-1?'<span class="ar" aria-hidden="true">➜</span>':''}`).join('');
+$('who').innerHTML=F.map(f=>`<tr><td>${f.i} ${f.t} <small style="color:var(--mute)">(${fmt(f.a)})</small></td>${O.map(o=>o.me.includes(f.k)?'<td class="me">🔴 Vous payez</td>':'<td class="inc">🟢 Inclus</td>').join('')}</tr>`).join('');
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
+let shown=false;
+function calc(){
+  $('calc').innerHTML=O.map((o,i)=>{const a=ans[o.c];let fb='';
+    if(shown){const ok=a===lc(o),fr=F.filter(f=>o.me.includes(f.k));
+      const det=fr.length?`${fmt(o.p)} + ${fr.map(f=>fmt(f.a)).join(' + ')} = <b>${fmt(lc(o))}</b>`:`${fmt(o.p)} : tout est déjà inclus = <b>${fmt(lc(o))}</b>`;
+      fb=`<div class="fb ${ok?'ok':'ko'}"><b>${a===undefined?'⚪ Pas de réponse. La bonne réponse : '+fmt(lc(o)):ok?'✅ Correct !':'❌ Faux. La bonne réponse : '+fmt(lc(o))}</b><p>Pourquoi : en ${o.c}, ${fr.length?'vous payez '+fr.map(f=>f.t.toLowerCase()).join(', ')+'.':'le fournisseur paie tout jusqu\'à l\'usine, droits compris.'}</p><p>${det}</p></div>`;}
+    return `<div class="cc"><h3>${o.c}</h3><div class="lg" style="margin:0">Prix : ${fmt(o.p)}</div><label for="in${i}">Votre Landed Cost (€)</label><div class="row"><input id="in${i}" data-c="${o.c}" inputmode="numeric" placeholder="Votre total" value="${a!==undefined?a:''}" ${shown?'disabled':''}></div>${!shown&&a!==undefined?'<p class="lg">✔︎ Réponse notée</p>':''}${fb}</div>`;}).join('');
+  $('hint').textContent=shown?'':O.every(o=>ans[o.c]!==undefined)?'Les 3 réponses sont notées. Le formateur peut afficher la correction.':'Remplissez les 3 cases, puis attendez la correction du formateur.';
+}
+function result(){
+  const v=O.map(o=>({c:o.c,p:o.p,l:lc(o)})),mx=Math.max(...v.map(x=>x.l)),mn=Math.min(...v.map(x=>x.l)),best=v.reduce((a,b)=>b.l<a.l?b:a);
+  const good=O.filter(o=>ans[o.c]===lc(o)).length;
+  $('resSec').hidden=false;
+  $('res').innerHTML=`<div class="hd">Score : ${good} / 3 · Meilleure offre : ${best.c} (${fmt(best.l)})</div><div class="bd">
+   ${v.slice().sort((a,b)=>a.l-b.l).map(x=>`<div class="bar ${x.c===best.c?'best':''}"><b>${x.c}</b><div class="t"><i style="width:${Math.round(55+45*(x.l-mn)/((mx-mn)||1))}%"></i></div><span>${fmt(x.l)}</span></div>`).join('')}
+   <div class="lesson">💡 À retenir : EXW est l'offre la moins chère au départ (${fmt(50000)}), mais la plus chère une fois arrivée à l'usine (${fmt(lc(O[0]))}). Comparez toujours les offres sur le Landed Cost, jamais sur le prix de départ.</div></div>`;
+}
+$('calc').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='INPUT')return;const v=parseInt(String(t.value).replace(/[^\d]/g,''),10);if(v)ans[t.dataset.c]=v;else delete ans[t.dataset.c];
+  const card=t.closest('.cc');let n=card.querySelector('p.lg:last-child');if(v&&!n){n=document.createElement('p');n.className='lg';n.textContent='✔︎ Réponse notée';card.appendChild(n);}else if(!v&&n)n.remove();
+  $('hint').textContent=O.every(o=>ans[o.c]!==undefined)?'Les 3 réponses sont notées. Le formateur peut afficher la correction.':'Remplissez les 3 cases, puis attendez la correction du formateur.';});
+$('bCorr').addEventListener('click',()=>{if(!ask2($('bCorr'),'Cliquez encore : correction pour tous'))return;shown=true;calc();result();$('bCorr').hidden=true;$('calc').scrollIntoView({behavior:'smooth',block:'start'});});
+$('bReset').addEventListener('click',()=>{if(!ask2($('bReset'),'Cliquez encore pour confirmer'))return;ans={};shown=false;$('bCorr').hidden=false;$('resSec').hidden=true;calc();left=600;show();if(tick){clearInterval(tick);tick=null;}$('tGo').textContent='Démarrer';window.scrollTo({top:0,behavior:'smooth'});});
+let left=600,tick=null;
+const show=()=>{const o=$('tOut');o.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;o.classList.toggle('end',!left);};
+$('tGo').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}if(!left)left=600;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';}},1000);});
+calc();show();
+}
+</script>
+</body>
+</html>
