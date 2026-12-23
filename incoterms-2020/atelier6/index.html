@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 6 · Scénarios express</title>
+<meta name="claude:search" content="Atelier 6 de la formation Incoterms 2020, Scénarios express : 10 scénarios automobiles (conteneur d'Asie, vendeur sans dédouanement export, flux JIT en zone franche, outillage importé, échantillons express, vrac, déchargement chez le client), choix de l'Incoterm en équipe, correction avec justification, grille de choix corrigée et score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1226);--ink:light-dark(#14213d,#e8edf8);--mute:light-dark(#55617a,#a6b0c6);--navy:light-dark(#002060,#7fa2ff);--deep:#002060;--green:light-dark(#007a37,#3fd37f);--tint:light-dark(#deeaf6,#16234a);--line:light-dark(#c9d6ea,#2a3a66);--warn:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f8fd,#111b38);--okbg:light-dark(#e3f4ea,#0f3322);--kobg:light-dark(#fbe7e5,#3a1716)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.kicker{color:#8fe0b0;font-weight:600;font-size:14px;margin-bottom:6px}
+header h1{font-size:clamp(28px,5.5vw,42px)}
+header p{margin:6px 0 0;color:#c9d6f2;font-size:15px;max-width:580px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px}
+.timer output{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:26px;min-width:3.2em;text-align:center}
+.timer output.end{color:#ff8a80}
+.timer button{min-height:40px;border-radius:8px;border:0;padding:4px 14px;background:#3fd37f;color:#002060;font-weight:700}
+main .wrap{padding-top:20px;padding-bottom:36px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{font-weight:600;color:var(--mute);font-size:15px}
+.bar input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);width:200px}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid transparent;font-weight:700;background:var(--green);color:#fff;font-size:16px}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.sp{flex:1 1 auto}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.steps button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:46px;min-height:44px;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:17px}
+.steps button.cur{border-color:var(--navy);background:var(--tint);color:var(--navy)}
+.steps button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.steps button.ko{background:var(--warn);border-color:var(--warn);color:#fff}
+.steps button.na{background:var(--mute);border-color:var(--mute);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.num{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--green);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.card h2{font-size:clamp(22px,3.6vw,28px);margin:6px 0 10px;color:var(--navy)}
+.sit{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.sit p{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px;font-weight:600;color:var(--mute)}
+.flow span.n{background:var(--tint);color:var(--navy);border-radius:8px;padding:3px 9px}
+.q{font-weight:700;margin:14px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:64px}
+.opt b{font-family:Archivo,Arial,sans-serif;font-size:22px;color:var(--navy);min-width:2.6em}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--tint)}
+.opt.good{border-color:var(--green);background:var(--okbg)}
+.opt.bad{border-color:var(--warn);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.idk{border:2px dashed var(--line);background:transparent;border-radius:12px;min-height:46px;padding:6px 14px;font-weight:700;color:var(--mute)}
+.fb{margin-top:14px;border-radius:12px;padding:14px 16px;border:2px solid}
+.fb.ok{border-color:var(--green);background:var(--okbg)}
+.fb.ko{border-color:var(--warn);background:var(--kobg)}
+.fb.na{border-color:var(--mute);background:var(--card)}
+.fb h3{font-size:19px;margin-bottom:6px}
+.fb p{margin:4px 0 0}
+.fb .cl{display:inline-block;margin-top:8px;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:15px}
+.score{font-family:Archivo,Arial,sans-serif;font-weight:800;color:var(--navy)}
+.vsm-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 8px;font-weight:700;color:var(--navy);font-size:15px}
+.vsm-h .lg{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;font-size:14px}
+.vsm-h .lg i{width:14px;height:14px;border-radius:4px;background:var(--warn);display:inline-block}
+.zoom{margin-left:auto;border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:38px;padding:4px 12px;font-weight:700;font-size:14px}
+.vsm{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.nd{flex:1 1 120px;max-width:200px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--card)}
+.nd .i{font-size:24px;line-height:1}
+.nd b{font-size:13px;line-height:1.25}
+.nd small{font-size:12px;line-height:1.3;color:var(--mute)}
+.nd.red{border-color:var(--warn);background:var(--kobg)}
+.nd.red small{color:var(--warn);font-weight:700}
+.ar{align-self:center;color:var(--mute);font-size:18px}
+.vsm.big .nd{flex-basis:170px;max-width:260px;padding:14px 10px}
+@media (max-width:560px){.vsm{flex-direction:column}.nd,.vsm.big .nd{max-width:none;flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:10px;text-align:left;align-items:center}.nd .i{grid-row:span 2}.ar{transform:rotate(90deg);align-self:center}}
+.vsm.big .nd .i{font-size:40px}.vsm.big .nd b{font-size:17px}.vsm.big .nd small{font-size:15px}.vsm.big .ar{font-size:26px}
+#grid{margin-top:22px}
+#grid h2{color:var(--navy);margin-bottom:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--deep);color:#fff;font-weight:700}
+td.r{font-weight:800;font-family:Archivo,Arial,sans-serif}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}
+.pill.ok{background:var(--okbg);color:var(--green)}.pill.ko{background:var(--kobg);color:var(--warn)}.pill.na{background:var(--card);color:var(--mute)}
+.big{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 12px}
+.big .s{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:36px;color:var(--navy)}
+.rule{margin-top:14px;background:var(--deep);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}
+footer{color:var(--mute);font-size:14px;padding:18px 0 26px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <div class="kicker">Formation Incoterms® 2020 · Chapitre 2 · Atelier 6</div>
+    <h1>Scénarios express</h1>
+    <p>10 situations réelles de l'automobile. En équipe, choisissez rapidement l'Incoterm® le plus adapté, validez, puis lisez la justification.</p>
+  </div>
+  <div class="timer" role="group" aria-label="Chronomètre 20 minutes"><output id="tOut" aria-live="off">20:00</output><button type="button" id="tGo">Démarrer</button></div>
+</div></header>
+<main><div class="wrap">
+  <div class="bar">
+    <label for="team">Équipe</label><input id="team" placeholder="Nom de l'équipe" autocomplete="off">
+    <span class="score" id="sc">Score : 0 / 10</span>
+    <span class="sp"></span>
+    <button class="btn ghost" type="button" id="bGrid">Grille corrigée</button>
+    <button class="btn ghost" type="button" id="bReset">Recommencer</button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Scénarios"></nav>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section id="grid" hidden>
+    <h2>Grille de choix corrigée</h2>
+    <div class="big"><span class="s" id="gScore">0 / 10</span><span id="gTeam"></span></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Scénario</th><th>Votre choix</th><th>Bonne réponse</th><th>Résultat</th></tr></thead><tbody id="gRows"></tbody></table></div>
+    <div class="rule">À retenir : conteneur → FCA, CPT ou CIP · vrac maritime → FAS, FOB, CFR ou CIF · le vendeur ne peut pas exporter → EXW · le vendeur décharge → DPU · le vendeur paie tout, droits compris → DDP.</div>
+  </section>
+</div></main>
+<footer><div class="wrap">Formation Incoterms® 2020 · CETIEV · © 2026 Mustapha Ahaik</div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+const N={
+ EXW:'Ex Works · À l\'usine',
+ FCA:'Free Carrier · Franco transporteur',
+ FAS:'Free Alongside Ship · Franco le long du navire',
+ FOB:'Free On Board · Franco à bord',
+ CFR:'Cost and Freight · Coût et fret',
+ CIF:'Cost, Insurance and Freight · Coût, assurance et fret',
+ CPT:'Carriage Paid To · Port payé jusqu\'à',
+ CIP:'Carriage and Insurance Paid To · Port payé, assurance comprise, jusqu\'à',
+ DAP:'Delivered at Place · Rendu au lieu de destination',
+ DPU:'Delivered at Place Unloaded · Rendu au lieu de destination déchargé',
+ DDP:'Delivered Duty Paid · Rendu droits acquittés'};
+const SC=[
+ {t:'Conteneur d\'Asie',ico:'🚢',
+  s:'Un équipementier de Tanger achète des faisceaux électriques en Chine. Ils voyagent en conteneur. L\'acheteur a son propre transitaire et veut choisir lui-même le navire. Le fournisseur dédouane à l\'export et remet le conteneur au terminal de Shanghai.',
+  v:[['🏭','Usine Chine','',0],['🏗️','Terminal Shanghai','Conteneur remis au terminal, pas à bord',1],['🚢','Navire','Choisi par l\'acheteur',0],['⚓','Tanger Med','',0]],o:['FOB','FCA','EXW','DAP'],a:'FCA',
+  w:'Conteneur : le vendeur remet la marchandise au transporteur au terminal, pas à bord du navire. FCA est la règle tous modes adaptée. FOB est réservé au vrac maritime.',c:'FCA terminal à conteneurs de Shanghai – Incoterms® 2020'},
+ {t:'Vendeur sans dédouanement export',ico:'📤',
+  s:'Un petit fournisseur turc de pièces caoutchouc ne sait pas faire les formalités d\'export. L\'acheteur marocain a un transitaire en Turquie qui vient tout chercher à l\'usine et s\'occupe de tout.',
+  v:[['🏭','Fournisseur Turquie','Ne peut pas dédouaner à l\'export',1],['🚚','Camion de l\'acheteur','',0],['🛃','Export Turquie','Fait par le transitaire de l\'acheteur',0],['🏢','Usine Tanger','',0]],o:['FCA','EXW','CPT','DDP'],a:'EXW',
+  w:'EXW est la seule règle où l\'acheteur fait le dédouanement export. Ici, le vendeur ne peut pas le faire, et le transitaire de l\'acheteur prend tout en charge dès l\'usine.',c:'EXW usine du vendeur, Bursa – Incoterms® 2020'},
+ {t:'Flux JIT en zone franche',ico:'⏱️',
+  s:'Un fournisseur installé en zone franche (Tanger Automotive City) livre des sièges en juste-à-temps à l\'usine de son client à Melloussa. Il organise le camion jusqu\'au quai du client. Le client décharge et s\'occupe des formalités douanières d\'entrée.',
+  v:[['🏭','Zone franche TAC','Flux juste-à-temps',0],['🚚','Camion du fournisseur','',0],['🏢','Quai client Melloussa','Le client décharge et dédouane',1]],o:['DAP','DDP','DPU','FCA'],a:'DAP',
+  w:'Le vendeur livre à destination, prêt à être déchargé, sans décharger lui-même et sans payer les droits : c\'est DAP. Le client garde la main sur la douane.',c:'DAP quai de réception usine client, Melloussa – Incoterms® 2020'},
+ {t:'Outillage importé',ico:'🛠️',
+  s:'Un moule d\'injection de grande valeur est fabriqué en Allemagne pour une usine de Kénitra. Il voyage en camion. L\'acheteur veut que le vendeur paie le transport et une assurance tous risques jusqu\'à Kénitra. Le risque peut passer au départ.',
+  v:[['🏭','Usine Allemagne','',0],['🛡️','Assurance','Tous risques exigée (ICC A)',1],['🚚','Camion','',0],['🏢','Usine Kénitra','',0]],o:['CPT','CIP','CIF','DAP'],a:'CIP',
+  w:'Transport payé par le vendeur, risque transféré au départ, et assurance obligatoire en ICC A (tous risques) : c\'est CIP. CIF est maritime et n\'exige que l\'ICC C.',c:'CIP usine de l\'acheteur, Kénitra – Incoterms® 2020'},
+ {t:'Échantillons express',ico:'📦',
+  s:'Un fournisseur français envoie des échantillons urgents par service express (DHL). Le client marocain ne veut aucune formalité ni aucun frais à la réception : tout doit être payé, droits et TVA compris.',
+  v:[['🏭','Fournisseur France','',0],['✈️','Express (DHL)','',0],['🛃','Droits et TVA','Payés par le vendeur',1],['🏢','Bureau du client','Aucun frais à la réception',0]],o:['DAP','CPT','DDP','EXW'],a:'DDP',
+  w:'Le vendeur prend en charge tous les coûts et le dédouanement import, droits et TVA compris : c\'est DDP. L\'intégrateur express gère les formalités pour lui.',c:'DDP bureau du client, Casablanca – Incoterms® 2020'},
+ {t:'Matière première en vrac',ico:'⚓',
+  s:'Un fabricant de pièces plastiques achète des granulés en vrac en Espagne. L\'acheteur affrète lui-même le navire. Le vendeur dédouane à l\'export et charge la marchandise à bord, au port de Huelva.',
+  v:[['🏭','Usine Espagne','',0],['⚓','Port de Huelva','Chargé à bord par le vendeur',1],['🚢','Navire','Affrété par l\'acheteur',0],['🏢','Casablanca','',0]],o:['FCA','FOB','FAS','CFR'],a:'FOB',
+  w:'Vrac maritime, chargement à bord par le vendeur, fret choisi et payé par l\'acheteur : c\'est FOB. Le risque passe quand la marchandise est à bord.',c:'FOB port de Huelva – Incoterms® 2020'},
+ {t:'Fret payé, sans assurance',ico:'🧾',
+  s:'Un aciériste coréen vend des bobines d\'acier en vrac à une usine d\'emboutissage. Il paie le fret maritime jusqu\'à Casablanca. L\'acheteur s\'assure lui-même avec son contrat annuel.',
+  v:[['🏭','Aciérie Corée','',0],['🚢','Fret maritime','Payé par le vendeur',0],['🛡️','Assurance','Faite par l\'acheteur',1],['⚓','Casablanca','',0]],o:['CIF','CPT','CFR','DAP'],a:'CFR',
+  w:'Transport maritime payé par le vendeur, sans assurance à sa charge, risque transféré à bord au port de départ : c\'est CFR. Avec l\'assurance, ce serait CIF.',c:'CFR port de Casablanca – Incoterms® 2020'},
+ {t:'Livraison déchargée',ico:'🏗️',
+  s:'Un fournisseur espagnol livre des robots de soudure par camion. Il a la grue et l\'équipe pour les décharger lui-même dans l\'usine de Kénitra. Le client s\'occupe du dédouanement import.',
+  v:[['🏭','Fournisseur Espagne','',0],['🚚','Camion','',0],['🏗️','Déchargement','Fait par le vendeur, avec sa grue',1],['🏢','Usine Kénitra','',0]],o:['DAP','DDP','DPU','CIP'],a:'DPU',
+  w:'DPU est la seule règle où le vendeur décharge à destination. Le dédouanement import reste à l\'acheteur.',c:'DPU atelier carrosserie usine de Kénitra – Incoterms® 2020'},
+ {t:'Export vers l\'Europe',ico:'🚚',
+  s:'Un fournisseur marocain organise et paie le camion jusqu\'à l\'usine de son client en Slovaquie. Le risque passe au client dès la remise au transporteur, à Tanger. Le client n\'a pas demandé d\'assurance.',
+  v:[['🏭','Usine Tanger','',0],['🚚','Remise au transporteur','Le risque passe ici',1],['🛣️','Transport','Payé par le vendeur',0],['🏢','Usine Slovaquie','',0]],o:['DAP','CPT','CIP','CFR'],a:'CPT',
+  w:'Le vendeur paie le transport jusqu\'à destination, mais le risque passe au départ, sans obligation d\'assurance : c\'est CPT. Avec une assurance ICC A, ce serait CIP.',c:'CPT usine du client, Žilina – Incoterms® 2020'},
+ {t:'Machine le long du navire',ico:'🏭',
+  s:'Une presse d\'emboutissage très lourde est vendue à l\'export. Le vendeur dédouane et la dépose sur le quai, le long du navire, au port de Tanger Med. L\'acheteur paie la grue de chargement et le fret.',
+  v:[['🏭','Usine du vendeur','',0],['⚓','Quai le long du navire','Le vendeur s\'arrête ici, sans charger',1],['🏗️','Grue de chargement','Payée par l\'acheteur',0],['🚢','Navire','',0]],o:['FAS','FOB','FCA','DPU'],a:'FAS',
+  w:'Le vendeur livre le long du navire, sans charger à bord : c\'est FAS, règle maritime pour les marchandises hors conteneur et les colis lourds.',c:'FAS quai 3, port de Tanger Med – Incoterms® 2020'}
+];
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ask2=(btn,msg)=>{if(btn.dataset.armed){delete btn.dataset.armed;clearTimeout(btn._t);btn.textContent=btn.dataset.lab;return true;}btn.dataset.lab=btn.textContent;btn.dataset.armed='1';btn.textContent=msg;btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lab;},4000);return false;};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);};
+const blank=()=>({cur:0,pick:{},done:{}});
+let S=blank();let zoom=false;
+const res=i=>{const d=S.done[i];if(!d)return'';return d==='na'?'na':(d===SC[i].a?'ok':'ko');};
+const score=()=>SC.filter((s,i)=>res(i)==='ok').length;
+function render(){
+  $('steps').innerHTML=SC.map((s,i)=>`<button type="button" data-i="${i}" class="${i===S.cur?'cur ':''}${res(i)}" aria-label="Scénario ${i+1}${S.done[i]?' (fait)':''}" ${i===S.cur?'aria-current="step"':''}>${i+1}</button>`).join('');
+  const s=SC[S.cur],i=S.cur,d=S.done[i],p=S.pick[i];
+  let h=`<span class="num">${s.ico} Scénario ${i+1} sur 10</span><h2>${esc(s.t)}</h2>
+  <div class="sit"><p>${esc(s.s)}</p></div>
+  <div class="vsm-h"><span>VSM du flux</span><span class="lg"><i></i> Point clé du scénario</span><button type="button" class="zoom" id="bZoom" aria-pressed="${zoom}">🔍 ${zoom?'Réduire':'Zoom'}</button></div>
+  <div class="vsm${zoom?' big':''}">${s.v.map((n,k)=>`<div class="nd${n[3]?' red':''}"><span class="i" aria-hidden="true">${n[0]}</span><b>${esc(n[1])}</b>${n[2]?`<small>${n[3]?'⚠️ ':''}${esc(n[2])}</small>`:''}</div>${k<s.v.length-1?'<span class="ar" aria-hidden="true">➜</span>':''}`).join('')}</div>
+  <p class="q">Quel Incoterm® choisissez-vous ?</p><div class="opts">`+s.o.map(c=>{
+    let cls='';if(d){if(c===s.a)cls='good';else if(c===d)cls='bad';}
+    return `<button type="button" class="opt ${cls}" data-c="${c}" aria-pressed="${p===c}" ${d?'disabled':''}><b>${c}</b><span><small>(${esc(N[c])})</small></span></button>`;}).join('')+`</div>`;
+  if(!d)h+=`<div class="act"><button class="btn" type="button" id="bVal" ${p?'':'disabled'}>Valider</button><button class="idk" type="button" id="bIdk">❓ Je ne sais pas</button></div>`;
+  else{const r=res(i);
+    h+=`<div class="fb ${r}"><h3>${r==='ok'?'✅ Bonne réponse : '+s.a+' (+1 point)':r==='ko'?'❌ Pas tout à fait. La bonne réponse est '+s.a:'💡 La bonne réponse est '+s.a+' (0 point)'}</h3>
+    <p><b>${s.a}</b> (${esc(N[s.a])})</p><p>${esc(s.w)}</p><span class="cl">« ${esc(s.c)} »</span></div>
+    <div class="act">${i<9?`<button class="btn" type="button" id="bNext">Scénario suivant →</button>`:`<button class="btn" type="button" id="bEnd">Voir la grille corrigée</button>`}</div>`;}
+  $('card').innerHTML=h;
+  $('sc').textContent=`Score : ${score()} / 10`;
+  if(!$('grid').hidden)grid();
+}
+function grid(){
+  $('gScore').textContent=`${score()} / 10`;$('gTeam').textContent=S.team?'Équipe : '+S.team:'';
+  $('gRows').innerHTML=SC.map((s,i)=>{const r=res(i),d=S.done[i];
+    return `<tr><td>${i+1}</td><td>${s.ico} ${esc(s.t)}</td><td class="r">${d&&d!=='na'?d:'–'}</td><td class="r">${s.a}<br><small style="font-family:Inter,Arial;font-weight:400;color:var(--mute)">${esc(N[s.a])}</small></td><td>${r==='ok'?'<span class="pill ok">✓ Correct</span>':r==='ko'?'<span class="pill ko">✗ À revoir</span>':r==='na'?'<span class="pill na">Je ne sais pas</span>':'<span class="pill na">Non fait</span>'}</td></tr>`;}).join('');
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;render();});
+$('card').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o&&!o.disabled){S.pick[S.cur]=o.dataset.c;render();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bZoom'){zoom=!zoom;render();return;}
+  if(b.id==='bVal'&&S.pick[S.cur]){S.done[S.cur]=S.pick[S.cur];render();toast(res(S.cur)==='ok'?'Bonne réponse !':'Lisez la justification');}
+  if(b.id==='bIdk'){S.done[S.cur]='na';render();}
+  if(b.id==='bNext'){const n=SC.findIndex((s,i)=>i>S.cur&&!S.done[i]);S.cur=n>=0?n:Math.min(9,S.cur+1);render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.id==='bEnd'){$('grid').hidden=false;grid();$('grid').scrollIntoView({behavior:'smooth'});}
+});
+$('team').addEventListener('input',e=>{S.team=e.target.value.trim();if(!$('grid').hidden)grid();});
+$('bGrid').addEventListener('click',()=>{$('grid').hidden=false;grid();$('grid').scrollIntoView({behavior:'smooth'});});
+$('bReset').addEventListener('click',()=>{if(!ask2($('bReset'),'Cliquez encore pour confirmer'))return;const t=S.team;S=blank();S.team=t;$('grid').hidden=true;render();left=1200;show();if(tick){clearInterval(tick);tick=null;}$('tGo').textContent='Démarrer';});
+let left=1200,tick=null;
+const show=()=>{const o=$('tOut');o.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;o.classList.toggle('end',!left);};
+$('tGo').addEventListener('click',()=>{
+  if(tick){clearInterval(tick);tick=null;$('tGo').textContent='Reprendre';return;}
+  if(!left)left=1200;$('tGo').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;$('tGo').textContent='Relancer';toast('Temps écoulé !');}},1000);
+});
+render();show();
+}
+</script>
+</body>
+</html>
