@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 1 Labyrinthe des opportunités</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1226);--ink:light-dark(#101a33,#eef2fb);--navy:light-dark(#12275a,#1b3675);--soft:light-dark(#eaf0fb,#152247);--tube:light-dark(#a9bfec,#4664a8);--edge:light-dark(#12275a,#060b1a);--hot:light-dark(#d63f22,#ff7d62);--ok:light-dark(#087a45,#4fdc97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Red Hat Text",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:var(--navy);color:#fff;padding:14px max(16px,3vw);display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font-size:clamp(22px,3vw,34px)}#clock{font:800 clamp(34px,6vw,64px)/1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{flex:1;display:grid;place-items:center;padding:12px max(16px,3vw)}
+main>*{grid-area:1/1}
+#maze{width:100%;max-width:min(1200px,calc((100vh - 290px)*1.75));min-width:min(100%,300px)}
+.panel{text-align:center;max-width:860px;width:100%}.panel h2{font-size:clamp(28px,5vw,54px)}.panel p{font-size:clamp(18px,2.3vw,25px);margin:14px auto}
+#votes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0}
+#votes button{font:800 clamp(28px,5vw,54px)/1 "Red Hat Display",system-ui,sans-serif;padding:20px 4px;background:var(--soft);border:0}
+#votes span{display:block;font:600 18px/1.3 "Red Hat Text",system-ui,sans-serif;margin-top:8px}
+footer{padding:12px max(16px,3vw) 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#say{flex:1 1 320px;margin:0;font-weight:600;font-size:clamp(17px,2vw,22px)}
+button,select{font:600 18px "Red Hat Text",system-ui,sans-serif;min-height:48px;padding:10px 20px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+#go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1a0a06)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#who{font-weight:600;overflow-wrap:anywhere}#idf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:560px;margin:26px auto 0;text-align:left}#idf label{font-weight:600}#idf input{width:100%;font:inherit;min-height:50px;padding:10px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:4px}
+[hidden]{display:none!important}
+#sol{stroke-dasharray:1;animation:t 2.6s ease-in-out both}.late{animation:f .3s 2.4s both}@keyframes f{from{opacity:0}}
+#res{display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw) 0;font-weight:600;flex-wrap:wrap}#bar{flex:1 1 200px;height:20px;background:var(--soft);border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;background:var(--ok);transition:width 2.4s,background 2.4s}#pct{font-size:22px;min-width:3.2em;text-align:right}@keyframes t{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><h1>Atelier 1 : Labyrinthe des opportunités</h1><div id="who"></div></div><div id="clock" role="timer"></div></header>
+<div id="res" hidden><span>Argent, temps, énergie</span><div id="bar"><i id="fill"></i></div><span id="pct"></span></div>
+<main>
+<svg id="maze" viewBox="0 0 1000 570" role="img" aria-label="Cinq voies entremêlées, une seule mène au but" hidden></svg>
+<div class="panel" id="panel"><h2 id="ttl"></h2><p id="txt"></p><div id="idf"><label>Prénom<input id="prenom" autocomplete="off" maxlength="40"></label><label>Nom<input id="nom" autocomplete="off" maxlength="40"></label></div><div id="votes" hidden></div></div>
+</main>
+<footer><p id="say" aria-live="polite"></p>
+<button id="plus" hidden>+ 5 secondes</button>
+<button id="again">Recommencer</button><button id="full">Plein écran</button><button id="go"></button></footer>
+<script>
+{
+const $=i=>document.getElementById(i),L='ABCDE',N=7,Y=i=>65+i*110,X0=95,W=(885-X0)/N;
+let step='ready',round=1,maze,votes=[0,0,0,0,0],res=[],timer,tested=0;
+const gauge=v=>{$('res').hidden=v===null;if(v!==null){$('fill').style.width=v+'%';$('fill').style.background=v<40?'var(--hot)':'var(--ok)';$('pct').textContent=v+' %'}};
+const shuf=()=>{const a=[0,1,2,3,4];for(let i=4;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function make(win){
+ // each path = list of lanes, one per column boundary
+ let paths=[0,1,2,3,4].map(i=>[i]);
+ for(let c=0;c<N;c++){let p;do p=shuf();while(p.filter((v,i)=>v===i).length>1);paths.forEach(q=>q.push(p[q[c]]))}
+ return{paths,win};
+}
+const seg=(c,a,b)=>{const x=X0+c*W,e=x+W,k=W*.55;return`M${x-1} ${Y(a)}C${x+k} ${Y(a)} ${e-k} ${Y(b)} ${e+1} ${Y(b)}`};
+function back(q){let d=`M${X0+N*W} ${Y(q[N])}`;for(let c=N-1;c>=0;c--){const x=X0+c*W,e=x+W,k=W*.55;d+=`C${e-k} ${Y(q[c+1])} ${x+k} ${Y(q[c])} ${x} ${Y(q[c])}`}return d}
+const fwd=q=>q.slice(0,N).map((_,c)=>{const x=X0+c*W,e=x+W,k=W*.55;return(c?'':`M${x} ${Y(q[0])}`)+`C${x+k} ${Y(q[c])} ${e-k} ${Y(q[c+1])} ${e} ${Y(q[c+1])}`}).join('');
+// mode: '' = maze only, 'test' = follow path t from the start, '360' = trace back from the goal
+function draw(mode,t){
+ let s='';
+ for(let c=0;c<N;c++)for(const i of maze.order[c]){const q=maze.paths[i],d=seg(c,q[c],q[c+1]);s+=`<path d="${d}" fill="none" stroke="var(--edge)" stroke-width="42"/><path d="${d}" fill="none" stroke="var(--tube)" stroke-width="35"/>`}
+ const gy=Y(maze.paths[maze.win][N]);
+ if(mode==='360')s+=`<path id="sol" pathLength="1" d="${back(maze.paths[maze.win])}" fill="none" stroke="var(--ok)" stroke-width="16"/>`;
+ if(mode==='test')s+=`<path id="sol" pathLength="1" d="${fwd(maze.paths[t])}" fill="none" stroke="var(--${t===maze.win?'ok':'hot'})" stroke-width="16"/>`;
+ for(let i=0;i<5;i++){
+  s+=`<rect x="${X0-14}" y="${Y(i)-29}" width="20" height="58" rx="4" fill="var(--edge)"/><circle cx="46" cy="${Y(i)}" r="30" fill="${mode&&i===maze.win&&(mode==='360'||t===i)?'var(--ok)':mode==='test'&&i<=t?'var(--hot)':'var(--navy)'}"/><text x="46" y="${Y(i)+11}" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">${L[i]}</text>`;
+  s+=`<rect x="883" y="${Y(i)-29}" width="20" height="58" rx="4" fill="${Y(i)===gy?'var(--ok)':'var(--edge)'}"/>`;
+ }
+ s+=`<path d="M925 ${gy+34}V${gy-34}L985 ${gy-14}L925 ${gy+6}" fill="var(--ok)" stroke="var(--ok)" stroke-width="6" stroke-linejoin="round"/><text x="${950}" y="${gy+54}" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">But</text>`;
+ if(mode==='test')for(let i=0;i<=t;i++)if(i!==maze.win){const y=Y(maze.paths[i][N]);s+=`<path class="${i===t?'late':''}" d="M925 ${y-17}l34 34m0 -34l-34 34" stroke="var(--hot)" stroke-width="10" stroke-linecap="round"/>`}
+ $('maze').innerHTML=s;
+}
+function show(m,p){$('maze').toggleAttribute('hidden',!m);$('panel').hidden=!p}
+function renderVotes(){$('votes').innerHTML=[...L].map((l,i)=>`<button id="v${i}" aria-label="Ajouter un vote pour ${l}">${l}<span>${votes[i]} vote${votes[i]>1?'s':''}</span></button>`).join('');votes.forEach((_,i)=>$('v'+i).onclick=()=>{votes[i]++;renderVotes();$('v'+i).focus()})}
+const who=()=>[$('prenom').value.trim(),$('nom').value.trim()].filter(Boolean).join(' ');
+function ready(){
+ clearInterval(timer);$('idf').hidden=round>1;$('again').hidden=round===1;
+ step='ready';votes=[0,0,0,0,0];maze=make(round===1?3:Math.random()*5|0);tested=0;gauge(null);maze.order=Array.from({length:N},shuf);show(0,1);$('votes').hidden=true;$('plus').hidden=true;$('clock').textContent=10;
+ $('ttl').textContent=round===1?'Cinq voies. Une seule mène au but.':'Deuxième manche : partez du but.';
+ $('txt').textContent=round===1?`Vous avez 10 secondes pour choisir la bonne.`:'Nouveau labyrinthe, même temps. Commencez par le drapeau et remontez.';
+ $('say').textContent='';$('go').textContent='Lancer';$('go').hidden=false;
+}
+let end=0;
+function play(sec=10){
+ step='play';$('idf').hidden=true;$('again').hidden=false;$('who').textContent=who();draw('');show(1,0);$('plus').hidden=false;$('go').hidden=true;$('say').textContent='Suivez les tuyaux des yeux.';
+ end=performance.now()+sec*1000;$('clock').textContent=sec;clearInterval(timer);
+ timer=setInterval(()=>{const r=Math.ceil((end-performance.now())/1000);$('clock').textContent=Math.max(0,r);if(r<=0){clearInterval(timer);vote()}},100);
+}
+function vote(){step='vote';show(0,1);$('ttl').textContent='Décidez : quelle voie ?';$('txt').textContent='À main levée. Touchez une lettre pour compter un vote.';$('votes').hidden=false;renderVotes();$('say').textContent='';$('go').hidden=false;$('go').textContent=round===1?'Tester la voie A':'Décision 360°'}
+function test(){
+ $('plus').hidden=true; step='test';const t=tested++;if(!t){gauge(100);$('fill').offsetWidth}
+ draw('test',t);show(1,0);$('clock').textContent=L[t];gauge(100-25*tested);
+ const won=t===maze.win;
+ $('say').textContent=won?`La voie ${L[t]} mène au but, mais il ne reste plus rien pour en profiter.`:`Voie ${L[t]} : fausse opportunité. On revient au départ, avec moins de ressources.`;
+ $('go').textContent=won?'Décision 360°':`Tester la voie ${L[tested]}`;
+}
+function reveal(){
+ $('plus').hidden=true; step='reveal';gauge(100);$('fill').offsetWidth;draw('360');show(1,0);$('clock').textContent=L[maze.win];gauge(75);
+ const t=votes.reduce((a,b)=>a+b,0),g=votes[maze.win];res[round-1]=t?`${g} sur ${t}`:null;
+ $('say').textContent=`Décision 360° : on commence par le but. Une seule voie à suivre, la ${L[maze.win]}.`+(t?` Bonnes réponses : ${g} sur ${t}.`:'');
+ $('go').textContent=round===1?'Deuxième manche':'Conclure';
+}
+function finish(){
+ step='end';gauge(null);show(0,1);$('votes').hidden=true;$('clock').textContent='';
+ $('ttl').textContent=($('prenom').value.trim()?$('prenom').value.trim()+', d':'D')+'écision 360° : commencer par le but.';
+ $('txt').textContent='Tester chaque voie épuise l\'argent, le temps et l\'énergie. Depuis le but, il n\'y en a qu\'une à suivre. Parmi vos opportunités de cette semaine, lesquelles mènent vraiment à votre but ?';
+ $('say').textContent=res[0]&&res[1]?`Bonnes réponses : ${res[0]} en première manche, ${res[1]} en partant du but.`:'';$('go').hidden=true;
+}
+$('go').onclick=()=>{if(step==='ready')play();else if(step==='vote')round===1?test():reveal();else if(step==='test')tested>maze.win?reveal():test();else if(step==='reveal'){if(round===1){round=2;ready()}else finish()}};
+$('again').onclick=()=>{round=1;res=[];$('who').textContent='';ready()};
+// during the countdown: extend it; once hidden: show the same maze again for 5 seconds
+$('plus').onclick=()=>{if(step==='play')end+=5000;else if(step==='vote')play(5)};
+$('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{$('full').hidden=true})}catch{$('full').hidden=true}};
+ready();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({p:$('prenom').value,n:$('nom').value}));hot?.ready?.(d=>{if(d&&typeof d.p==='string'){$('prenom').value=d.p;$('nom').value=d.n||''}});
+}
+</script></body></html>
